@@ -1,6 +1,5 @@
-# Football Intelligence Engine
+# Football Pro Max
 
-Motor de análisis predictivo de la Liga Profesional de Fútbol (LPF) 2026.
+Plataforma profesional en tiempo real para **MLS (EE.UU.)**, **Liga Argentina**, **Brasileirão**, **UEFA** y **Ligas Europeas**.
 
-## Automatización
-El sistema se ejecuta automáticamente cada 10 minutos para detectar ineficiencias de mercado y enviar señales vía Telegram.
+- **App Web en Vivo**: `https://porotoo017.github.io/football-intelligence-engine/`
