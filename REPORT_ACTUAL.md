@@ -1,21 +1,13 @@
 # Football Intelligence Pro — Reporte en Vivo (UEFA, Selecciones, Primera Nacional, Brasil y Ligas)
 
-- **Última ejecución:** 29/11/2026 18:38 ART
-- **En vivo ahora:** 6 | **Próximos:** 10 | **Recién finalizados:** 110
+- **Última ejecución:** 30/11/2026 00:17 ART
+- **En vivo ahora:** 0 | **Próximos:** 8 | **Recién finalizados:** 118
 - **Equipos en BD histórica (`quant_master.db`):** 885
-- **Partidos reales acumulados:** 253 (+25 nuevos en esta ejecución)
+- **Partidos reales acumulados:** 261 (+8 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 532
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
-| Ligue 1 (Francia) | 29/11/2026 16:45 ART | Lyon (2) vs (2) AS Monaco | 90'+3' | Doble Oportunidad: Empate o AS Monaco (X2) | 63% | Ernest Nuamah (Lyon, 2.56 rem/pj · 64% prob. 1+ arco) / Matthis Abline (Monaco, 1.9 rem/pj · 36% prob. 1+ arco) |
-| Liga Profesional Argentina | 29/11/2026 17:00 ART | Rosario Central (2) vs (1) Barracas Central | 76' | Doble Oportunidad: Rosario Central o Empate (1X) | 75% | Enzo Copetti (Rosario Central, 2.0 rem/pj · 43% prob. 1+ arco) / Norberto Briasco (Barracas, 3.0 rem/pj · 41% prob. 1+ arco) |
-| LaLiga (España) | 29/11/2026 17:00 ART | Real Sociedad (1) vs (2) Sevilla | 76' | Doble Oportunidad: Real Sociedad o Empate (1X) | 69% | Orri Óskarsson (Real Sociedad, 2.36 rem/pj · 43% prob. 1+ arco) / Lucas Stassin (Sevilla, 2.0 rem/pj · 34% prob. 1+ arco) |
-| Brasileirão Série A | 29/11/2026 18:30 ART | Corinthians (0) vs (0) Grêmio | 6' | Doble Oportunidad: Corinthians o Empate (1X) | 64% | Yuri Alberto (Corinthians, 2.65 rem/pj · 62% prob. 1+ arco) / Carlos Vinícius (Grêmio, 1.74 rem/pj · 52% prob. 1+ arco) |
-| Brasileirão Série A | 29/11/2026 18:30 ART | Internacional (0) vs (0) Red Bull Bragantino | 7' | Doble Oportunidad: Empate o Red Bull Bragantino (X2) | 63% | Vitinho (Internacional, 1.94 rem/pj · 50% prob. 1+ arco) / Lucas Barbosa (Bragantino, 2.58 rem/pj · 59% prob. 1+ arco) |
-| Brasileirão Série A | 29/11/2026 18:30 ART | Mirassol (0) vs (0) Athletico-PR | 8' | Doble Oportunidad: Empate o Athletico-PR (X2) | 65% | Alesson (Mirassol, 1.62 rem/pj · 41% prob. 1+ arco) / Leozinho (Athletico-PR, 1.82 rem/pj · 50% prob. 1+ arco) |
-| Brasileirão Série A | 29/11/2026 19:30 ART | Atlético-MG (0) vs (0) Vasco da Gama | Scheduled | Doble Oportunidad: Atlético-MG o Empate (1X) | 67% | Tomás Cuello (Atlético-MG, 2.25 rem/pj · 50% prob. 1+ arco) / Andrés Gómez (Vasco, 3.03 rem/pj · 53% prob. 1+ arco) |
-| Liga Profesional Argentina | 29/11/2026 20:30 ART | Boca Juniors (0) vs (0) Gimnasia La Plata | Scheduled | Doble Oportunidad: Boca Juniors o Empate (1X) | 67% | Leandro Paredes (Boca , 4.0 rem/pj · 49% prob. 1+ arco) / Agustín Auzmendi (Gimnasia LP, 4.0 rem/pj · 28% prob. 1+ arco) |
 | Primera Nacional (Argentina) | 02/12/2026 17:00 ART | Colón (Santa Fe) (0) vs (0) Tristán Suárez | TBD | Doble Oportunidad: Colón (Santa Fe) o Empate (1X) | 68% | Ignacio Lagos (Colón SF, F · 8% prob. 1+ arco) / Maximiliano Álvarez (T. Suárez, F · 8% prob. 1+ arco) |
 | Primera Nacional (Argentina) | 02/12/2026 17:00 ART | Deportivo Madryn (0) vs (0) Atlanta | TBD | Doble Oportunidad: Deportivo Madryn o Empate (1X) | 73% | Luis Silba (Dep. Madryn, F · 8% prob. 1+ arco) / Alejandro Quintana (Atlanta, F · 8% prob. 1+ arco) |
 | Copa Argentina | 02/12/2026 20:00 ART | Boca Juniors (0) vs (0) Platense | Scheduled | Doble Oportunidad: Boca Juniors o Empate (1X) | 78% | Leandro Paredes (Boca , 4.0 rem/pj · 42% prob. 1+ arco) / Franco Zapiola (Platense, 2.21 rem/pj · 37% prob. 1+ arco) |
@@ -43,3 +35,11 @@
 | MLS (EE.UU.) | 20/11/2026 00:00 ART | Seattle Sounders FC (1) vs (1) Real Salt Lake | FT-Pens | Doble Oportunidad: Seattle Sounders FC o Empate (1X) | 74% | Dejan Joveljic (Seattle, F · 9% prob. 1+ arco) / Sergi Solans (Salt Lake, F · 8% prob. 1+ arco) |
 | MLS (EE.UU.) | 21/11/2026 16:00 ART | New England Revolution (2) vs (0) Philadelphia Union | FT | Doble Oportunidad: New England Revolution o Empate (1X) | 66% | Dor Turgeman (New England, F · 8% prob. 1+ arco) / Bruno Damiani (Philadelphia, CF-L · 8% prob. 1+ arco) |
 | MLS (EE.UU.) | 21/11/2026 18:00 ART | FC Dallas (3) vs (0) Portland Timbers | FT | Doble Oportunidad: FC Dallas o Empate (1X) | 75% | Petar Musa (Dallas, F · 12% prob. 1+ arco) / Vincent Janssen (Portland, F · 8% prob. 1+ arco) |
+| Copa Sudamericana | 21/11/2026 19:30 ART | Atlético-MG (0) vs (2) Boca Juniors | FT | Doble Oportunidad: Empate o Boca Juniors (X2) | 70% | Tomás Cuello (Atlético-MG, 1.78 rem/pj · 40% prob. 1+ arco) / Miguel Merentiel (Boca , 2.56 rem/pj · 48% prob. 1+ arco) |
+| MLS (EE.UU.) | 21/11/2026 20:00 ART | Inter Miami CF (0) vs (3) Columbus Crew | FT | Doble Oportunidad: Empate o Columbus Crew (X2) | 79% | Luis Suárez (Miami, F · 8% prob. 1+ arco) / Gonzalo Tapia (Columbus, F · 8% prob. 1+ arco) |
+| MLS (EE.UU.) | 22/11/2026 18:00 ART | Nashville SC (0) vs (1) FC Cincinnati | FT | Doble Oportunidad: Nashville SC o Empate (1X) | 72% | Hany Mukhtar (Nashville, F · 8% prob. 1+ arco) / Kévin Denkey (Cincinnati, CF-L · 8% prob. 1+ arco) |
+| MLS (EE.UU.) | 22/11/2026 20:30 ART | Chicago Fire FC (1) vs (2) Charlotte FC | FT | Doble Oportunidad: Empate o Charlotte FC (X2) | 68% | Maren Haile-Selassie (Chicago, CF-L · 8% prob. 1+ arco) / Idan Toklomati (Charlotte, CF-L · 8% prob. 1+ arco) |
+| MLS (EE.UU.) | 22/11/2026 22:30 ART | Vancouver Whitecaps (2) vs (0) Real Salt Lake | FT | Doble Oportunidad: Vancouver Whitecaps o Empate (1X) | 77% | Brian White (Vancouver, F · 8% prob. 1+ arco) / Sergi Solans (Salt Lake, F · 8% prob. 1+ arco) |
+| MLS (EE.UU.) | 23/11/2026 22:15 ART | St. Louis CITY SC (3) vs (2) LAFC | FT | Doble Oportunidad: Empate o LAFC (X2) | 62% | Rafael Navarro (St. Louis, F · 10% prob. 1+ arco) / Armindo Sieb (LAFC, F · 11% prob. 1+ arco) |
+| MLS (EE.UU.) | 25/11/2026 00:00 ART | San Jose Earthquakes (2) vs (1) Houston Dynamo FC | FT | Doble Oportunidad: San Jose Earthquakes o Empate (1X) | 66% | Preston Judd (San Jose, F · 10% prob. 1+ arco) / Lyle Foster (Houston, F · 9% prob. 1+ arco) |
+| UEFA Champions League | 25/11/2026 14:45 ART | Sabah FK (1) vs (4) Barcelona | FT | Doble Oportunidad: Empate o Barcelona (X2) | 78% | Umarali Rakhmonaliev (Sabah, 1.2 rem/pj · 34% prob. 1+ arco) / Anthony Gordon (Barcelona, 2.8 rem/pj · 78% prob. 1+ arco) |
