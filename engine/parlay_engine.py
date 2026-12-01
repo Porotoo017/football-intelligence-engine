@@ -33,74 +33,134 @@ ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36"
 
 TARGET_LEAGUES: List[Dict[str, str]] = [
-    # Argentina (incl. Primera Nacional)
+    # PRIORIDAD 1: Fútbol Argentino (LPF, Primera Nacional, Copa, Supercopa, Amistosos)
     {"slug": "arg.1", "name": "Liga Profesional Argentina", "group": "arg"},
     {"slug": "arg.2", "name": "Primera Nacional (Argentina)", "group": "arg"},
     {"slug": "arg.copa", "name": "Copa Argentina", "group": "arg"},
     {"slug": "arg.supercopa", "name": "Supercopa Argentina", "group": "arg"},
-    # Brasil
-    {"slug": "bra.1", "name": "Brasileirão Série A", "group": "bra"},
-    {"slug": "bra.2", "name": "Brasileirão Série B", "group": "bra"},
-    # Todos los campeonatos UEFA
-    {"slug": "uefa.champions", "name": "UEFA Champions League", "group": "uefa"},
-    {"slug": "uefa.europa", "name": "UEFA Europa League", "group": "uefa"},
-    {"slug": "uefa.europa.conf", "name": "UEFA Conference League", "group": "uefa"},
-    {"slug": "uefa.nations", "name": "UEFA Nations League", "group": "uefa_nat"},
-    {"slug": "uefa.euro", "name": "UEFA Eurocopa", "group": "uefa_nat"},
-    {"slug": "uefa.euroq", "name": "UEFA Eliminatorias Euro", "group": "uefa_nat"},
-    {"slug": "uefa.super_cup", "name": "UEFA Super Cup", "group": "uefa"},
-    {"slug": "uefa.wchampions", "name": "UEFA Champions Femenina", "group": "uefa"},
-    # Selecciones Nacionales
-    {"slug": "fifa.friendly", "name": "Amistosos Selecciones FIFA", "group": "nat"},
-    {"slug": "fifa.world", "name": "Copa del Mundo FIFA", "group": "nat"},
+    # PRIORIDAD 2: Copas Sudamericanas CONMEBOL
+    {"slug": "conmebol.libertadores", "name": "Copa Libertadores", "group": "conmebol"},
+    {"slug": "conmebol.sudamericana", "name": "Copa Sudamericana", "group": "conmebol"},
+    {"slug": "conmebol.recopa", "name": "Recopa Sudamericana", "group": "conmebol"},
+    # PRIORIDAD 3: Próximo Mundial, Eliminatorias y Amistosos Internacionales
+    {"slug": "fifa.world", "name": "Próximo Mundial FIFA", "group": "nat"},
     {"slug": "fifa.worldq.conmebol", "name": "Eliminatorias CONMEBOL", "group": "nat"},
     {"slug": "fifa.worldq.uefa", "name": "Eliminatorias Mundial UEFA", "group": "uefa_nat"},
     {"slug": "fifa.worldq.concacaf", "name": "Eliminatorias Concacaf", "group": "nat"},
     {"slug": "fifa.worldq.afc", "name": "Eliminatorias Asia (AFC)", "group": "nat"},
     {"slug": "fifa.worldq.caf", "name": "Eliminatorias África (CAF)", "group": "nat"},
     {"slug": "fifa.worldq.ofc", "name": "Eliminatorias Oceanía (OFC)", "group": "nat"},
+    {"slug": "fifa.friendly", "name": "Amistosos Internacionales", "group": "nat"},
     {"slug": "conmebol.america", "name": "Copa América", "group": "nat"},
     {"slug": "concacaf.nations.league", "name": "Concacaf Nations League", "group": "nat"},
     {"slug": "concacaf.gold", "name": "Concacaf Gold Cup", "group": "nat"},
     {"slug": "caf.nations", "name": "Copa Africana de Naciones", "group": "nat"},
-    # Sudamérica Clubes y Top Ligas Europeas
-    {"slug": "conmebol.libertadores", "name": "Copa Libertadores", "group": "conmebol"},
-    {"slug": "conmebol.sudamericana", "name": "Copa Sudamericana", "group": "conmebol"},
-    {"slug": "conmebol.recopa", "name": "Recopa Sudamericana", "group": "conmebol"},
+    {"slug": "fifa.cwc", "name": "Mundial de Clubes FIFA", "group": "conmebol"},
+    {"slug": "fifa.olympics", "name": "JJ.OO. Fútbol", "group": "nat"},
+    {"slug": "fifa.w.olympics", "name": "JJ.OO. Fútbol Fem.", "group": "nat"},
+    {"slug": "fifa.wwc", "name": "Mundial Femenino FIFA", "group": "nat"},
+    # PRIORIDAD 4: Todos los Campeonatos UEFA
+    {"slug": "uefa.champions", "name": "UEFA Champions League", "group": "uefa"},
+    {"slug": "uefa.europa", "name": "UEFA Europa League", "group": "uefa"},
+    {"slug": "uefa.europa.conf", "name": "UEFA Conference League", "group": "uefa"},
+    {"slug": "uefa.nations", "name": "UEFA Nations League", "group": "uefa_nat"},
+    {"slug": "uefa.euro", "name": "UEFA Eurocopa", "group": "uefa_nat"},
+    {"slug": "uefa.super_cup", "name": "Supercopa UEFA", "group": "uefa"},
+    {"slug": "uefa.wchampions", "name": "UEFA Champions Femenina", "group": "uefa"},
+    # PRIORIDAD 5: Todas las Ligas de Europa + Liga Portuguesa
+    {"slug": "por.1", "name": "Liga Portugal (Primeira Liga)", "group": "euro_dom"},
+    {"slug": "eng.1", "name": "Premier League (Inglaterra)", "group": "euro_dom"},
     {"slug": "esp.1", "name": "LaLiga (España)", "group": "euro_dom"},
     {"slug": "ita.1", "name": "Serie A (Italia)", "group": "euro_dom"},
     {"slug": "ger.1", "name": "Bundesliga (Alemania)", "group": "euro_dom"},
-    {"slug": "ned.1", "name": "Eredivisie (Países Bajos)", "group": "euro_dom"},
     {"slug": "fra.1", "name": "Ligue 1 (Francia)", "group": "euro_dom"},
-    {"slug": "eng.1", "name": "Premier League (Inglaterra)", "group": "euro_dom"},
-    # Major League Soccer (EE.UU. & Canadá)
+    {"slug": "ned.1", "name": "Eredivisie (Países Bajos)", "group": "euro_dom"},
+    {"slug": "bel.1", "name": "Liga Bélgica (Pro League)", "group": "euro_dom"},
+    {"slug": "tur.1", "name": "Süper Lig (Turquía)", "group": "euro_dom"},
+    {"slug": "sco.1", "name": "Premiership (Escocia)", "group": "euro_dom"},
+    {"slug": "gre.1", "name": "Super League (Grecia)", "group": "euro_dom"},
+    {"slug": "sui.1", "name": "Super League (Suiza)", "group": "euro_dom"},
+    {"slug": "aut.1", "name": "Bundesliga (Austria)", "group": "euro_dom"},
+    {"slug": "den.1", "name": "Superliga (Dinamarca)", "group": "euro_dom"},
+    {"slug": "eng.2", "name": "Championship (Inglaterra)", "group": "euro_dom"},
+    {"slug": "esp.2", "name": "LaLiga 2 (España)", "group": "euro_dom"},
+    {"slug": "ita.2", "name": "Serie B (Italia)", "group": "euro_dom"},
+    {"slug": "ger.2", "name": "2. Bundesliga (Alemania)", "group": "euro_dom"},
+    {"slug": "fra.2", "name": "Ligue 2 (Francia)", "group": "euro_dom"},
+    # PRIORIDAD 6: Brasileirão y Todo el Fútbol de Latinoamérica
+    {"slug": "bra.1", "name": "Brasileirão Série A", "group": "latam"},
+    {"slug": "bra.2", "name": "Brasileirão Série B", "group": "latam"},
+    {"slug": "mex.1", "name": "Liga MX (México)", "group": "latam"},
+    {"slug": "col.1", "name": "Liga BetPlay (Colombia)", "group": "latam"},
+    {"slug": "uru.1", "name": "Liga AUF (Uruguay)", "group": "latam"},
+    {"slug": "chi.1", "name": "Primera División (Chile)", "group": "latam"},
+    {"slug": "par.1", "name": "Primera División (Paraguay)", "group": "latam"},
+    {"slug": "ecu.1", "name": "LigaPro (Ecuador)", "group": "latam"},
+    {"slug": "per.1", "name": "Liga 1 (Perú)", "group": "latam"},
+    {"slug": "bol.1", "name": "División Profesional (Bolivia)", "group": "latam"},
+    {"slug": "ven.1", "name": "Liga FUTVE (Venezuela)", "group": "latam"},
+    {"slug": "crc.1", "name": "Primera División (Costa Rica)", "group": "latam"},
+    {"slug": "concacaf.champions", "name": "Concacaf Champions Cup", "group": "latam"},
+    # PRIORIDAD 7: MLS
     {"slug": "usa.1", "name": "MLS (EE.UU.)", "group": "mls"},
+    # Amistosos de Clubes (detecta amistosos argentinos y principales cruces)
+    {"slug": "club.friendly", "name": "Amistosos de Clubes", "group": "friendly"},
 ]
-
 
 CLUB_DIRECTORY_LEAGUES: List[Dict[str, str]] = [
     {"slug": "arg.1", "name": "Liga Profesional Argentina"},
     {"slug": "arg.2", "name": "Primera Nacional (Argentina)"},
+    {"slug": "conmebol.libertadores", "name": "Copa Libertadores"},
+    {"slug": "conmebol.sudamericana", "name": "Copa Sudamericana"},
+    {"slug": "bra.1", "name": "Brasileirão Série A"},
+    {"slug": "bra.2", "name": "Brasileirão Série B"},
+    {"slug": "por.1", "name": "Liga Portugal (Primeira Liga)"},
     {"slug": "esp.1", "name": "LaLiga (España)"},
     {"slug": "eng.1", "name": "Premier League (Inglaterra)"},
     {"slug": "ita.1", "name": "Serie A (Italia)"},
     {"slug": "ger.1", "name": "Bundesliga (Alemania)"},
     {"slug": "fra.1", "name": "Ligue 1 (Francia)"},
     {"slug": "ned.1", "name": "Eredivisie (Países Bajos)"},
-    {"slug": "bra.1", "name": "Brasileirão Série A"},
-    {"slug": "bra.2", "name": "Brasileirão Série B"},
+    {"slug": "mex.1", "name": "Liga MX (México)"},
+    {"slug": "col.1", "name": "Liga BetPlay (Colombia)"},
+    {"slug": "chi.1", "name": "Primera División (Chile)"},
+    {"slug": "uru.1", "name": "Liga AUF (Uruguay)"},
     {"slug": "usa.1", "name": "MLS (EE.UU.)"},
-    {"slug": "conmebol.libertadores", "name": "Copa Libertadores"},
-    {"slug": "conmebol.sudamericana", "name": "Copa Sudamericana"},
     {"slug": "uefa.champions", "name": "UEFA Champions League"},
     {"slug": "uefa.europa", "name": "UEFA Europa League"},
     {"slug": "uefa.europa.conf", "name": "UEFA Conference League"},
 ]
+
 DOMESTIC_PRIORITY = {
-    "arg.1": 1, "arg.2": 2, "esp.1": 3, "eng.1": 4, "ita.1": 5,
-    "ger.1": 6, "fra.1": 7, "ned.1": 8, "bra.1": 9, "bra.2": 10, "usa.1": 11,
-    "conmebol.libertadores": 11, "conmebol.sudamericana": 12,
-    "uefa.champions": 13, "uefa.europa": 14, "uefa.europa.conf": 15,
+    "arg.1": 1, "arg.2": 2, "arg.copa": 3, "arg.supercopa": 4, "arg.friendly": 5,
+    "conmebol.libertadores": 10, "conmebol.sudamericana": 11, "conmebol.recopa": 12,
+    "fifa.world": 20, "fifa.worldq.conmebol": 21, "fifa.worldq.uefa": 22,
+    "fifa.worldq.concacaf": 23, "fifa.worldq.afc": 24, "fifa.worldq.caf": 25,
+    "fifa.worldq.ofc": 26, "fifa.friendly": 27, "conmebol.america": 28,
+    "concacaf.nations.league": 29, "concacaf.gold": 30, "caf.nations": 31, "fifa.cwc": 32,
+    "uefa.champions": 40, "uefa.europa": 41, "uefa.europa.conf": 42,
+    "uefa.nations": 43, "uefa.euro": 44, "uefa.super_cup": 45, "uefa.wchampions": 46,
+    "por.1": 50, "eng.1": 51, "esp.1": 52, "ita.1": 53, "ger.1": 54,
+    "fra.1": 55, "ned.1": 56, "bel.1": 57, "tur.1": 58, "sco.1": 59,
+    "gre.1": 60, "sui.1": 61, "aut.1": 62, "den.1": 63,
+    "eng.2": 64, "esp.2": 65, "ita.2": 66, "ger.2": 67, "fra.2": 68,
+    "bra.1": 70, "bra.2": 71, "mex.1": 72, "col.1": 73, "uru.1": 74,
+    "chi.1": 75, "par.1": 76, "ecu.1": 77, "per.1": 78, "bol.1": 79,
+    "ven.1": 80, "crc.1": 81, "concacaf.champions": 82,
+    "usa.1": 85, "club.friendly": 90,
+}
+
+ARG_CLUB_KEYWORDS = {
+    "boca juniors", "river plate", "racing club", "independiente", "san lorenzo",
+    "huracan", "velez sarsfield", "estudiantes", "gimnasia la plata", "rosario central",
+    "newell", "talleres", "belgrano", "instituto", "lanus", "banfield",
+    "argentinos juniors", "defensa y justicia", "tigre", "platense", "godoy cruz",
+    "atletico tucuman", "central cordoba", "sarmiento", "barracas central",
+    "deportivo riestra", "union santa fe", "independiente rivadavia", "aldosivi",
+    "san martin", "colon", "ferro carril oeste", "chacarita", "quilmes",
+    "atlanta", "nueva chicago", "temperley", "almirante brown", "moron",
+    "san telmo", "tristan suarez", "all boys", "arsenal sarandi", "patronato",
+    "agropecuario", "almagro", "deportivo maipu", "mitre", "guemes",
 }
 
 GENERIC_TOKENS = {
@@ -835,7 +895,7 @@ def main() -> None:
     items = list(by_id.values())
 
     prio = {"live": 0, "scheduled": 1, "finished": 2}
-    items.sort(key=lambda x: (prio[x["status"]], x["event"].get("date", "")))
+    items.sort(key=lambda x: (prio[x["status"]], DOMESTIC_PRIORITY.get(x["league"]["slug"], 88), x["event"].get("date", "")))
     mls_items = [x for x in items if x["league"]["slug"] == "usa.1"]
     seen_et = set()
     enrich_targets = []
@@ -870,7 +930,7 @@ def main() -> None:
         for it in items:
             ev = it["event"]
             comp = it["comp"]
-            lg = it["league"]
+            lg = dict(it["league"])
             hc = it["home_c"]
             ac = it["away_c"]
             eid = str(ev.get("id") or "")
@@ -998,6 +1058,13 @@ def main() -> None:
                 lead_parts.append(fmt_shooter_lead(away_top_shooters[0]))
             top_shooter_text = " / ".join(lead_parts) if lead_parts else "Ver rematadores en Alineación y Plantel"
 
+            if lg["slug"] == "club.friendly":
+                hn, an = norm_name(h_name), norm_name(a_name)
+                if any(k in hn or k in an for k in ARG_CLUB_KEYWORDS):
+                    lg["slug"] = "arg.friendly"
+                    lg["name"] = "Amistosos Fútbol Argentino"
+                    lg["group"] = "arg"
+
             matches_out.append(
                 {
                     "id": eid,
@@ -1111,7 +1178,7 @@ def main() -> None:
     }
 
     payload = {
-        "engineVersion": "3.5.0-MLS-FULL",
+        "engineVersion": "5.1.0-CAMPO90",
         "lastUpdated": datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M ART"),
         "statusCounts": status_counts,
         "dbStats": {
@@ -1144,7 +1211,7 @@ def main() -> None:
         )
 
     lines = [
-        "# Football Intelligence Pro — Reporte en Vivo (UEFA, Selecciones, Primera Nacional, Brasil y Ligas)",
+        "# Campo 90 — Reporte Cuantitativo en Vivo",
         "",
         f"- **Última ejecución:** {payload['lastUpdated']}",
         f"- **En vivo ahora:** {status_counts['live']} | **Próximos:** {status_counts['scheduled']} | **Recién finalizados:** {status_counts['finished']}",

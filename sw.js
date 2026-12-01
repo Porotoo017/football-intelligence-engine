@@ -1,19 +1,19 @@
-const CACHE_NAME = 'campo90-v5.0.0';
+const CACHE_NAME = 'campo90-v5.1.0';
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './index.html?v=5.0',
-  './app.js?v=5.0.0',
-  './manifest.json?v=5.0',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/apple-touch-icon.png',
-  './icons/icon.svg',
-  './assets/campo90_mark.jpg',
-  './assets/hero_aerial.jpg',
-  './assets/mls_spotlight.jpg',
-  './assets/tunnel_bench.jpg',
-  './assets/ball_penalty.jpg'
+  './index.html?v=5.1',
+  './app.js?v=5.1.0',
+  './manifest.json?v=5.1',
+  './icons/icon-192.png?v=5.1',
+  './icons/icon-512.png?v=5.1',
+  './icons/apple-touch-icon.png?v=5.1',
+  './icons/icon.svg?v=5.1',
+  './assets/campo90_mark.jpg?v=5.1',
+  './assets/hero_aerial.jpg?v=5.1',
+  './assets/mls_spotlight.jpg?v=5.1',
+  './assets/tunnel_bench.jpg?v=5.1',
+  './assets/ball_penalty.jpg?v=5.1'
 ];
 
 self.addEventListener('install', (event) => {
@@ -35,6 +35,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = event.request.url;
+
   if (url.includes('espn.com') || url.includes('.json') || url.includes('.html') || url.includes('.js')) {
     event.respondWith(
       fetch(event.request, { cache: 'no-cache' })
@@ -49,6 +50,7 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
+
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

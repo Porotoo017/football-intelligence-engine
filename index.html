@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Campo 90 — Fútbol Mundial, MLS &amp; Análisis</title>
+  <title>Campo 90 — Fútbol Argentino, Copas &amp; Ligas del Mundo</title>
   <meta name="description" content="Campo 90: cobertura editorial en tiempo real de MLS (EE.UU.), Liga Argentina, UEFA, Selecciones FIFA y Ligas Europeas con modelos xG, rematadores, tablas y combinadas Kelly." />
   <meta name="theme-color" content="#111318" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Campo 90" />
-  <link rel="manifest" href="./manifest.json?v=5.0" />
-  <link rel="icon" href="./icons/icon-192.png?v=5.0" type="image/png" />
-  <link rel="alternate icon" href="./icons/icon.svg?v=5.0" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=5.0" />
+  <link rel="manifest" href="./manifest.json?v=5.1" />
+  <link rel="icon" href="./icons/icon-192.png?v=5.1" type="image/png" />
+  <link rel="alternate icon" href="./icons/icon.svg?v=5.1" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=5.1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
-        var BUILD = '5.0.0';
+        var BUILD = '5.1.0';
         if (localStorage.getItem('campo90_build') !== BUILD) {
           localStorage.setItem('campo90_build', BUILD);
           if ('caches' in window) {
             caches.keys().then(function (keys) {
               keys.forEach(function (k) {
-                if (k !== 'campo90-v5.0.0') caches.delete(k);
+                if (k !== 'campo90-v5.1.0') caches.delete(k);
               });
             });
           }
@@ -1320,7 +1320,7 @@
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <a href="#matches" class="brand-link" data-nav="matches">
-          <img src="./icons/icon-192.png?v=5.0" alt="Campo 90" class="brand-mark" referrerpolicy="no-referrer" />
+          <img src="./icons/icon-192.png?v=5.1" alt="Campo 90" class="brand-mark" referrerpolicy="no-referrer" />
           <span class="brand-wordmark">Campo <em>90</em></span>
         </a>
       </div>
@@ -1344,7 +1344,7 @@
   <aside id="nav-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menú principal desplegable">
     <div class="drawer-head">
       <div class="drawer-brand">
-        <img src="./assets/campo90_mark.jpg?v=5.0" alt="Emblema Campo 90" referrerpolicy="no-referrer" />
+        <img src="./assets/campo90_mark.jpg?v=5.1" alt="Emblema Campo 90" referrerpolicy="no-referrer" />
         <div>
           <div class="drawer-brand-title">Campo 90</div>
           <div class="drawer-brand-sub" id="drawer-sync-label">Sincronizando jornada</div>
@@ -1394,30 +1394,34 @@
     </div>
 
     <div class="drawer-section">
-      <div class="drawer-label">Competiciones Destacadas</div>
+      <div class="drawer-label">Competiciones Prioritarias</div>
+      <button class="drawer-item" data-jump-league="group:arg" type="button">
+        <span>Argentina (LPF · Nac. B · Copa)</span>
+        <span id="drawer-arg-count" class="drawer-item-count">--</span>
+      </button>
+      <button class="drawer-item" data-jump-league="group:conmebol" type="button">
+        <span>Libertadores y Sudamericana</span>
+        <span id="drawer-conmebol-count" class="drawer-item-count">--</span>
+      </button>
+      <button class="drawer-item" data-jump-league="group:nat" type="button">
+        <span>Mundial · Eliminatorias · Amist.</span>
+        <span id="drawer-nat-count" class="drawer-item-count">--</span>
+      </button>
+      <button class="drawer-item" data-jump-league="group:uefa" type="button">
+        <span>UEFA (Todos los Torneos)</span>
+        <span id="drawer-uefa-count" class="drawer-item-count">--</span>
+      </button>
+      <button class="drawer-item" data-jump-league="group:euro_dom" type="button">
+        <span>Europa y Liga Portuguesa</span>
+        <span id="drawer-euro-count" class="drawer-item-count">--</span>
+      </button>
+      <button class="drawer-item" data-jump-league="group:latam" type="button">
+        <span>Brasil y Todo Latinoamérica</span>
+        <span id="drawer-latam-count" class="drawer-item-count">--</span>
+      </button>
       <button class="drawer-item" data-jump-league="group:mls" type="button">
         <span>MLS (Estados Unidos)</span>
         <span id="drawer-mls-count" class="drawer-item-count">--</span>
-      </button>
-      <button class="drawer-item" data-jump-league="group:arg" type="button">
-        <span>Argentina (LPF / Nac. B)</span>
-        <span id="drawer-arg-count" class="drawer-item-count">--</span>
-      </button>
-      <button class="drawer-item" data-jump-league="group:uefa" type="button">
-        <span>UEFA Champions y Copas</span>
-        <span id="drawer-uefa-count" class="drawer-item-count">--</span>
-      </button>
-      <button class="drawer-item" data-jump-league="group:nat" type="button">
-        <span>Selecciones FIFA</span>
-        <span id="drawer-nat-count" class="drawer-item-count">--</span>
-      </button>
-      <button class="drawer-item" data-jump-league="group:bra" type="button">
-        <span>Brasileirão Serie A / B</span>
-        <span id="drawer-bra-count" class="drawer-item-count">--</span>
-      </button>
-      <button class="drawer-item" data-jump-league="group:euro_dom" type="button">
-        <span>Europa Top 5 Ligas</span>
-        <span id="drawer-euro-count" class="drawer-item-count">--</span>
       </button>
     </div>
 
@@ -1431,16 +1435,16 @@
     <section id="tab-matches">
       <div class="hero-split">
         <div class="hero-spotlight">
-          <img id="hero-banner-img" src="./assets/hero_aerial.jpg?v=5.0" alt="Vista aérea de estadio al anochecer" class="hero-photo" referrerpolicy="no-referrer" />
+          <img id="hero-banner-img" src="./assets/hero_aerial.jpg?v=5.1" alt="Vista aérea de estadio al anochecer" class="hero-photo" referrerpolicy="no-referrer" />
           <div class="hero-scrim"></div>
           <div class="hero-spot-body">
             <div class="hero-kicker">
-              <span id="hero-eyebrow">Edición Global</span>
+              <span id="hero-eyebrow">Prioridad Argentina &amp; Mundial</span>
               <span aria-hidden="true">·</span>
               <span id="live-sync-status">Sincronizando ligas en vivo</span>
             </div>
-            <h1 id="hero-title" class="hero-title">Fútbol Mundial en Tiempo Real</h1>
-            <p id="hero-desc" class="hero-sub">Cobertura completa de MLS, Liga Argentina, UEFA y ligas europeas con probabilidades 1X2, xG y rematadores al arco.</p>
+            <h1 id="hero-title" class="hero-title">Fútbol Argentino, Copas y Ligas del Mundo</h1>
+            <p id="hero-desc" class="hero-sub">Prioridad al fútbol argentino (LPF, Nacional B, Copa y amistosos), Libertadores, Sudamericana, Portugal, Europa, UEFA, Brasil, Latinoamérica, MLS, Eliminatorias y Mundial.</p>
             <div id="featured-match-strip" class="featured-strip"></div>
           </div>
         </div>
@@ -1471,13 +1475,13 @@
 
     <section id="tab-standings" class="hidden">
       <div class="section-banner">
-        <img src="./assets/mls_spotlight.jpg?v=5.0" alt="Estadio MLS al atardecer" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/mls_spotlight.jpg?v=5.1" alt="Estadio MLS al atardecer" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
             <div class="hero-kicker"><span>Clasificación Oficial en Vivo</span></div>
             <h1 class="hero-title">Tablas de Posiciones y Conferencias</h1>
-            <p class="hero-sub">Conferencias Este y Oeste de la MLS, Liga Argentina, Brasileirão y ligas europeas.</p>
+            <p class="hero-sub">Liga Argentina, Libertadores, Liga Portuguesa, Premier, LaLiga, Brasileirão, Latinoamérica, UEFA y Conferencias MLS.</p>
           </div>
         </div>
       </div>
@@ -1488,7 +1492,7 @@
 
     <section id="tab-parlay" class="hidden">
       <div class="section-banner">
-        <img src="./assets/ball_penalty.jpg?v=5.0" alt="Balón en el punto penal" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/ball_penalty.jpg?v=5.1" alt="Balón en el punto penal" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -1511,13 +1515,13 @@
 
     <section id="tab-rosters" class="hidden">
       <div class="section-banner">
-        <img src="./assets/tunnel_bench.jpg?v=5.0" alt="Vestuario y túnel de estadio" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/tunnel_bench.jpg?v=5.1" alt="Vestuario y túnel de estadio" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
             <div class="hero-kicker"><span>Clubes y Sedes Oficiales</span></div>
             <h1 class="hero-title">Planteles, Rematadores y Estadios</h1>
-            <p class="hero-sub">Consultá jugadores, remates por partido, escudos y estadios de MLS, Argentina, Brasil y Europa.</p>
+            <p class="hero-sub">Consultá jugadores, remates por partido, escudos y estadios de Argentina, Latinoamérica, Portugal, Europa y MLS.</p>
           </div>
         </div>
       </div>
@@ -1532,7 +1536,7 @@
 
     <section id="tab-history" class="hidden">
       <div class="section-banner">
-        <img src="./assets/hero_aerial.jpg?v=5.0" alt="Estadio iluminado" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/hero_aerial.jpg?v=5.1" alt="Estadio iluminado" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -1583,7 +1587,7 @@
   <div id="match-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-hero">
-        <img id="modal-hero-img" src="./assets/ball_penalty.jpg?v=5.0" alt="Estadio" class="modal-hero-img" referrerpolicy="no-referrer" />
+        <img id="modal-hero-img" src="./assets/ball_penalty.jpg?v=5.1" alt="Estadio" class="modal-hero-img" referrerpolicy="no-referrer" />
         <div class="modal-hero-content">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
             <h2 id="modal-title" style="font-family:var(--font-display);font-size:1.45rem;font-weight:800;">Ficha Técnica</h2>
@@ -1598,6 +1602,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=5.0.0" defer></script>
+  <script src="./app.js?v=5.1.0" defer></script>
 </body>
 </html>
