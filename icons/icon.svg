@@ -1,19 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F5D77F"/>
-      <stop offset="50%" stop-color="#D4AF37"/>
-      <stop offset="100%" stop-color="#8C6D1F"/>
+    <linearGradient id="orb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#34D399"/>
-      <stop offset="100%" stop-color="#047857"/>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="72%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#EA580C"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="108" fill="#070A0F"/>
-  <path d="M256 54L418 118V248C418 352 346 426 256 462C166 426 94 352 94 248V118L256 54Z" fill="#0E141F" stroke="url(#gold)" stroke-width="18" stroke-linejoin="round"/>
-  <path d="M256 90L384 140V246C384 328 326 388 256 420C186 388 128 328 128 246V140L256 90Z" fill="none" stroke="url(#gold)" stroke-width="5" stroke-opacity="0.45"/>
-  <circle cx="256" cy="242" r="96" fill="url(#emerald)" stroke="url(#gold)" stroke-width="10"/>
-  <polygon points="256,192 302,226 284,280 228,280 210,226" fill="#070A0F" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M256 146V192M302 226L346 212M284 280L314 318M228 280L198 318M210 226L166 212" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/>
+  <rect width="512" height="512" rx="112" fill="#111318"/>
+  <circle cx="256" cy="256" r="126" fill="url(#orb)" stroke="#0F172A" stroke-width="6"/>
+  <polygon points="256,198 308,236 288,298 224,298 204,236" fill="#1E293B"/>
+  <path d="M256 130V198M308 236L376 214M288 298L332 356M224 298L180 356M204 236L136 214" stroke="#1E293B" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="256" cy="256" rx="206" ry="74" transform="rotate(-32 256 256)" fill="none" stroke="url(#ring)" stroke-width="22"/>
+  <path d="M362 118 A 206 74 -32 0 1 416 156" fill="none" stroke="#EA580C" stroke-width="22" stroke-linecap="round"/>
 </svg>

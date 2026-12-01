@@ -1,26 +1,30 @@
-(() => {
+(function () {
   'use strict';
 
   const TARGET_LEAGUES = [
-    { slug: 'arg.1', name: 'Liga Argentina', group: 'arg' },
+    { slug: 'usa.1', name: 'MLS (EE.UU.)', group: 'mls' },
+    { slug: 'arg.1', name: 'Liga Prof. Arg.', group: 'arg' },
     { slug: 'arg.2', name: 'Primera Nacional', group: 'arg' },
     { slug: 'arg.copa', name: 'Copa Argentina', group: 'arg' },
     { slug: 'arg.supercopa', name: 'Supercopa Arg.', group: 'arg' },
     { slug: 'bra.1', name: 'Brasileirão A', group: 'bra' },
     { slug: 'bra.2', name: 'Brasileirão B', group: 'bra' },
-    { slug: 'usa.1', name: 'MLS (EE.UU.)', group: 'mls' },
-    { slug: 'uefa.champions', name: 'Champions UEFA', group: 'uefa' },
+    { slug: 'bra.copa_do_brasil', name: 'Copa do Brasil', group: 'bra' },
+    { slug: 'uefa.champions', name: 'Champions League', group: 'uefa' },
     { slug: 'uefa.europa', name: 'Europa League', group: 'uefa' },
-    { slug: 'uefa.europa.conf', name: 'Conference League', group: 'uefa' },
+    { slug: 'uefa.wchampions', name: 'Champions Fem.', group: 'uefa' },
+    { slug: 'uefa.super_cup', name: 'Supercopa UEFA', group: 'uefa' },
     { slug: 'uefa.nations', name: 'UEFA Nations League', group: 'uefa_nat' },
-    { slug: 'uefa.euro', name: 'UEFA Eurocopa', group: 'uefa_nat' },
-    { slug: 'uefa.euroq', name: 'Elim. Euro UEFA', group: 'uefa_nat' },
-    { slug: 'uefa.super_cup', name: 'UEFA Super Cup', group: 'uefa' },
-    { slug: 'uefa.wchampions', name: 'UEFA Champions Fem.', group: 'uefa' },
+    { slug: 'uefa.euro', name: 'Eurocopa UEFA', group: 'uefa_nat' },
+    { slug: 'fifa.world', name: 'Copa del Mundo FIFA', group: 'nat' },
     { slug: 'fifa.friendly', name: 'Amistosos FIFA', group: 'nat' },
-    { slug: 'fifa.world', name: 'Mundial FIFA', group: 'nat' },
-    { slug: 'fifa.worldq.conmebol', name: 'Elim. CONMEBOL', group: 'nat' },
-    { slug: 'fifa.worldq.uefa', name: 'Elim. Mundial UEFA', group: 'uefa_nat' },
+    { slug: 'fifa.olympics', name: 'JJ.OO. Fútbol', group: 'nat' },
+    { slug: 'fifa.w.olympics', name: 'JJ.OO. Fem.', group: 'nat' },
+    { slug: 'fifa.wwc', name: 'Mundial Femenino', group: 'nat' },
+    { slug: 'fifa.shebelieves', name: 'SheBelieves Cup', group: 'nat' },
+    { slug: 'fifa.cwc', name: 'Mundial de Clubes', group: 'conmebol' },
+    { slug: 'fifa.worldq.conmebol', name: 'Elim. Sudamérica', group: 'nat' },
+    { slug: 'fifa.worldq.uefa', name: 'Elim. Europa UEFA', group: 'nat' },
     { slug: 'fifa.worldq.concacaf', name: 'Elim. Concacaf', group: 'nat' },
     { slug: 'fifa.worldq.afc', name: 'Elim. Asia AFC', group: 'nat' },
     { slug: 'fifa.worldq.caf', name: 'Elim. África CAF', group: 'nat' },
@@ -84,8 +88,8 @@
   }
 
   function crestImgTag(url, alt, cls = '') {
-    const safeUrl = url && String(url).trim() ? escHtml(url) : './icons/icon.svg?v=4.0';
-    return `<img src="${safeUrl}" alt="${escHtml(alt)}" class="${cls}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./icons/icon.svg?v=4.0';" />`;
+    const safeUrl = url && String(url).trim() ? escHtml(url) : './icons/icon.svg?v=5.0';
+    return `<img src="${safeUrl}" alt="${escHtml(alt)}" class="${cls}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./icons/icon.svg?v=5.0';" />`;
   }
 
   function normName(s) {
@@ -152,6 +156,24 @@
       probBtts: Number(pBtts.toFixed(3)),
       likelyScore: bestScore,
     };
+  }
+
+  function getMatchMarkets(m) {
+    if (m && m.markets && typeof m.markets.probHome === 'number') return m.markets;
+    const lamH = (m && m.xgModel && m.xgModel.lambdaHome) || 1.4;
+    const lamA = (m && m.xgModel && m.xgModel.lambdaAway) || 1.15;
+    return computeQuickMarkets(lamH, lamA);
+  }
+
+  function getNormalized1X2(mk) {
+    const rawH = Math.max(0.02, Number(mk.probHome || 0.35));
+    const rawD = Math.max(0.02, Number(mk.probDraw || 0.27));
+    const rawA = Math.max(0.02, Number(mk.probAway || 0.38));
+    const sum = rawH + rawD + rawA;
+    const pctH = Math.round((rawH / sum) * 100);
+    const pctD = Math.round((rawD / sum) * 100);
+    const pctA = Math.max(1, 100 - pctH - pctD);
+    return { pctH, pctD, pctA };
   }
 
   function extractEspnAthleteStats(a) {
@@ -257,15 +279,21 @@
     return { live, scheduled, finished, total: live + scheduled + finished };
   }
 
+  function matchesLeagueFilter(m, filterKey) {
+    if (!filterKey || filterKey === 'all') return true;
+    const grp = m.leagueGroup || GROUP_BY_SLUG.get(m.leagueSlug) || 'other';
+    if (filterKey === 'group:mls') return grp === 'mls' || m.leagueSlug === 'usa.1';
+    if (filterKey === 'group:nat') return grp === 'nat' || grp === 'uefa_nat';
+    if (filterKey === 'group:uefa') return grp === 'uefa' || grp === 'uefa_nat';
+    if (filterKey === 'group:arg') return grp === 'arg';
+    if (filterKey === 'group:bra') return grp === 'bra';
+    if (filterKey === 'group:euro_dom') return grp === 'euro_dom';
+    return m.leagueSlug === filterKey;
+  }
+
   function updateAccurateStatusHeader() {
     const c = getStatusCounts(state.matches);
     setStatus(`${c.live} en vivo · ${c.scheduled} próximos · ${c.finished} fin.`);
-    const kLive = document.getElementById('kpi-live');
-    const kSched = document.getElementById('kpi-sched');
-    const kFin = document.getElementById('kpi-fin');
-    if (kLive) kLive.textContent = String(c.live);
-    if (kSched) kSched.textContent = String(c.scheduled);
-    if (kFin) kFin.textContent = String(c.finished);
 
     const dMatches = document.getElementById('drawer-count-matches');
     const dRosters = document.getElementById('drawer-count-rosters');
@@ -286,50 +314,113 @@
     if (dEuro) dEuro.textContent = String(state.matches.filter((m) => matchesLeagueFilter(m, 'group:euro_dom')).length);
   }
 
-  function matchesLeagueFilter(m, filterKey) {
-    if (!filterKey || filterKey === 'all') return true;
-    const grp = m.leagueGroup || GROUP_BY_SLUG.get(m.leagueSlug) || 'other';
-    if (filterKey === 'group:mls') return grp === 'mls' || m.leagueSlug === 'usa.1';
-    if (filterKey === 'group:nat') return grp === 'nat' || grp === 'uefa_nat';
-    if (filterKey === 'group:uefa') return grp === 'uefa' || grp === 'uefa_nat';
-    if (filterKey === 'group:arg') return grp === 'arg';
-    if (filterKey === 'group:bra') return grp === 'bra';
-    if (filterKey === 'group:euro_dom') return grp === 'euro_dom';
-    return m.leagueSlug === filterKey;
-  }
-
   function updateHeroForContext() {
     const img = document.getElementById('hero-banner-img');
     const eye = document.getElementById('hero-eyebrow');
     const title = document.getElementById('hero-title');
     const desc = document.getElementById('hero-desc');
-    const cta = document.getElementById('hero-standings-btn');
-    if (!img || !eye || !title || !desc) return;
+    if (img && eye && title && desc) {
+      if (state.selectedLeague === 'group:mls' || state.selectedLeague === 'usa.1') {
+        img.src = './assets/mls_spotlight.jpg?v=5.0';
+        eye.textContent = 'Major League Soccer · EE.UU.';
+        title.textContent = 'MLS · Partidos, Playoffs y Conferencias';
+        desc.textContent = 'Seguimiento completo de la MLS: cruces en vivo, calendario de clubes, rematadores al arco, estadios y tablas Este y Oeste.';
+      } else if (state.selectedLeague === 'group:uefa' || state.selectedLeague === 'group:nat') {
+        img.src = './assets/tunnel_bench.jpg?v=5.0';
+        eye.textContent = state.selectedLeague === 'group:uefa' ? 'Competiciones UEFA' : 'Selecciones FIFA';
+        title.textContent = state.selectedLeague === 'group:uefa' ? 'Noches Europeas · Champions y Copas' : 'Fútbol Internacional de Selecciones';
+        desc.textContent = 'Probabilidades 1X2 por Poisson, alineaciones confirmadas, mercados de goles, córners y top rematadores.';
+      } else if (state.selectedLeague === 'group:arg' || state.selectedLeague === 'arg.1' || state.selectedLeague === 'arg.2') {
+        img.src = './assets/hero_aerial.jpg?v=5.0';
+        eye.textContent = 'Fútbol Argentino · LPF y Nacional B';
+        title.textContent = 'Liga Profesional, Nacional B y Copas';
+        desc.textContent = 'Horarios de Argentina (ART), peso de localía, promedios de remates al arco y planteles oficiales.';
+      } else {
+        img.src = './assets/hero_aerial.jpg?v=5.0';
+        eye.textContent = 'Edición Global';
+        title.textContent = 'Fútbol Mundial en Tiempo Real';
+        desc.textContent = 'Cobertura integral de MLS, Liga Argentina, UEFA, Selecciones y Top 5 de Europa con probabilidades 1X2, xG y rematadores.';
+      }
+    }
 
-    if (state.selectedLeague === 'group:mls' || state.selectedLeague === 'usa.1') {
-      img.src = './assets/banner_mls.jpg?v=4.0';
-      eye.textContent = 'Major League Soccer · Estados Unidos';
-      title.textContent = 'MLS · Partidos, Playoffs y Conferencias';
-      desc.textContent = 'Seguimiento integral de la MLS: cruces en vivo, calendario de clubes, rematadores al arco, estadios y tablas Este y Oeste.';
-      if (cta) { cta.textContent = 'Ver Tabla MLS'; cta.dataset.jumpStanding = 'usa.1'; }
-    } else if (state.selectedLeague === 'group:uefa' || state.selectedLeague === 'group:nat') {
-      img.src = './assets/banner_tunnel.jpg?v=4.0';
-      eye.textContent = state.selectedLeague === 'group:uefa' ? 'Competiciones UEFA' : 'Selecciones FIFA';
-      title.textContent = state.selectedLeague === 'group:uefa' ? 'Noches Europeas · Champions y Copas' : 'Fútbol Internacional de Selecciones';
-      desc.textContent = 'Modelos Poisson xG, alineaciones confirmadas, mercados 1X2, córners, tarjetas y mejores rematadores por encuentro.';
-      if (cta) { cta.textContent = 'Ver Posiciones'; cta.dataset.jumpStanding = state.selectedLeague === 'group:uefa' ? 'uefa.champions' : 'arg.1'; }
-    } else if (state.selectedLeague === 'group:arg' || state.selectedLeague === 'arg.1' || state.selectedLeague === 'arg.2') {
-      img.src = './assets/hero_stadium.jpg?v=4.0';
-      eye.textContent = 'Fútbol Argentino · LPF y Nacional B';
-      title.textContent = 'Liga Profesional, Primera Nacional y Copas';
-      desc.textContent = 'Partidos en hora argentina (ART), análisis estadístico de localía, promedios de remates y planteles actualizados.';
-      if (cta) { cta.textContent = 'Ver Tabla LPF'; cta.dataset.jumpStanding = 'arg.1'; }
-    } else {
-      img.src = './assets/hero_stadium.jpg?v=4.0';
-      eye.textContent = 'Jornada Global';
-      title.textContent = 'Centro Táctico y Mercados en Vivo';
-      desc.textContent = 'Modelos Poisson xG, rematadores al arco, MLS completa, Liga Argentina, UEFA y ligas europeas en tiempo real.';
-      if (cta) { cta.textContent = 'Ver Tabla MLS'; cta.dataset.jumpStanding = 'usa.1'; }
+    const scoped = state.matches.filter((m) => matchesLeagueFilter(m, state.selectedLeague));
+    const pool = scoped.length > 0 ? scoped : state.matches;
+    const priority = pool.slice().sort((a, b) => {
+      const w = { live: 0, scheduled: 1, finished: 2 };
+      const diff = (w[a.status] ?? 9) - (w[b.status] ?? 9);
+      if (diff !== 0) return diff;
+      if (a.status === 'finished') return String(b.dateUtc || '').localeCompare(String(a.dateUtc || ''));
+      return String(a.dateUtc || '').localeCompare(String(b.dateUtc || ''));
+    });
+
+    const featuredStrip = document.getElementById('featured-match-strip');
+    if (featuredStrip) {
+      const top = priority[0];
+      if (!top) {
+        featuredStrip.innerHTML = '<span style="font-size:0.84rem;color:#D1D5DB;">Cargando encuentro destacado...</span>';
+      } else {
+        const midTxt = top.status === 'scheduled' ? 'VS' : `${top.homeScore} - ${top.awayScore}`;
+        const standingsSlug = STANDINGS_LEAGUES.some((s) => s.slug === top.leagueSlug)
+          ? top.leagueSlug
+          : (state.selectedLeague === 'group:mls' ? 'usa.1' : state.selectedLeague === 'group:arg' ? 'arg.1' : 'usa.1');
+        featuredStrip.innerHTML = `
+          <div class="featured-teams">
+            <img src="${escHtml(top.homeCrest || './icons/icon.svg?v=5.0')}" alt="${escHtml(top.home)}" class="featured-crest" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./icons/icon.svg?v=5.0';" />
+            <span>${escHtml(top.home)}</span>
+            <span class="mono" style="color:#93C5FD;padding:0 4px;">${escHtml(midTxt)}</span>
+            <span>${escHtml(top.away)}</span>
+            <img src="${escHtml(top.awayCrest || './icons/icon.svg?v=5.0')}" alt="${escHtml(top.away)}" class="featured-crest" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='./icons/icon.svg?v=5.0';" />
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="mono" style="font-size:0.74rem;color:#D1D5DB;">${escHtml(top.league)} · ${escHtml(top.status === 'live' ? (top.statusText || 'EN VIVO') : top.date)}</span>
+            <button class="btn btn-primary" data-featured-detail="${escHtml(top.id)}" type="button">Abrir Ficha</button>
+            <button class="btn" id="hero-standings-quick" data-jump-standing="${escHtml(standingsSlug)}" type="button" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.25);color:#FFFFFF;">Ver Posiciones</button>
+          </div>`;
+
+        const fBtn = featuredStrip.querySelector('[data-featured-detail]');
+        if (fBtn) fBtn.onclick = () => void openMatchDetail(fBtn.getAttribute('data-featured-detail'));
+        const sBtn = document.getElementById('hero-standings-quick');
+        if (sBtn) {
+          sBtn.onclick = () => {
+            const target = sBtn.getAttribute('data-jump-standing') || 'usa.1';
+            state.selectedStandingsLeague = target;
+            switchTab('standings');
+            void loadStandings(target);
+          };
+        }
+      }
+    }
+
+    const agendaKpi = document.getElementById('agenda-kpi-line');
+    const agendaList = document.getElementById('agenda-list');
+    const counts = getStatusCounts(pool);
+    if (agendaKpi) {
+      agendaKpi.textContent = `${counts.live} vivo · ${counts.scheduled} próx.`;
+    }
+    if (agendaList) {
+      const agendaItems = priority.slice(0, 4);
+      if (agendaItems.length === 0) {
+        agendaList.innerHTML = '<div style="padding:18px 0;font-size:0.84rem;color:var(--muted);">No hay encuentros cargados para esta vista.</div>';
+      } else {
+        agendaList.innerHTML = agendaItems.map((m) => {
+          const scoreLabel = m.status === 'scheduled' ? m.date.replace(/\d{4}\s*/, '') : `${m.homeScore}-${m.awayScore} · ${m.status === 'live' ? (m.statusText || 'VIVO') : 'FIN'}`;
+          return `
+            <button class="agenda-row" data-agenda-detail="${escHtml(m.id)}" type="button">
+              <div style="min-width:0;">
+                <div class="agenda-teams">
+                  ${crestImgTag(m.homeCrest, m.home, 'agenda-crest')}
+                  <span>${escHtml(m.home)} vs ${escHtml(m.away)}</span>
+                  ${crestImgTag(m.awayCrest, m.away, 'agenda-crest')}
+                </div>
+                <div class="agenda-meta">${escHtml(m.league)} · ${escHtml(scoreLabel)}</div>
+              </div>
+              <div class="agenda-prob">${escHtml(m.probability)} · ${escHtml(m.odds)}</div>
+            </button>`;
+        }).join('');
+        agendaList.querySelectorAll('[data-agenda-detail]').forEach((b) => {
+          b.onclick = () => void openMatchDetail(b.getAttribute('data-agenda-detail'));
+        });
+      }
     }
   }
 
@@ -358,19 +449,21 @@
         statusText: stType.shortDetail || stType.detail || prev.statusText || status,
         homeScore: String(hScore != null ? hScore : '0'),
         awayScore: String(aScore != null ? aScore : '0'),
-        date: formatArgDate(ev.date || prev.dateUtc),
-        dateUtc: ev.date || prev.dateUtc,
+        venue: (comp.venue && comp.venue.fullName) || prev.venue || '',
+        dateUtc: ev.date || prev.dateUtc || '',
+        date: ev.date ? formatArgDate(ev.date) : prev.date,
       });
     }
 
-    const hName = (hc.team && (hc.team.displayName || hc.team.name)) || 'Local';
-    const aName = (ac.team && (ac.team.displayName || ac.team.name)) || 'Visitante';
+    const hName = (hc.team && (hc.team.displayName || hc.team.shortDisplayName || hc.team.name)) || 'Local';
+    const aName = (ac.team && (ac.team.displayName || ac.team.shortDisplayName || ac.team.name)) || 'Visita';
     const mk = computeQuickMarkets(1.42, 1.15);
     const pick1X = mk.prob1X >= mk.probX2;
     const prob = pick1X ? mk.prob1X : mk.probX2;
     const odds = (0.94 / Math.max(0.2, prob)).toFixed(2);
     const hid = String((hc.team && hc.team.id) || '');
     const aid = String((ac.team && ac.team.id) || '');
+
     return {
       id: eid,
       leagueSlug: lg.slug,
@@ -389,6 +482,8 @@
       awayCrest: (ac.team && (ac.team.logo || (ac.team.logos && ac.team.logos[0] && ac.team.logos[0].href))) || (aid ? `https://a.espncdn.com/i/teamlogos/soccer/500/${aid}.png` : ''),
       homeScore: String(hScore != null ? hScore : '0'),
       awayScore: String(aScore != null ? aScore : '0'),
+      homeForm: hc.form || '',
+      awayForm: ac.form || '',
       homeSquad: [],
       awaySquad: [],
       topShooters: { home: [], away: [] },
@@ -399,7 +494,7 @@
       corners: 'Más de 8.5 Córners',
       cards: 'Más de 3.5 Tarjetas',
       shots: 'Remates esp.: 8.0+',
-      topShooter: 'Tocá Análisis Completo para ranking en vivo',
+      topShooter: 'Abrí Ficha y XI para ranking de remates en vivo',
       likelyScore: mk.likelyScore,
       markets: mk,
       analysis: 'Actualizado en tiempo real desde ESPN Public Soccer API.',
@@ -441,7 +536,6 @@
     const nowMs = Date.now();
     const cutoffFutureMs = nowMs + 28 * 24 * 60 * 60 * 1000;
 
-    // Seed with cached backend matches (preserving MLS + multi-day fixtures)
     state.matches.forEach((m) => {
       const id = String(m.id || '');
       if (!id) return;
@@ -464,7 +558,6 @@
           const events = Array.isArray(data.events) ? data.events : [];
           const pastDays = lg.slug === 'usa.1' ? 24 : 12;
           const cutoffPastMs = nowMs - pastDays * 24 * 60 * 60 * 1000;
-
           events.forEach((ev) => {
             const eid = String(ev.id || '');
             if (!eid) return;
@@ -481,7 +574,6 @@
       })
     );
 
-    // Extra MLS resilience: if backend JSON didn't supply enough MLS fixtures, fetch MLS team schedules directly
     const currentMlsCount = Array.from(mergedById.values()).filter((m) => m.leagueSlug === 'usa.1').length;
     if (currentMlsCount < 10) {
       try {
@@ -540,6 +632,7 @@
     const argCount = state.matches.filter((m) => matchesLeagueFilter(m, 'group:arg')).length;
     const braCount = state.matches.filter((m) => matchesLeagueFilter(m, 'group:bra')).length;
     const mlsCount = state.matches.filter((m) => matchesLeagueFilter(m, 'group:mls')).length;
+    const euroCount = state.matches.filter((m) => matchesLeagueFilter(m, 'group:euro_dom')).length;
 
     const leagueChips = [
       { key: 'all', label: `Todas (${state.matches.length})` },
@@ -548,6 +641,7 @@
       { key: 'group:uefa', label: `UEFA (${uefaCount})` },
       { key: 'group:nat', label: `Selecciones (${natCount})` },
       { key: 'group:bra', label: `Brasil (${braCount})` },
+      { key: 'group:euro_dom', label: `Europa Top 5 (${euroCount})` },
     ];
 
     TARGET_LEAGUES.forEach((lg) => {
@@ -561,13 +655,12 @@
     const lBox = document.getElementById('league-chips');
     if (lBox) {
       lBox.innerHTML = leagueChips.map((item) => {
-        const cls = item.key === state.selectedLeague ? 'filter-tab active' : 'filter-tab';
+        const cls = item.key === state.selectedLeague ? 'league-tab active' : 'league-tab';
         return `<button class="${cls}" data-league="${escHtml(item.key)}" type="button">${escHtml(item.label)}</button>`;
       }).join('');
       lBox.querySelectorAll('button').forEach((b) => {
         b.onclick = () => {
           state.selectedLeague = b.getAttribute('data-league');
-          updateHeroForContext();
           renderChips();
           renderMatches();
         };
@@ -598,15 +691,21 @@
     }
   }
 
+  function renderFormStrip(formStr) {
+    const clean = String(formStr || '').toUpperCase().replace(/[^WDL]/g, '').slice(-5);
+    if (!clean) return '';
+    return `<div class="form-strip" aria-label="Últimos resultados">${clean.split('').map((ch) => `<span class="form-char form-${ch}">${ch}</span>`).join('')}</div>`;
+  }
+
   function renderShootersCardHtml(m) {
     const ts = m.topShooters || {};
     const hLead = (ts.home && ts.home[0]) || null;
     const aLead = (ts.away && ts.away[0]) || null;
     if (!hLead && !aLead) {
       return `
-        <div class="shooters-strip">
-          <div class="shooters-strip-head"><span>REMATADORES DESTACADOS</span><span>Modelo 1+ al arco</span></div>
-          <div class="shooter-sub">${escHtml(m.topShooter || 'Abrí Análisis Completo para ver ranking de remates')}</div>
+        <div class="shooters-block">
+          <div class="shooters-head"><span>Rematadores destacados</span><span>1+ al arco</span></div>
+          <div class="shooter-sub">${escHtml(m.topShooter || 'Abrí Ficha y XI para ver ranking en vivo')}</div>
         </div>`;
     }
     const row = (s) => {
@@ -616,17 +715,17 @@
         ? `${s.shotsPerGame} rem/pj · ${s.sotPerGame} arco/pj`
         : `Pos. ${s.position || '-'}`;
       return `
-        <div class="shooter-row">
-          <div class="shooter-info">
+        <div class="shooter-item">
+          <div>
             <div><strong>${escHtml(s.name)}</strong>${s.starter ? ' (Titular)' : ''}</div>
             <div class="shooter-sub">${escHtml(s.team)} · ${escHtml(statsStr)}</div>
           </div>
-          <span class="shooter-pct">${pct}%</span>
+          <span class="shooter-prob">${pct}%</span>
         </div>`;
     };
     return `
-      <div class="shooters-strip">
-        <div class="shooters-strip-head"><span>MEJORES CHANCES DE REMATE</span><span>1+ al arco</span></div>
+      <div class="shooters-block">
+        <div class="shooters-head"><span>Rematadores clave</span><span>1+ al arco</span></div>
         ${row(hLead)}
         ${row(aLead)}
       </div>`;
@@ -655,7 +754,7 @@
       list.innerHTML = `
         <div class="panel-card" style="grid-column:1/-1;text-align:center;padding:34px 20px;">
           <p style="color:var(--muted);font-size:0.94rem;margin-bottom:14px;">No hay partidos ${state.selectedStatus === 'live' ? 'en vivo en este instante ' : ''}para este filtro.</p>
-          <button id="empty-reset-btn" class="btn btn-gold" type="button">Mostrar todos los partidos</button>
+          <button id="empty-reset-btn" class="btn btn-primary" type="button">Mostrar todos los partidos</button>
         </div>`;
       const rb = document.getElementById('empty-reset-btn');
       if (rb) rb.onclick = () => {
@@ -669,62 +768,73 @@
 
     list.innerHTML = filtered.map((m) => {
       const stCls = m.status === 'live' ? 'is-live' : m.status === 'scheduled' ? 'is-scheduled' : '';
-      const liveDot = m.status === 'live' ? '<span class="live-indicator" aria-hidden="true"></span>' : '';
+      const liveDot = m.status === 'live' ? '<span class="live-dot" aria-hidden="true"></span>' : '';
       const inParlay = state.parlayLegs.some((l) => l.matchId === m.id);
-      const probNum = Math.max(8, Math.min(96, parseInt(String(m.probability || '60').replace(/\D/g, ''), 10) || 60));
+      const mk = getMatchMarkets(m);
+      const split = getNormalized1X2(mk);
 
       return `
-        <article class="pro-card">
-          <div class="card-meta-row">
-            <span class="card-league-txt">${escHtml(m.league)} · ${escHtml(m.date)}</span>
-            <span class="card-status-txt ${stCls}">${liveDot}${escHtml(m.statusText || m.status)}</span>
+        <article class="match-card">
+          <div class="match-meta-row">
+            <span class="match-league">${escHtml(m.league)} · ${escHtml(m.date)}</span>
+            <span class="match-state ${stCls}">${liveDot}${escHtml(m.statusText || m.status)}</span>
           </div>
 
-          <div class="scoreboard-row">
-            <div class="team-col">
-              <div class="crest-frame">${crestImgTag(m.homeCrest, m.home)}</div>
-              <span class="team-label">${escHtml(m.home)}</span>
+          <div class="matchup-row">
+            <div class="club-col">
+              <div class="crest-disc">${crestImgTag(m.homeCrest, m.home)}</div>
+              <span class="club-name">${escHtml(m.home)}</span>
+              ${renderFormStrip(m.homeForm)}
             </div>
 
-            <div class="score-center">
-              <div class="score-figure">${m.status === 'scheduled' ? 'VS' : `${escHtml(m.homeScore)} - ${escHtml(m.awayScore)}`}</div>
-              <div class="score-est">Est. ${escHtml(m.likelyScore || '-')}</div>
+            <div class="score-mid">
+              <div class="score-num">${m.status === 'scheduled' ? 'VS' : `${escHtml(m.homeScore)} - ${escHtml(m.awayScore)}`}</div>
+              <div class="score-proj mono">Est. ${escHtml(m.likelyScore || mk.likelyScore || '-')}</div>
             </div>
 
-            <div class="team-col away">
-              <div class="crest-frame">${crestImgTag(m.awayCrest, m.away)}</div>
-              <span class="team-label">${escHtml(m.away)}</span>
-            </div>
-          </div>
-
-          <div class="divider-line"></div>
-
-          <div class="prediction-row">
-            <div class="prediction-top">
-              <span class="pick-name">${escHtml(m.prediction)}</span>
-              <span class="pick-odds">${escHtml(m.probability)} · ${escHtml(m.odds)}</span>
-            </div>
-            <div class="prob-track" aria-hidden="true">
-              <div class="prob-fill" style="width:${probNum}%;"></div>
+            <div class="club-col away">
+              <div class="crest-disc">${crestImgTag(m.awayCrest, m.away)}</div>
+              <span class="club-name">${escHtml(m.away)}</span>
+              ${renderFormStrip(m.awayForm)}
             </div>
           </div>
 
-          <div class="telemetry-grid">
-            <div class="telemetry-item"><span>Goles</span><strong>${escHtml(m.goals)}</strong></div>
-            <div class="telemetry-item"><span>Córners</span><strong>${escHtml(m.corners)}</strong></div>
-            <div class="telemetry-item"><span>Tarjetas</span><strong>${escHtml(m.cards || '3.5+')}</strong></div>
-            <div class="telemetry-item"><span>Remates</span><strong>${escHtml(m.shots)}</strong></div>
+          <div class="hairline"></div>
+
+          <div class="split-1x2">
+            <div class="split-bar" aria-hidden="true">
+              <div class="split-h" style="width:${split.pctH}%;"></div>
+              <div class="split-d" style="width:${split.pctD}%;"></div>
+              <div class="split-a" style="width:${split.pctA}%;"></div>
+            </div>
+            <div class="split-labels mono">
+              <span>1 Local ${split.pctH}%</span>
+              <span>X ${split.pctD}%</span>
+              <span>2 Visita ${split.pctA}%</span>
+            </div>
           </div>
 
-          <div class="divider-line"></div>
+          <div class="pick-row">
+            <span class="pick-label">${escHtml(m.prediction)}</span>
+            <span class="pick-odds">${escHtml(m.probability)} · ${escHtml(m.odds)}</span>
+          </div>
+
+          <div class="stat-grid-4">
+            <div class="stat-pair"><span>Goles</span><strong>${escHtml(m.goals)}</strong></div>
+            <div class="stat-pair"><span>Córners</span><strong>${escHtml(m.corners)}</strong></div>
+            <div class="stat-pair"><span>Tarjetas</span><strong>${escHtml(m.cards || '3.5+')}</strong></div>
+            <div class="stat-pair"><span>Remates</span><strong>${escHtml(m.shots)}</strong></div>
+          </div>
+
+          <div class="hairline"></div>
 
           ${renderShootersCardHtml(m)}
 
-          <p class="analysis-copy">${escHtml(m.analysis)}</p>
+          <p class="note-text">${escHtml(m.analysis)}</p>
 
-          <div class="card-footer-actions">
-            <button class="btn" data-detail="${escHtml(m.id)}" type="button">Análisis Completo</button>
-            <button class="btn ${inParlay ? 'btn-gold' : 'btn-accent'}" data-add-leg="${escHtml(m.id)}" type="button">${inParlay ? 'En Boleto' : '+ Combinada'}</button>
+          <div class="card-actions">
+            <button class="btn" data-detail="${escHtml(m.id)}" type="button">Ficha y XI</button>
+            <button class="btn ${inParlay ? 'btn-copper' : 'btn-primary'}" data-add-leg="${escHtml(m.id)}" type="button">${inParlay ? 'En Boleto' : '+ Combinada'}</button>
           </div>
         </article>`;
     }).join('');
@@ -783,25 +893,25 @@
         <div class="kpi-card"><div class="kpi-val">${state.parlayLegs.length ? totalOdds.toFixed(2) : '0.00'}</div><div class="kpi-lbl">Cuota Combinada</div></div>
         <div class="kpi-card"><div class="kpi-val">${state.parlayLegs.length ? Math.round(jointProb * 100) + '%' : '0%'}</div><div class="kpi-lbl">Probabilidad Conjunta</div></div>
         <div class="kpi-card"><div class="kpi-val">${(quarterKellyPct * 100).toFixed(1)}%</div><div class="kpi-lbl">Fracción Kelly (0.25x)</div></div>
-        <div class="kpi-card"><div class="kpi-val" style="color:var(--emerald);">$${stake.toLocaleString('es-AR')}</div><div class="kpi-lbl">Stake Sugerido</div></div>`;
+        <div class="kpi-card"><div class="kpi-val" style="color:var(--win);">$${stake.toLocaleString('es-AR')}</div><div class="kpi-lbl">Stake Sugerido</div></div>`;
     }
 
     if (listBox) {
       if (state.parlayLegs.length === 0) {
         listBox.innerHTML = `
           <div class="panel-card" style="grid-column:1/-1;">
-            <p style="font-size:0.9rem;color:var(--muted);">No hay selecciones en tu boleto todavía. Tocá <strong>+ Combinada</strong> en cualquier partido o usá <strong>Auto-Armar Combinada Óptima</strong>.</p>
+            <p style="font-size:0.9rem;color:var(--muted);">No hay selecciones en tu boleto todavía. Tocá <strong>+ Combinada</strong> en cualquier partido o usá <strong>Auto-Armar Óptima</strong>.</p>
           </div>`;
       } else {
         listBox.innerHTML = state.parlayLegs.map((l) => `
-          <div class="pro-card">
-            <div class="card-meta-row">
-              <span class="card-league-txt">${escHtml(l.league)}</span>
+          <div class="match-card">
+            <div class="match-meta-row">
+              <span class="match-league">${escHtml(l.league)}</span>
               <button class="btn" data-rm-leg="${escHtml(l.matchId)}" type="button">Quitar</button>
             </div>
             <div style="font-size:1rem;font-weight:700;">${escHtml(l.matchLabel)}</div>
-            <div class="prediction-top">
-              <span class="pick-name">${escHtml(l.pick)}</span>
+            <div class="pick-row">
+              <span class="pick-label">${escHtml(l.pick)}</span>
               <span class="pick-odds">Cuota ${l.odds.toFixed(2)}</span>
             </div>
           </div>`).join('');
@@ -872,7 +982,7 @@
         groups.push({ title: data.name || 'Tabla General', rows: processEntries(data.standings.entries) });
       }
       state.standingsCache[slug] = groups;
-    } catch (err) {
+    } catch {
       state.standingsError = 'No se pudo cargar la tabla de posiciones en este momento.';
     } finally {
       state.standingsLoading = false;
@@ -885,7 +995,7 @@
     const box = document.getElementById('standings-container');
     if (rail) {
       rail.innerHTML = STANDINGS_LEAGUES.map((lg) => {
-        const cls = lg.slug === state.selectedStandingsLeague ? 'filter-tab active' : 'filter-tab';
+        const cls = lg.slug === state.selectedStandingsLeague ? 'league-tab active' : 'league-tab';
         return `<button class="${cls}" data-st-lg="${escHtml(lg.slug)}" type="button">${escHtml(lg.label)}</button>`;
       }).join('');
       rail.querySelectorAll('button').forEach((b) => {
@@ -899,7 +1009,7 @@
       return;
     }
     if (state.standingsError) {
-      box.innerHTML = `<div class="panel-card" style="grid-column:1/-1;"><p style="color:var(--crimson);margin-bottom:10px;">${escHtml(state.standingsError)}</p><button id="retry-standings" class="btn btn-gold" type="button">Reintentar</button></div>`;
+      box.innerHTML = `<div class="panel-card" style="grid-column:1/-1;"><p style="color:var(--live);margin-bottom:10px;">${escHtml(state.standingsError)}</p><button id="retry-standings" class="btn btn-primary" type="button">Reintentar</button></div>`;
       const rBtn = document.getElementById('retry-standings');
       if (rBtn) rBtn.onclick = () => {
         delete state.standingsCache[state.selectedStandingsLeague];
@@ -919,9 +1029,9 @@
 
     box.innerHTML = groups.map((g) => `
       <div class="table-card">
-        <div class="table-card-head">
-          <h2 class="table-card-title">${escHtml(g.title)}</h2>
-          <span style="font-size:0.78rem;color:var(--muted);">${g.rows.length} equipos</span>
+        <div class="table-head">
+          <h2 class="table-title">${escHtml(g.title)}</h2>
+          <span class="mono" style="font-size:0.78rem;color:var(--muted);">${g.rows.length} equipos</span>
         </div>
         <div class="table-scroll">
           <table class="pro-table">
@@ -939,18 +1049,22 @@
               </tr>
             </thead>
             <tbody>
-              ${g.rows.map((r, i) => `
-                <tr>
-                  <td class="tabular" style="color:${i < 4 ? 'var(--gold-bright)' : 'var(--muted)'};font-weight:700;">${r.rank <= 40 ? r.rank : i + 1}</td>
-                  <td><div class="tbl-team-cell">${crestImgTag(r.logo, r.name)}<span>${escHtml(r.name)}</span></div></td>
-                  <td>${escHtml(r.gp)}</td>
-                  <td>${escHtml(r.w)}</td>
-                  <td>${escHtml(r.d)}</td>
-                  <td>${escHtml(r.l)}</td>
-                  <td>${escHtml(r.gf)}:${escHtml(r.ga)}</td>
-                  <td style="color:${String(r.gd).startsWith('-') ? 'var(--crimson)' : 'var(--emerald)'};">${escHtml(r.gd)}</td>
-                  <td style="font-weight:800;color:var(--text);">${escHtml(r.pts)}</td>
-                </tr>`).join('')}
+              ${g.rows.map((r, i) => {
+                const posColor = i < 4 ? 'var(--cobalt)' : (i < 9 && g.rows.length >= 14 ? 'var(--copper)' : 'var(--muted)');
+                const gdColor = String(r.gd).startsWith('-') ? 'var(--live)' : 'var(--win)';
+                return `
+                  <tr>
+                    <td class="mono" style="color:${posColor};font-weight:700;">${r.rank <= 40 ? r.rank : i + 1}</td>
+                    <td><div class="tbl-team">${crestImgTag(r.logo, r.name)}<span>${escHtml(r.name)}</span></div></td>
+                    <td>${escHtml(r.gp)}</td>
+                    <td>${escHtml(r.w)}</td>
+                    <td>${escHtml(r.d)}</td>
+                    <td>${escHtml(r.l)}</td>
+                    <td>${escHtml(r.gf)}:${escHtml(r.ga)}</td>
+                    <td style="color:${gdColor};font-weight:600;">${escHtml(r.gd)}</td>
+                    <td style="font-weight:800;color:var(--text);">${escHtml(r.pts)}</td>
+                  </tr>`;
+              }).join('')}
             </tbody>
           </table>
         </div>
@@ -978,6 +1092,7 @@
         };
       }).filter((x) => x.name);
     };
+
     let list = await loadSlug(slug);
     const totShots = list.reduce((acc, p) => acc + (p.totalShots || 0), 0);
     if (totShots === 0 && (slug === 'arg.copa' || slug === 'arg.supercopa')) {
@@ -991,10 +1106,30 @@
     const m = state.matches.find((x) => x.id === matchId);
     if (!m) return;
     const modal = document.getElementById('match-modal');
+    const heroImg = document.getElementById('modal-hero-img');
     const title = document.getElementById('modal-title');
+    const subHeader = document.getElementById('modal-sub-header');
     const body = document.getElementById('modal-body');
+
+    if (heroImg) {
+      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=5.0';
+      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=5.0';
+      else heroImg.src = './assets/ball_penalty.jpg?v=5.0';
+    }
     if (title) title.textContent = `${m.home} vs ${m.away}`;
-    if (body) body.innerHTML = '<p style="color:var(--gold-bright);font-size:0.88rem;">Cargando alineaciones, mercados y estadísticas de remates en vivo...</p>';
+    if (subHeader) {
+      const scoreBadge = m.status === 'scheduled' ? 'Programado' : `${m.homeScore} - ${m.awayScore} · ${m.statusText || m.status}`;
+      subHeader.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:0.8rem;color:#D1D5DB;">
+          <span>${escHtml(m.league)}</span>
+          <span aria-hidden="true">·</span>
+          <span class="mono">${escHtml(m.date)}</span>
+          ${m.venue ? `<span aria-hidden="true">·</span><span>${escHtml(m.venue)}</span>` : ''}
+          <span aria-hidden="true">·</span>
+          <span class="mono" style="color:#93C5FD;font-weight:700;">${escHtml(scoreBadge)}</span>
+        </div>`;
+    }
+    if (body) body.innerHTML = '<p style="color:var(--cobalt);font-size:0.9rem;font-weight:600;">Cargando alineaciones, mercados y estadísticas de remates en vivo...</p>';
     if (modal) modal.classList.add('open');
 
     let homePlayers = Array.isArray(m.homeSquad) ? m.homeSquad.slice() : [];
@@ -1072,7 +1207,7 @@
 
     const lamH = (m.xgModel && m.xgModel.lambdaHome) || 1.4;
     const lamA = (m.xgModel && m.xgModel.lambdaAway) || 1.15;
-    const mk = m.markets || computeQuickMarkets(lamH, lamA);
+    const mk = getMatchMarkets(m);
     const topH = (m.topShooters && m.topShooters.home && m.topShooters.home.length > 0 && homePlayers.length === (m.homeSquad || []).length)
       ? m.topShooters.home
       : computeTopShootersJS(homePlayers, m.home, lamH, homeConf, 3);
@@ -1080,108 +1215,165 @@
       ? m.topShooters.away
       : computeTopShootersJS(awayPlayers, m.away, lamA, awayConf, 3);
 
-    const probBar = (lbl, val) => {
+    const probBar = (lbl, val, fillCls = 'prob-fill-cobalt') => {
       const pct = Math.round((val || 0) * 100);
       return `
-        <div style="margin-bottom:8px;">
-          <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:3px;">
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px;">
             <span style="color:var(--text-soft);">${escHtml(lbl)}</span>
-            <span class="tabular" style="font-weight:700;color:var(--gold-bright);">${pct}%</span>
+            <span class="mono" style="font-weight:700;color:var(--text);">${pct}%</span>
           </div>
-          <div class="prob-track"><div class="prob-fill" style="width:${pct}%;"></div></div>
+          <div class="prob-track"><div class="${fillCls}" style="width:${pct}%;"></div></div>
         </div>`;
     };
 
     const renderShooterList = (arr) => arr.length === 0
-      ? '<p style="font-size:0.78rem;color:var(--muted);">Sin estadísticas de remates cargadas aún.</p>'
+      ? '<p style="font-size:0.8rem;color:var(--muted);">Sin estadísticas de remates cargadas aún.</p>'
       : arr.map((s, idx) => `
           <div class="player-line">
             <div>
               <strong>#${idx + 1} ${escHtml(s.name)}</strong>${s.starter ? ' (Titular)' : ''}
-              <div style="font-size:0.72rem;color:var(--muted);">${escHtml(s.position)} · ${s.shotsPerGame} rem/pj · ${s.sotPerGame} arco/pj · ${s.goals} goles</div>
+              <div style="font-size:0.74rem;color:var(--muted);">${escHtml(s.position)} · ${s.shotsPerGame} rem/pj · ${s.sotPerGame} arco/pj · ${s.goals} goles</div>
             </div>
-            <span class="shooter-pct">${Math.round((s.prob1PlusSot || 0.35) * 100)}%</span>
+            <span class="shooter-prob">${Math.round((s.prob1PlusSot || 0.35) * 100)}%</span>
           </div>`).join('');
 
     const renderList = (arr) => arr.length === 0
-      ? '<p style="font-size:0.78rem;color:var(--muted);">Alineación oficial pendiente de confirmación previa al partido.</p>'
+      ? '<p style="font-size:0.8rem;color:var(--muted);">Alineación oficial pendiente de confirmación previa al partido.</p>'
       : arr.slice(0, 18).map((p) => `
           <div class="player-line">
-            <span><strong>${escHtml(p.number)}</strong> ${escHtml(p.name)}${p.starter ? ' (Titular)' : ''}</span>
-            <span class="tabular" style="color:var(--muted);font-size:0.74rem;">${escHtml(p.position)}${p.totalShots > 0 ? ` · ${p.totalShots} rem` : ''}</span>
+            <span><strong class="mono">${escHtml(p.number)}</strong> ${escHtml(p.name)}${p.starter ? ' <span style="color:var(--cobalt);font-weight:700;font-size:0.72rem;">Titular</span>' : ''}</span>
+            <span class="mono" style="color:var(--muted);font-size:0.74rem;">${escHtml(p.position)}${p.totalShots > 0 ? ` · ${p.totalShots} rem` : ''}</span>
           </div>`).join('');
 
+    const renderResumenTab = () => `
+      <div class="panel-card" style="padding:16px;margin-bottom:16px;">
+        <div class="pick-row" style="margin-bottom:6px;">
+          <span class="pick-label" style="font-size:0.96rem;">${escHtml(m.prediction)}</span>
+          <span class="pick-odds">Cuota ${escHtml(m.odds)}</span>
+        </div>
+        <div style="font-size:0.82rem;color:var(--muted);line-height:1.45;">${escHtml(m.analysis)}</div>
+      </div>
+
+      <div class="stat-grid-4" style="margin-bottom:16px;padding:14px 16px;background:var(--surface-alt);border-radius:12px;border:1px solid var(--border);">
+        <div class="stat-pair"><span>Goles</span><strong>${escHtml(m.goals)}</strong></div>
+        <div class="stat-pair"><span>Córners</span><strong>${escHtml(m.corners)}</strong></div>
+        <div class="stat-pair"><span>Tarjetas</span><strong>${escHtml(m.cards || '3.5+')}</strong></div>
+        <div class="stat-pair"><span>Marcador est.</span><strong>${escHtml(m.likelyScore || mk.likelyScore)}</strong></div>
+      </div>
+
+      <div class="roster-cols" style="margin-top:0;">
+        <div class="panel-card" style="margin-bottom:0;padding:16px;">
+          <div style="font-size:0.74rem;font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:12px;">Probabilidades 1X2</div>
+          ${probBar(`Victoria ${m.home}`, mk.probHome, 'prob-fill-cobalt')}
+          ${probBar('Empate', mk.probDraw, 'prob-fill-cobalt')}
+          ${probBar(`Victoria ${m.away}`, mk.probAway, 'prob-fill-copper')}
+        </div>
+        <div class="panel-card" style="margin-bottom:0;padding:16px;">
+          <div style="font-size:0.74rem;font-weight:700;color:var(--copper);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:12px;">Mercados de Goles</div>
+          ${probBar('Más de 1.5 Goles', mk.probOver15, 'prob-fill-cobalt')}
+          ${probBar('Más de 2.5 Goles', mk.probOver25, 'prob-fill-copper')}
+          ${probBar('Ambos Anotan (BTTS)', mk.probBtts || 0.48, 'prob-fill-copper')}
+        </div>
+      </div>`;
+
+    const renderShootersTab = () => `
+      <div class="roster-cols" style="margin-top:0;">
+        <div class="panel-card" style="margin-bottom:0;padding:16px;">
+          <div style="font-size:0.84rem;font-weight:700;color:var(--cobalt);margin-bottom:8px;">${escHtml(m.home)} — Top Rematadores</div>
+          ${renderShooterList(topH)}
+        </div>
+        <div class="panel-card" style="margin-bottom:0;padding:16px;">
+          <div style="font-size:0.84rem;font-weight:700;color:var(--copper);margin-bottom:8px;">${escHtml(m.away)} — Top Rematadores</div>
+          ${renderShooterList(topA)}
+        </div>
+      </div>`;
+
+    const renderLineupsTab = () => `
+      <div class="roster-cols" style="margin-top:0;">
+        <div class="panel-card" style="margin-bottom:0;padding:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:0.9rem;">${escHtml(m.home)}</strong>
+            <span class="mono" style="font-size:0.72rem;color:${homeConf ? 'var(--win)' : 'var(--muted)'};">${homeConf ? 'XI Confirmado' : 'Plantel Probable'}</span>
+          </div>
+          ${renderList(homePlayers)}
+        </div>
+        <div class="panel-card" style="margin-bottom:0;padding:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:0.9rem;">${escHtml(m.away)}</strong>
+            <span class="mono" style="font-size:0.72rem;color:${awayConf ? 'var(--win)' : 'var(--muted)'};">${awayConf ? 'XI Confirmado' : 'Plantel Probable'}</span>
+          </div>
+          ${renderList(awayPlayers)}
+        </div>
+      </div>`;
+
     if (body) {
+      let activeModalTab = 'resumen';
       body.innerHTML = `
-        <div style="font-size:0.82rem;color:var(--gold-bright);margin-bottom:14px;">
-          ${escHtml(m.league)} · ${escHtml(m.date)}${m.venue ? ` · ${escHtml(m.venue)}` : ''}
+        <div class="segmented" style="margin-bottom:16px;">
+          <button class="seg-btn active" data-mtab="resumen" type="button">Resumen y Mercados</button>
+          <button class="seg-btn" data-mtab="rematadores" type="button">Rematadores</button>
+          <button class="seg-btn" data-mtab="alineaciones" type="button">Alineaciones</button>
         </div>
+        <div id="modal-tab-panel">${renderResumenTab()}</div>`;
 
-        <div class="panel-card" style="padding:14px 16px;">
-          <div style="font-weight:700;color:var(--emerald);margin-bottom:4px;">${escHtml(m.prediction)} · Cuota ${escHtml(m.odds)}</div>
-          <div style="font-size:0.8rem;color:var(--muted);">${escHtml(m.analysis)}</div>
-        </div>
-
-        <div class="roster-cols" style="margin-bottom:16px;">
-          <div class="panel-card" style="margin-bottom:0;padding:14px;">
-            <div style="font-size:0.76rem;font-weight:700;color:var(--gold);margin-bottom:10px;">PROBABILIDADES DE RESULTADO</div>
-            ${probBar(`Victoria ${m.home}`, mk.probHome)}
-            ${probBar('Empate', mk.probDraw)}
-            ${probBar(`Victoria ${m.away}`, mk.probAway)}
-          </div>
-          <div class="panel-card" style="margin-bottom:0;padding:14px;">
-            <div style="font-size:0.76rem;font-weight:700;color:var(--gold);margin-bottom:10px;">MERCADOS DE GOLES</div>
-            ${probBar('Más de 1.5 Goles', mk.probOver15)}
-            ${probBar('Más de 2.5 Goles', mk.probOver25)}
-            ${probBar('Ambos Equipos Anotan (BTTS)', mk.probBtts || 0.48)}
-          </div>
-        </div>
-
-        <div style="margin-bottom:18px;">
-          <h4 style="font-family:var(--font-display);font-size:1.15rem;margin-bottom:8px;">Top 3 Rematadores al Arco</h4>
-          <div class="roster-cols" style="margin-top:0;">
-            <div><div style="font-size:0.8rem;font-weight:700;color:var(--gold-bright);margin-bottom:4px;">${escHtml(m.home)}</div>${renderShooterList(topH)}</div>
-            <div><div style="font-size:0.8rem;font-weight:700;color:var(--gold-bright);margin-bottom:4px;">${escHtml(m.away)}</div>${renderShooterList(topA)}</div>
-          </div>
-        </div>
-
-        <div class="roster-cols">
-          <div><h4 style="font-family:var(--font-display);font-size:1.15rem;margin-bottom:6px;">${escHtml(m.home)} (Plantel)</h4>${renderList(homePlayers)}</div>
-          <div><h4 style="font-family:var(--font-display);font-size:1.15rem;margin-bottom:6px;">${escHtml(m.away)} (Plantel)</h4>${renderList(awayPlayers)}</div>
-        </div>`;
+      const panel = document.getElementById('modal-tab-panel');
+      body.querySelectorAll('[data-mtab]').forEach((tabBtn) => {
+        tabBtn.onclick = () => {
+          activeModalTab = tabBtn.getAttribute('data-mtab');
+          body.querySelectorAll('[data-mtab]').forEach((b) => {
+            b.classList.toggle('active', b.getAttribute('data-mtab') === activeModalTab);
+          });
+          if (!panel) return;
+          if (activeModalTab === 'resumen') panel.innerHTML = renderResumenTab();
+          else if (activeModalTab === 'rematadores') panel.innerHTML = renderShootersTab();
+          else panel.innerHTML = renderLineupsTab();
+        };
+      });
     }
   }
 
   function openClubModal(teamObj) {
     const modal = document.getElementById('match-modal');
+    const heroImg = document.getElementById('modal-hero-img');
     const title = document.getElementById('modal-title');
+    const subHeader = document.getElementById('modal-sub-header');
     const body = document.getElementById('modal-body');
     if (!modal || !title || !body || !teamObj) return;
 
+    if (heroImg) {
+      heroImg.src = teamObj.leagueSlug === 'usa.1'
+        ? './assets/mls_spotlight.jpg?v=5.0'
+        : './assets/tunnel_bench.jpg?v=5.0';
+    }
     title.textContent = `${teamObj.teamName} — Plantel Oficial`;
     const stadiumStr = teamObj.stadium
       ? escHtml(teamObj.stadium) + (teamObj.stadiumCity ? ` (${escHtml(teamObj.stadiumCity)})` : '')
       : 'Estadio por confirmar';
     const pls = Array.isArray(teamObj.players) ? teamObj.players : [];
 
+    if (subHeader) {
+      subHeader.innerHTML = `<div style="font-size:0.8rem;color:#D1D5DB;">${escHtml(teamObj.leagueName || teamObj.leagueSlug || '')} · ${stadiumStr}</div>`;
+    }
+
     body.innerHTML = `
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-        <div class="crest-frame" style="width:54px;height:54px;">${crestImgTag(teamObj.crestUrl, teamObj.teamName)}</div>
+        <div class="crest-disc" style="width:54px;height:54px;">${crestImgTag(teamObj.crestUrl, teamObj.teamName)}</div>
         <div>
-          <div style="font-size:0.8rem;color:var(--gold-bright);font-weight:700;">${escHtml(teamObj.leagueName || teamObj.leagueSlug || '')}</div>
-          <div style="font-size:0.88rem;color:var(--text);">Estadio: ${stadiumStr}</div>
-          <div style="font-size:0.78rem;color:var(--muted);">${pls.length} jugadores en plantel</div>
+          <div style="font-size:0.8rem;color:var(--cobalt);font-weight:700;">${escHtml(teamObj.leagueName || teamObj.leagueSlug || '')}</div>
+          <div style="font-size:0.9rem;color:var(--text);font-weight:600;">Estadio: ${stadiumStr}</div>
+          <div class="mono" style="font-size:0.76rem;color:var(--muted);">${pls.length} jugadores en plantel</div>
         </div>
       </div>
       ${pls.length
         ? pls.map((p) => `
             <div class="player-line">
-              <span><strong>#${escHtml(p.number || '-')} ${escHtml(p.name)}</strong> <span style="color:var(--muted);">(${escHtml(p.position || '-')})</span></span>
-              <span class="tabular" style="color:var(--emerald);font-size:0.74rem;">
+              <span><strong class="mono">#${escHtml(p.number || '-')}</strong> <strong>${escHtml(p.name)}</strong> <span style="color:var(--muted);">(${escHtml(p.position || '-')})</span></span>
+              <span class="mono" style="color:var(--win);font-size:0.74rem;">
                 ${p.appearances ? `${p.appearances} PJ · ` : ''}${p.totalShots ? `${p.totalShots} rem · ${p.shotsOnTarget || 0} arco · ` : ''}${p.totalGoals || 0} goles
               </span>
             </div>`).join('')
-        : '<p style="font-size:0.84rem;color:var(--muted);">Sin jugadores cargados todavía. Tocá Sincronizar para traer el plantel desde ESPN.</p>'}`;
+        : '<p style="font-size:0.86rem;color:var(--muted);">Sin jugadores cargados todavía. Tocá Sincronizar para traer el plantel desde ESPN.</p>'}`;
     modal.classList.add('open');
   }
 
@@ -1242,7 +1434,7 @@
               ? allClubs.filter((t) => /^(fifa|concacaf|caf)\.|uefa\.(nations|euro)|conmebol\.america/.test(t.leagueSlug || '')).length
               : allClubs.filter((t) => t.leagueSlug === c.key).length;
         const lbl = c.key === 'all' ? c.label : `${c.label} (${cnt})`;
-        const cls = state.selectedRosterLeague === c.key ? 'filter-tab active' : 'filter-tab';
+        const cls = state.selectedRosterLeague === c.key ? 'league-tab active' : 'league-tab';
         return `<button class="${cls}" data-rleague="${escHtml(c.key)}" type="button">${escHtml(lbl)}</button>`;
       }).join('');
       chipsBox.querySelectorAll('button').forEach((b) => {
@@ -1280,32 +1472,32 @@
         ? escHtml(t.stadium) + (t.stadiumCity ? ` · ${escHtml(t.stadiumCity)}` : '')
         : 'Estadio por confirmar';
       return `
-        <article class="pro-card">
+        <article class="match-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
             <div style="display:flex;align-items:center;gap:12px;min-width:0;">
-              <div class="crest-frame">${crestImgTag(t.crestUrl, t.teamName)}</div>
+              <div class="crest-disc">${crestImgTag(t.crestUrl, t.teamName)}</div>
               <div style="min-width:0;">
-                <div style="font-size:0.74rem;font-weight:700;color:var(--gold-bright);">${escHtml(t.leagueName || t.leagueSlug || '')}</div>
+                <div style="font-size:0.74rem;font-weight:700;color:var(--cobalt);">${escHtml(t.leagueName || t.leagueSlug || '')}</div>
                 <div style="font-size:1rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(t.teamName)}</div>
                 <div style="font-size:0.76rem;color:var(--muted);">${stadiumTxt}</div>
               </div>
             </div>
-            <span class="tabular" style="font-size:0.76rem;color:var(--emerald);font-weight:700;flex-shrink:0;">${t.players ? t.players.length : 0} jug.</span>
+            <span class="mono" style="font-size:0.76rem;color:var(--win);font-weight:700;flex-shrink:0;">${t.players ? t.players.length : 0} jug.</span>
           </div>
 
           ${t.players && t.players.length
-            ? `<div style="font-size:0.76rem;color:var(--text-soft);line-height:1.45;">${t.players.slice(0, 8).map((p) => `${escHtml(p.name)} (${escHtml(p.position)}${p.totalShots ? ` · ${p.totalShots} rem` : ''})`).join(' · ')}</div>`
-            : '<div style="font-size:0.76rem;color:var(--muted);">Tocá Sincronizar para cargar el plantel en vivo.</div>'}
+            ? `<div style="font-size:0.77rem;color:var(--text-soft);line-height:1.48;">${t.players.slice(0, 8).map((p) => `${escHtml(p.name)} (${escHtml(p.position)}${p.totalShots ? ` · ${p.totalShots} rem` : ''})`).join(' · ')}</div>`
+            : '<div style="font-size:0.77rem;color:var(--muted);">Tocá Sincronizar para cargar el plantel en vivo.</div>'}
 
-          <div class="card-footer-actions">
+          <div class="card-actions">
             <button class="btn" data-open-club="${idx}" type="button">Ver Plantel</button>
-            <button class="btn btn-gold" data-refresh-team="${escHtml(t.teamId)}" data-refresh-slug="${escHtml(t.leagueSlug)}" data-refresh-name="${escHtml(t.teamName)}" type="button">Sincronizar</button>
+            <button class="btn btn-primary" data-refresh-team="${escHtml(t.teamId)}" data-refresh-slug="${escHtml(t.leagueSlug)}" data-refresh-name="${escHtml(t.teamName)}" type="button">Sincronizar</button>
           </div>
         </article>`;
     }).join('');
 
     const moreBtnHtml = filtered.length > arr.length
-      ? `<div class="panel-card" style="grid-column:1/-1;text-align:center;"><button id="show-all-clubs-btn" class="btn btn-accent" type="button">Ver todos los ${filtered.length} clubes</button></div>`
+      ? `<div class="panel-card" style="grid-column:1/-1;text-align:center;"><button id="show-all-clubs-btn" class="btn btn-primary" type="button">Ver todos los ${filtered.length} clubes</button></div>`
       : '';
 
     box.innerHTML = cardsHtml + moreBtnHtml;
@@ -1354,7 +1546,6 @@
     const statsBox = document.getElementById('db-stats-grid');
     const histList = document.getElementById('history-matches-list');
     const s = state.dbStats || { teamsInXgCache: 885, seasonHistoryRows: 1672, liveMatchesLogged: 0, teamRostersCached: 532 };
-
     if (statsBox) {
       statsBox.innerHTML = `
         <div class="kpi-card"><div class="kpi-val">${escHtml(s.teamsInXgCache)}</div><div class="kpi-lbl">Equipos en BD (xG / xGA)</div></div>
@@ -1362,18 +1553,17 @@
         <div class="kpi-card"><div class="kpi-val">${escHtml(s.liveMatchesLogged)}</div><div class="kpi-lbl">Partidos Reales Sumados</div></div>
         <div class="kpi-card"><div class="kpi-val">${escHtml(s.teamRostersCached)}</div><div class="kpi-lbl">Planteles Actualizados</div></div>`;
     }
-
     if (histList) {
       if (state.historyLog.length === 0) {
         histList.innerHTML = '<div class="panel-card" style="grid-column:1/-1;"><p style="font-size:0.86rem;color:var(--muted);">La base histórica crece automáticamente con cada partido finalizado.</p></div>';
       } else {
         histList.innerHTML = state.historyLog.map((h) => `
-          <article class="pro-card" style="padding:14px 16px;">
-            <div class="card-meta-row">
-              <span class="card-league-txt">${escHtml(h.league)}</span>
-              <span class="tabular">${escHtml(h.date)}</span>
+          <article class="match-card" style="padding:16px 18px;">
+            <div class="match-meta-row">
+              <span class="match-league">${escHtml(h.league)}</span>
+              <span class="mono">${escHtml(h.date)}</span>
             </div>
-            <div style="font-size:0.94rem;font-weight:700;">${escHtml(h.home)} <span class="tabular" style="color:var(--gold-bright);margin:0 6px;">${escHtml(h.score)}</span> ${escHtml(h.away)}</div>
+            <div style="font-size:0.96rem;font-weight:700;">${escHtml(h.home)} <span class="mono" style="color:var(--cobalt);margin:0 6px;">${escHtml(h.score)}</span> ${escHtml(h.away)}</div>
           </article>`).join('');
       }
     }
@@ -1419,11 +1609,9 @@
     document.querySelectorAll('[data-tab]').forEach((btn) => {
       btn.onclick = () => switchTab(btn.getAttribute('data-tab'));
     });
-
     document.querySelectorAll('[data-drawer-tab]').forEach((btn) => {
       btn.onclick = () => switchTab(btn.getAttribute('data-drawer-tab'));
     });
-
     document.querySelectorAll('[data-jump-league]').forEach((btn) => {
       btn.onclick = () => {
         state.selectedLeague = btn.getAttribute('data-jump-league');
@@ -1431,23 +1619,12 @@
         switchTab('matches');
       };
     });
-
     document.querySelectorAll('[data-nav]').forEach((el) => {
       el.onclick = (e) => {
         e.preventDefault();
         switchTab(el.getAttribute('data-nav'));
       };
     });
-
-    const heroStandBtn = document.getElementById('hero-standings-btn');
-    if (heroStandBtn) {
-      heroStandBtn.onclick = () => {
-        const target = heroStandBtn.dataset.jumpStanding || 'usa.1';
-        state.selectedStandingsLeague = target;
-        switchTab('standings');
-        void loadStandings(target);
-      };
-    }
 
     const hBtn = document.getElementById('hamburger-btn');
     const cBtn = document.getElementById('drawer-close-btn');
@@ -1459,10 +1636,10 @@
     const themeBtn = document.getElementById('theme-toggle-btn');
     if (themeBtn) {
       themeBtn.onclick = () => {
-        const isLight = document.documentElement.classList.toggle('daylight');
-        try { localStorage.setItem('fpm_theme', isLight ? 'light' : 'dark'); } catch {}
+        const isCarbon = document.documentElement.classList.toggle('carbon');
+        try { localStorage.setItem('campo90_theme', isCarbon ? 'carbon' : 'light'); } catch {}
         const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', isLight ? '#F3F5F9' : '#070A0F');
+        if (metaTheme) metaTheme.setAttribute('content', isCarbon ? '#0C0D10' : '#111318');
       };
     }
 
@@ -1472,7 +1649,6 @@
       closeBtn.onclick = () => modal.classList.remove('open');
       modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
     }
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (modal && modal.classList.contains('open')) modal.classList.remove('open');
@@ -1482,10 +1658,13 @@
 
     const refBtn = document.getElementById('refresh-live-btn');
     if (refBtn) refBtn.onclick = () => void refreshFromEspnLive();
+
     const autoBtn = document.getElementById('auto-parlay-btn');
     if (autoBtn) autoBtn.onclick = autoBuildParlay;
+
     const bankEl = document.getElementById('bankroll-input');
     if (bankEl) bankEl.oninput = renderParlay;
+
     const rSearch = document.getElementById('roster-search');
     if (rSearch) rSearch.oninput = renderRosters;
 

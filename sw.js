@@ -1,19 +1,19 @@
-const CACHE_NAME = 'football-pro-max-v4.0.0';
+const CACHE_NAME = 'campo90-v5.0.0';
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './index.html?v=4.0',
-  './app.js?v=4.0.0',
-  './manifest.json?v=4.0',
+  './index.html?v=5.0',
+  './app.js?v=5.0.0',
+  './manifest.json?v=5.0',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   './icons/icon.svg',
-  './assets/logo_pro_max.jpg',
-  './assets/hero_stadium.jpg',
-  './assets/banner_mls.jpg',
-  './assets/banner_tunnel.jpg',
-  './assets/banner_pitch.jpg'
+  './assets/campo90_mark.jpg',
+  './assets/hero_aerial.jpg',
+  './assets/mls_spotlight.jpg',
+  './assets/tunnel_bench.jpg',
+  './assets/ball_penalty.jpg'
 ];
 
 self.addEventListener('install', (event) => {

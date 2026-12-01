@@ -1,14 +1,14 @@
 {
-  "id": "/football-intelligence-engine/?v=4.0",
-  "name": "Football Pro Max — Ligas, MLS & Combinadas",
-  "short_name": "Football Pro Max",
-  "description": "Plataforma profesional de fútbol en tiempo real: UEFA, Selecciones FIFA, MLS (EE.UU.), Liga Argentina, Brasileirão, Ligas Europeas, tablas, rematadores, estadios y combinadas Kelly.",
-  "start_url": "./index.html?v=4.0",
+  "id": "/football-intelligence-engine/?v=5.0",
+  "name": "Campo 90 — Fútbol Mundial, MLS & Análisis",
+  "short_name": "Campo 90",
+  "description": "Plataforma editorial de fútbol en tiempo real: MLS (EE.UU.), Liga Argentina, UEFA, Selecciones FIFA, Brasileirão, Ligas Europeas, tablas, rematadores, estadios y combinadas Kelly.",
+  "start_url": "./index.html?v=5.0",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#070A0F",
-  "theme_color": "#070A0F",
+  "background_color": "#F4F3EF",
+  "theme_color": "#111318",
   "lang": "es-AR",
   "icons": [
     {
