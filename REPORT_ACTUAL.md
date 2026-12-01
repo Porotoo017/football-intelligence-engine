@@ -1,17 +1,16 @@
 # Football Intelligence Pro — Reporte en Vivo (UEFA, Selecciones, Primera Nacional, Brasil y Ligas)
 
-- **Última ejecución:** 30/11/2026 12:09 ART
-- **En vivo ahora:** 0 | **Próximos:** 22 | **Recién finalizados:** 98
+- **Última ejecución:** 01/12/2026 03:40 ART
+- **En vivo ahora:** 0 | **Próximos:** 24 | **Recién finalizados:** 88
 - **Equipos en BD histórica (`quant_master.db`):** 885
-- **Partidos reales acumulados:** 261 (+0 nuevos en esta ejecución)
+- **Partidos reales acumulados:** 262 (+1 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 532
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
-| Serie A (Italia) | 30/11/2026 14:30 ART | Lecce (0) vs (0) Atalanta | Scheduled | Doble Oportunidad: Empate o Atalanta (X2) | 70% | Konan N’Dri (Lecce, 1.67 rem/pj · 45% prob. 1+ arco) / Nikola Krstovic (Atalanta, 3.0 rem/pj · 80% prob. 1+ arco) |
-| Serie A (Italia) | 30/11/2026 16:45 ART | Cagliari (0) vs (0) AC Milan | Scheduled | Doble Oportunidad: Empate o AC Milan (X2) | 76% | Paul Mendy (Cagliari, 1.67 rem/pj · 37% prob. 1+ arco) / Gonçalo Ramos (Milan, 2.33 rem/pj · 66% prob. 1+ arco) |
-| LaLiga (España) | 30/11/2026 17:00 ART | Espanyol (0) vs (0) Getafe | Scheduled | Doble Oportunidad: Espanyol o Empate (1X) | 74% | Roberto Fernández (Espanyol, 2.15 rem/pj · 58% prob. 1+ arco) / Martín Satriano (Getafe, 1.92 rem/pj · 32% prob. 1+ arco) |
 | Premier League (Inglaterra) | 01/12/2026 17:00 ART | Coventry City (0) vs (0) Ipswich Town | Scheduled | Doble Oportunidad: Coventry City o Empate (1X) | 73% | Yann Gboho (Coventry, 2.0 rem/pj · 58% prob. 1+ arco) / Julio Enciso (Ipswich, 3.42 rem/pj · 55% prob. 1+ arco) |
+| LaLiga (España) | 02/12/2026 15:00 ART | Real Sociedad (0) vs (0) Real Madrid | Scheduled | Doble Oportunidad: Empate o Real Madrid (X2) | 66% | Mikel Oyarzabal (Real Sociedad, 2.54 rem/pj · 64% prob. 1+ arco) / Kylian Mbappé (Real Madrid, 5.21 rem/pj · 91% prob. 1+ arco) |
+| LaLiga (España) | 02/12/2026 17:30 ART | Barcelona (0) vs (0) Atlético Madrid | Scheduled | Doble Oportunidad: Barcelona o Empate (1X) | 74% | Lamine Yamal (Barcelona, 5.57 rem/pj · 87% prob. 1+ arco) / Julián Álvarez (Atlético, 2.9 rem/pj · 65% prob. 1+ arco) |
 | Primera Nacional (Argentina) | 02/12/2026 19:00 ART | Deportivo Madryn (0) vs (0) Atlanta | Scheduled | Doble Oportunidad: Deportivo Madryn o Empate (1X) | 73% | Luis Silba (Dep. Madryn, F · 8% prob. 1+ arco) / Alejandro Quintana (Atlanta, F · 8% prob. 1+ arco) |
 | Copa Argentina | 02/12/2026 20:00 ART | Boca Juniors (0) vs (0) Platense | Scheduled | Doble Oportunidad: Boca Juniors o Empate (1X) | 78% | Leandro Paredes (Boca , 3.0 rem/pj · 46% prob. 1+ arco) / Franco Zapiola (Platense, 2.21 rem/pj · 37% prob. 1+ arco) |
 | Primera Nacional (Argentina) | 02/12/2026 20:00 ART | Colón (Santa Fe) (0) vs (0) Tristán Suárez | Scheduled | Doble Oportunidad: Colón (Santa Fe) o Empate (1X) | 68% | Ignacio Lagos (Colón SF, F · 8% prob. 1+ arco) / Maximiliano Álvarez (T. Suárez, F · 8% prob. 1+ arco) |
@@ -26,9 +25,12 @@
 | Brasileirão Série A | 02/12/2026 21:30 ART | Remo (0) vs (0) Corinthians | Scheduled | Doble Oportunidad: Empate o Corinthians (X2) | 66% | Jajá (Remo, 1.73 rem/pj · 57% prob. 1+ arco) / Yuri Alberto (Corinthians, 2.58 rem/pj · 69% prob. 1+ arco) |
 | Brasileirão Série A | 02/12/2026 21:30 ART | Santos (0) vs (0) Botafogo | Scheduled | Doble Oportunidad: Santos o Empate (1X) | 71% | Neymar (Santos, 3.5 rem/pj · 77% prob. 1+ arco) / Arthur Cabral (Botafogo, 2.13 rem/pj · 50% prob. 1+ arco) |
 | Brasileirão Série A | 02/12/2026 21:30 ART | Vasco da Gama (0) vs (0) Vitória | Scheduled | Doble Oportunidad: Vasco da Gama o Empate (1X) | 64% | Andrés Gómez (Vasco, 2.97 rem/pj · 63% prob. 1+ arco) / Renê (Vitória, 2.34 rem/pj · 72% prob. 1+ arco) |
-| MLS (EE.UU.) | 02/12/2026 22:00 ART | FC Dallas (0) vs (0) Portland Timbers | Scheduled | Doble Oportunidad: FC Dallas o Empate (1X) | 75% | Anderson Julio (Dallas, F · 12% prob. 1+ arco) / Vincent Janssen (Portland, F · 8% prob. 1+ arco) |
-| MLS (EE.UU.) | 02/12/2026 22:00 ART | St. Louis CITY SC (0) vs (0) LAFC | Scheduled | Doble Oportunidad: Empate o LAFC (X2) | 62% | Simon Becher (St. Louis, F · 10% prob. 1+ arco) / Ryan Porteous (LAFC, F · 11% prob. 1+ arco) |
+| MLS (EE.UU.) | 02/12/2026 22:30 ART | St. Louis CITY SC (0) vs (0) LAFC | Scheduled | Doble Oportunidad: Empate o LAFC (X2) | 62% | Simon Becher (St. Louis, F · 10% prob. 1+ arco) / Ryan Porteous (LAFC, F · 11% prob. 1+ arco) |
 | MLS (EE.UU.) | 03/12/2026 00:00 ART | San Jose Earthquakes (0) vs (0) Houston Dynamo FC | Scheduled | Doble Oportunidad: San Jose Earthquakes o Empate (1X) | 66% | Timo Werner (San Jose, F · 10% prob. 1+ arco) / Lyle Foster (Houston, F · 9% prob. 1+ arco) |
+| Eredivisie (Países Bajos) | 04/12/2026 16:00 ART | Telstar (0) vs (0) FC Groningen | Scheduled | Doble Oportunidad: Telstar o Empate (1X) | 68% | Nökkvi Thórisson (Telstar, 2.1 rem/pj · 53% prob. 1+ arco) / Thom Van Bergen (FC Groningen, 4.29 rem/pj · 79% prob. 1+ arco) |
+| Bundesliga (Alemania) | 04/12/2026 16:30 ART | Bayern Munich (0) vs (0) SC Paderborn 07 | Scheduled | Doble Oportunidad: Empate o SC Paderborn 07 (X2) | 72% | Michael Olise (Bayern, 4.1 rem/pj · 76% prob. 1+ arco) / Stefano Marino (Paderborn, 1.73 rem/pj · 55% prob. 1+ arco) |
+| Serie A (Italia) | 04/12/2026 16:45 ART | Bologna (0) vs (0) AS Roma | Scheduled | Doble Oportunidad: Empate o AS Roma (X2) | 72% | Federico Bernardeschi (Bologna, 2.69 rem/pj · 50% prob. 1+ arco) / Donyell Malen (AS Roma, 4.08 rem/pj · 85% prob. 1+ arco) |
+| Ligue 1 (Francia) | 04/12/2026 16:45 ART | Toulouse (0) vs (0) Paris Saint-Germain | Scheduled | Doble Oportunidad: Toulouse o Empate (1X) | 66% | Casper Tengstedt (Toulouse, 3.3 rem/pj · 67% prob. 1+ arco) / Ousmane Dembélé (PSG, 4.14 rem/pj · 67% prob. 1+ arco) |
 | Amistosos Selecciones FIFA | 05/12/2026 14:30 ART | England (0) vs (0) Ukraine | Scheduled | Doble Oportunidad: England o Empate (1X) | 66% | Harry Kane (England, 3.0 rem/pj · 59% prob. 1+ arco) / Yehor Nazaryna (Ukraine, 0.5 rem/pj · 22% prob. 1+ arco) |
 | MLS (EE.UU.) | 07/11/2026 18:00 ART | Red Bull New York (3) vs (0) Atlanta United FC | FT | Doble Oportunidad: Red Bull New York o Empate (1X) | 77% | Julian Hall (Red Bull NY, F · 10% prob. 1+ arco) / Breel Embolo (Atlanta, F · 8% prob. 1+ arco) |
 | MLS (EE.UU.) | 07/11/2026 18:00 ART | CF Montréal (0) vs (2) Vancouver Whitecaps | FT | Doble Oportunidad: Empate o Vancouver Whitecaps (X2) | 69% | Daniel Ríos (CF Montréal, F · 8% prob. 1+ arco) / Rayan Elloumi (Vancouver, F · 8% prob. 1+ arco) |
@@ -41,5 +43,3 @@
 | MLS (EE.UU.) | 07/11/2026 21:00 ART | Austin FC (0) vs (2) Portland Timbers | FT | Doble Oportunidad: Austin FC o Empate (1X) | 68% | Brandon Vázquez (Austin, F · 10% prob. 1+ arco) / Vincent Janssen (Portland, F · 8% prob. 1+ arco) |
 | MLS (EE.UU.) | 07/11/2026 21:00 ART | FC Dallas (3) vs (1) Colorado Rapids | FT | Doble Oportunidad: FC Dallas o Empate (1X) | 74% | Daniel Job (Dallas, CF-L · 11% prob. 1+ arco) / Saied Abu Farchi (Colorado, F · 8% prob. 1+ arco) |
 | MLS (EE.UU.) | 07/11/2026 21:00 ART | Houston Dynamo FC (0) vs (1) St. Louis CITY SC | FT | Doble Oportunidad: Houston Dynamo FC o Empate (1X) | 68% | Lyle Foster (Houston, F · 11% prob. 1+ arco) / Rafael Navarro (St. Louis, F · 9% prob. 1+ arco) |
-| MLS (EE.UU.) | 07/11/2026 21:00 ART | Real Salt Lake (2) vs (1) LA Galaxy | FT | Doble Oportunidad: Empate o LA Galaxy (X2) | 64% | Sergi Solans (Salt Lake, F · 8% prob. 1+ arco) / João Klauss (LA Galaxy, F · 8% prob. 1+ arco) |
-| MLS (EE.UU.) | 07/11/2026 21:00 ART | Seattle Sounders FC (2) vs (1) LAFC | FT | Doble Oportunidad: Seattle Sounders FC o Empate (1X) | 63% | Dejan Joveljic (Seattle, F · 10% prob. 1+ arco) / Son Heung-Min (LAFC, F · 10% prob. 1+ arco) |
