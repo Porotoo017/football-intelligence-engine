@@ -4,29 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Campo 90 — Fútbol Argentino, Copas &amp; Ligas del Mundo</title>
-  <meta name="description" content="Campo 90: cobertura editorial en tiempo real de MLS (EE.UU.), Liga Argentina, UEFA, Selecciones FIFA y Ligas Europeas con modelos xG, rematadores, tablas y combinadas Kelly." />
+  <meta name="description" content="Campo 90: cobertura en tiempo real de Fútbol Argentino (LPF, Primera Nacional, Copa Argentina y amistosos), Libertadores, Sudamericana, Liga Portuguesa, Europa, UEFA, Brasileirão, Latinoamérica, MLS, Eliminatorias y Mundial." />
   <meta name="theme-color" content="#111318" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Campo 90" />
-  <link rel="manifest" href="./manifest.json?v=5.1" />
-  <link rel="icon" href="./icons/icon-192.png?v=5.1" type="image/png" />
-  <link rel="alternate icon" href="./icons/icon.svg?v=5.1" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=5.1" />
+  <link rel="manifest" href="./manifest.json?v=5.2" />
+  <link rel="icon" href="./icons/icon-192.png?v=5.2" sizes="192x192" type="image/png" />
+  <link rel="icon" href="./icons/icon-512.png?v=5.2" sizes="512x512" type="image/png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=5.2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
-        var BUILD = '5.1.0';
+        var BUILD = '5.2.0';
         if (localStorage.getItem('campo90_build') !== BUILD) {
           localStorage.setItem('campo90_build', BUILD);
           if ('caches' in window) {
             caches.keys().then(function (keys) {
               keys.forEach(function (k) {
-                if (k !== 'campo90-v5.1.0') caches.delete(k);
+                if (k !== 'campo90-v5.2.0') caches.delete(k);
               });
             });
           }
@@ -99,12 +99,19 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
     body {
       font-family: var(--font-body);
       background: var(--canvas);
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
+      max-width: 100%;
+      overflow-x: clip;
       padding-bottom: calc(70px + var(--safe-bottom));
       -webkit-font-smoothing: antialiased;
     }
@@ -389,6 +396,17 @@
       align-items: center;
       gap: 11px;
       min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .drawer-item span {
+      min-width: 0;
+      overflow-wrap: break-word;
+      line-height: 1.28;
+    }
+
+    .drawer-item svg, .drawer-item-count {
+      flex-shrink: 0;
     }
 
     .drawer-item-count {
@@ -409,9 +427,11 @@
 
     /* ================= LAYOUT & ASYMMETRIC HERO SPLIT ================= */
     .main-wrap {
+      width: 100%;
       max-width: 1360px;
       margin: 0 auto;
       padding: 20px 18px 36px;
+      overflow-x: clip;
     }
 
     .hero-split {
@@ -430,6 +450,7 @@
 
     .hero-spotlight {
       position: relative;
+      min-width: 0;
       border-radius: 18px;
       overflow: hidden;
       min-height: 290px;
@@ -476,18 +497,20 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+      font-size: clamp(1.55rem, 3.2vw, 2.75rem);
       font-weight: 800;
-      line-height: 1.06;
+      line-height: 1.08;
       letter-spacing: -0.02em;
       color: #FFFFFF;
       text-wrap: balance;
+      overflow-wrap: break-word;
     }
 
     .hero-sub {
       font-size: 0.9rem;
       color: #D1D5DB;
       max-width: 58ch;
+      overflow-wrap: break-word;
     }
 
     .featured-strip {
@@ -502,11 +525,16 @@
 
     .featured-teams {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 8px 10px;
+      min-width: 0;
+      max-width: 100%;
       color: #FFFFFF;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      line-height: 1.25;
+      overflow-wrap: break-word;
     }
 
     .featured-crest {
@@ -519,6 +547,7 @@
     }
 
     .hero-agenda-card {
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -551,9 +580,9 @@
 
     .agenda-row {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       padding: 11px 0;
       border-bottom: 1px solid var(--border);
       background: none;
@@ -573,15 +602,16 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       min-width: 0;
     }
 
     .agenda-teams span {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      line-height: 1.28;
+      overflow-wrap: break-word;
+      min-width: 0;
     }
 
     .agenda-crest {
@@ -734,15 +764,12 @@
     /* ================= MATCH CARDS (CLEAN BROADCAST PRECISION) ================= */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(365px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
       gap: 16px;
     }
 
-    @media (max-width: 440px) {
-      .cards-grid { grid-template-columns: 1fr; }
-    }
-
     .match-card {
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -759,9 +786,10 @@
 
     .match-meta-row {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 4px 10px;
       font-size: 0.76rem;
       color: var(--muted);
     }
@@ -769,9 +797,11 @@
     .match-league {
       font-weight: 700;
       color: var(--text-soft);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      line-height: 1.35;
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow-wrap: break-word;
     }
 
     .match-state {
@@ -835,15 +865,13 @@
     }
 
     .club-name {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       font-weight: 700;
-      line-height: 1.24;
+      line-height: 1.26;
       color: var(--text);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     .form-strip {
@@ -870,7 +898,8 @@
 
     .score-mid {
       text-align: center;
-      min-width: 78px;
+      min-width: 68px;
+      flex-shrink: 0;
     }
 
     .score-num {
@@ -925,15 +954,20 @@
 
     .pick-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 10px;
+      gap: 4px 10px;
     }
 
     .pick-label {
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--cobalt);
+      min-width: 0;
+      flex: 1 1 180px;
+      overflow-wrap: break-word;
+      line-height: 1.35;
     }
 
     .pick-odds {
@@ -947,22 +981,26 @@
     .stat-grid-4 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7px 14px;
-      font-size: 0.76rem;
+      gap: 8px 14px;
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
     .stat-pair {
       display: flex;
-      justify-content: space-between;
-      gap: 6px;
-      align-items: baseline;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-width: 0;
     }
 
     .stat-pair strong {
       color: var(--text-soft);
       font-weight: 600;
-      text-align: right;
+      text-align: left;
+      width: 100%;
+      line-height: 1.3;
+      overflow-wrap: break-word;
     }
 
     .shooters-block {
@@ -1010,9 +1048,10 @@
 
     .card-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-top: auto;
       padding-top: 12px;
       border-top: 1px solid var(--border);
@@ -1057,15 +1096,13 @@
     /* ================= STANDINGS TABLES ================= */
     .standings-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
       gap: 18px;
     }
 
-    @media (max-width: 540px) {
-      .standings-grid { grid-template-columns: 1fr; }
-    }
-
     .table-card {
+      min-width: 0;
+      max-width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -1073,12 +1110,13 @@
     }
 
     .table-head {
-      padding: 16px 20px;
+      padding: 16px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 6px 10px;
     }
 
     .table-title {
@@ -1121,12 +1159,18 @@
     .pro-table tr:last-child td { border-bottom: none; }
     .pro-table tbody tr:hover { background: var(--surface-alt); }
 
+    .pro-table td:nth-child(2) {
+      white-space: normal;
+      min-width: 140px;
+    }
+
     .tbl-team {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 165px;
+      gap: 8px;
+      min-width: 0;
       font-weight: 600;
+      line-height: 1.25;
     }
 
     .tbl-team img {
@@ -1138,6 +1182,7 @@
 
     /* ================= PANELS, INPUTS, MODAL, MOBILE NAV ================= */
     .panel-card {
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -1158,12 +1203,13 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+      gap: 12px;
       margin-bottom: 18px;
     }
 
     .kpi-card {
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -1281,6 +1327,16 @@
       .roster-cols { grid-template-columns: 1fr; }
     }
 
+    .shooter-item > div:first-child,
+    .player-line > span:first-child {
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .note-text {
+      overflow-wrap: break-word;
+    }
+
     .player-line {
       display: flex;
       justify-content: space-between;
@@ -1289,6 +1345,27 @@
       padding: 9px 4px;
       border-bottom: 1px solid var(--border);
       font-size: 0.82rem;
+    }
+
+    @media (max-width: 580px) {
+      .topbar-inner { padding: 0 12px; gap: 10px; }
+      .brand-wordmark { font-size: 1.12rem; }
+      .topbar-cta { padding: 8px 12px; font-size: 0.78rem; }
+      .main-wrap { padding: 14px 12px 28px; }
+      .hero-spot-body { padding: 18px 16px; }
+      .hero-agenda-card { padding: 16px; }
+      .section-banner-inner { padding: 18px 16px; }
+      .match-card { padding: 16px; }
+      .panel-card { padding: 16px; }
+      .segmented { flex-wrap: wrap; width: 100%; }
+      .seg-btn { flex: 1 1 auto; padding: 6px 10px; font-size: 0.74rem; white-space: normal; text-align: center; }
+      .matchup-row { gap: 8px; }
+      .score-mid { min-width: 56px; }
+      .score-num { font-size: 1.55rem; }
+      .card-actions .btn { flex: 1 1 120px; }
+      .modal-backdrop { padding: 10px; }
+      .modal-hero { padding: 16px; }
+      .modal-body-pad { padding: 16px; }
     }
 
     .prob-track {
@@ -1320,7 +1397,7 @@
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <a href="#matches" class="brand-link" data-nav="matches">
-          <img src="./icons/icon-192.png?v=5.1" alt="Campo 90" class="brand-mark" referrerpolicy="no-referrer" />
+          <img src="./icons/icon-192.png?v=5.2" alt="Campo 90" class="brand-mark" referrerpolicy="no-referrer" />
           <span class="brand-wordmark">Campo <em>90</em></span>
         </a>
       </div>
@@ -1344,7 +1421,7 @@
   <aside id="nav-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menú principal desplegable">
     <div class="drawer-head">
       <div class="drawer-brand">
-        <img src="./assets/campo90_mark.jpg?v=5.1" alt="Emblema Campo 90" referrerpolicy="no-referrer" />
+        <img src="./assets/campo90_mark.jpg?v=5.2" alt="Emblema Campo 90" referrerpolicy="no-referrer" />
         <div>
           <div class="drawer-brand-title">Campo 90</div>
           <div class="drawer-brand-sub" id="drawer-sync-label">Sincronizando jornada</div>
@@ -1394,7 +1471,7 @@
     </div>
 
     <div class="drawer-section">
-      <div class="drawer-label">Competiciones Prioritarias</div>
+      <div class="drawer-label">Competiciones</div>
       <button class="drawer-item" data-jump-league="group:arg" type="button">
         <span>Argentina (LPF · Nac. B · Copa)</span>
         <span id="drawer-arg-count" class="drawer-item-count">--</span>
@@ -1435,16 +1512,16 @@
     <section id="tab-matches">
       <div class="hero-split">
         <div class="hero-spotlight">
-          <img id="hero-banner-img" src="./assets/hero_aerial.jpg?v=5.1" alt="Vista aérea de estadio al anochecer" class="hero-photo" referrerpolicy="no-referrer" />
+          <img id="hero-banner-img" src="./assets/hero_aerial.jpg?v=5.2" alt="Vista aérea de estadio al anochecer" class="hero-photo" referrerpolicy="no-referrer" />
           <div class="hero-scrim"></div>
           <div class="hero-spot-body">
             <div class="hero-kicker">
-              <span id="hero-eyebrow">Prioridad Argentina &amp; Mundial</span>
+              <span id="hero-eyebrow">Cobertura Global en Vivo</span>
               <span aria-hidden="true">·</span>
               <span id="live-sync-status">Sincronizando ligas en vivo</span>
             </div>
             <h1 id="hero-title" class="hero-title">Fútbol Argentino, Copas y Ligas del Mundo</h1>
-            <p id="hero-desc" class="hero-sub">Prioridad al fútbol argentino (LPF, Nacional B, Copa y amistosos), Libertadores, Sudamericana, Portugal, Europa, UEFA, Brasil, Latinoamérica, MLS, Eliminatorias y Mundial.</p>
+            <p id="hero-desc" class="hero-sub">Liga Profesional, Nacional B, Copa Argentina, Libertadores, Sudamericana, Ligas de Europa, Portugal, UEFA, Brasileirão, Latinoamérica, MLS, Eliminatorias y Mundial.</p>
             <div id="featured-match-strip" class="featured-strip"></div>
           </div>
         </div>
@@ -1475,7 +1552,7 @@
 
     <section id="tab-standings" class="hidden">
       <div class="section-banner">
-        <img src="./assets/mls_spotlight.jpg?v=5.1" alt="Estadio MLS al atardecer" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/mls_spotlight.jpg?v=5.2" alt="Estadio MLS al atardecer" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -1492,7 +1569,7 @@
 
     <section id="tab-parlay" class="hidden">
       <div class="section-banner">
-        <img src="./assets/ball_penalty.jpg?v=5.1" alt="Balón en el punto penal" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/ball_penalty.jpg?v=5.2" alt="Balón en el punto penal" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -1515,7 +1592,7 @@
 
     <section id="tab-rosters" class="hidden">
       <div class="section-banner">
-        <img src="./assets/tunnel_bench.jpg?v=5.1" alt="Vestuario y túnel de estadio" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/tunnel_bench.jpg?v=5.2" alt="Vestuario y túnel de estadio" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -1536,7 +1613,7 @@
 
     <section id="tab-history" class="hidden">
       <div class="section-banner">
-        <img src="./assets/hero_aerial.jpg?v=5.1" alt="Estadio iluminado" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/hero_aerial.jpg?v=5.2" alt="Estadio iluminado" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -1555,7 +1632,7 @@
           <button id="save-tokens-btn" class="btn btn-primary" type="button">Guardar</button>
         </div>
         <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">La sincronización oficial de ligas funciona sin clave. Si querés sumar tokens de Bzzoiro o Football-Data, se guardan únicamente en este navegador.</p>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 240px),1fr));gap:10px;">
           <input id="token-bzzoiro" class="field-input" type="password" placeholder="Token Bzzoiro opcional" />
           <input id="token-fd" class="field-input" type="password" placeholder="Token Football-Data.org opcional" />
         </div>
@@ -1587,7 +1664,7 @@
   <div id="match-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-hero">
-        <img id="modal-hero-img" src="./assets/ball_penalty.jpg?v=5.1" alt="Estadio" class="modal-hero-img" referrerpolicy="no-referrer" />
+        <img id="modal-hero-img" src="./assets/ball_penalty.jpg?v=5.2" alt="Estadio" class="modal-hero-img" referrerpolicy="no-referrer" />
         <div class="modal-hero-content">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
             <h2 id="modal-title" style="font-family:var(--font-display);font-size:1.45rem;font-weight:800;">Ficha Técnica</h2>
@@ -1602,6 +1679,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=5.1.0" defer></script>
+  <script src="./app.js?v=5.2.0" defer></script>
 </body>
 </html>

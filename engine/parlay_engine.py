@@ -378,6 +378,46 @@ def extract_boxscore_stat(stats_list: List[Dict[str, Any]], keys: List[str]) -> 
     return None
 
 
+def translate_status_text(raw: str, status: str) -> str:
+    txt = str(raw or "").strip()
+    low = txt.lower()
+    if not txt:
+        if status == "live":
+            return "En Vivo"
+        if status == "finished":
+            return "Finalizado"
+        return "Próximo"
+    if re.match(r"^(scheduled|pre|programado|tbd)$", low):
+        return "Próximo"
+    if re.match(r"^(ft|full time|final|finished)$", low):
+        return "Finalizado"
+    if re.match(r"^(ft-pens|final/pen|pen|pens|after penalties)$", low):
+        return "Final (Pen.)"
+    if re.match(r"^(aet|final/ot|after extra time|final/et)$", low):
+        return "Final (T.E.)"
+    if re.match(r"^(ht|halftime|half time|entretiempo)$", low):
+        return "Entretiempo"
+    if re.match(r"^(1st half|first half|1h)$", low):
+        return "1.º Tiempo"
+    if re.match(r"^(2nd half|second half|2h)$", low):
+        return "2.º Tiempo"
+    if re.match(r"^(extra time|et)$", low):
+        return "Tiempo Extra"
+    if re.match(r"^(postponed|pst|ppd)$", low):
+        return "Postergado"
+    if re.match(r"^(canceled|cancelled|canc)$", low):
+        return "Cancelado"
+    if re.match(r"^(suspended|susp|abandoned|abd)$", low):
+        return "Suspendido"
+    if re.match(r"^(delayed|delay)$", low):
+        return "Demorado"
+    if re.match(r"^(live|in|in progress)$", low):
+        return "En Vivo"
+    if status == "scheduled":
+        return "Próximo"
+    return txt
+
+
 def to_arg_time(iso_utc: str) -> str:
     try:
         dt = datetime.fromisoformat(iso_utc.replace("Z", "+00:00"))
@@ -1074,7 +1114,7 @@ def main() -> None:
                     "dateUtc": str(ev.get("date") or ""),
                     "date": to_arg_time(str(ev.get("date") or "")),
                     "status": it["status"],
-                    "statusText": str((ev.get("status") or comp.get("status") or {}).get("type", {}).get("shortDetail") or it["status"]),
+                    "statusText": translate_status_text(str((ev.get("status") or comp.get("status") or {}).get("type", {}).get("shortDetail") or ""), it["status"]),
                     "venue": str((comp.get("venue") or {}).get("fullName") or ""),
                     "home": h_name,
                     "away": a_name,
@@ -1178,7 +1218,7 @@ def main() -> None:
     }
 
     payload = {
-        "engineVersion": "5.1.0-CAMPO90",
+        "engineVersion": "5.2.0-CAMPO90",
         "lastUpdated": datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M ART"),
         "statusCounts": status_counts,
         "dbStats": {
