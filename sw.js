@@ -1,18 +1,19 @@
-const CACHE_NAME = 'campo90-v5.2.0';
+const CACHE_NAME = 'campo90-v5.3.0';
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './index.html?v=5.2',
-  './app.js?v=5.2.0',
-  './manifest.json?v=5.2',
-  './icons/icon-192.png?v=5.2',
-  './icons/icon-512.png?v=5.2',
-  './icons/apple-touch-icon.png?v=5.2',
-  './assets/campo90_mark.jpg?v=5.2',
-  './assets/hero_aerial.jpg?v=5.2',
-  './assets/mls_spotlight.jpg?v=5.2',
-  './assets/tunnel_bench.jpg?v=5.2',
-  './assets/ball_penalty.jpg?v=5.2'
+  './index.html?v=5.3',
+  './app.js?v=5.3.0',
+  './manifest.json?v=5.3',
+  './icons/icon-192.png?v=5.3',
+  './icons/icon-512.png?v=5.3',
+  './icons/icon-maskable-512.png?v=5.3',
+  './icons/apple-touch-icon.png?v=5.3',
+  './assets/campo90_mark.png?v=5.3',
+  './assets/hero_aerial.jpg?v=5.3',
+  './assets/mls_spotlight.jpg?v=5.3',
+  './assets/tunnel_bench.jpg?v=5.3',
+  './assets/ball_penalty.jpg?v=5.3'
 ];
 
 self.addEventListener('install', (event) => {

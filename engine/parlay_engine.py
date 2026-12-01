@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import sqlite3
 import threading
 import unicodedata
@@ -82,6 +83,9 @@ TARGET_LEAGUES: List[Dict[str, str]] = [
     {"slug": "sui.1", "name": "Super League (Suiza)", "group": "euro_dom"},
     {"slug": "aut.1", "name": "Bundesliga (Austria)", "group": "euro_dom"},
     {"slug": "den.1", "name": "Superliga (Dinamarca)", "group": "euro_dom"},
+    {"slug": "nor.1", "name": "Eliteserien (Noruega)", "group": "euro_dom"},
+    {"slug": "swe.1", "name": "Allsvenskan (Suecia)", "group": "euro_dom"},
+    {"slug": "rou.1", "name": "SuperLiga (Rumania)", "group": "euro_dom"},
     {"slug": "eng.2", "name": "Championship (Inglaterra)", "group": "euro_dom"},
     {"slug": "esp.2", "name": "LaLiga 2 (España)", "group": "euro_dom"},
     {"slug": "ita.2", "name": "Serie B (Italia)", "group": "euro_dom"},
@@ -107,29 +111,7 @@ TARGET_LEAGUES: List[Dict[str, str]] = [
     {"slug": "club.friendly", "name": "Amistosos de Clubes", "group": "friendly"},
 ]
 
-CLUB_DIRECTORY_LEAGUES: List[Dict[str, str]] = [
-    {"slug": "arg.1", "name": "Liga Profesional Argentina"},
-    {"slug": "arg.2", "name": "Primera Nacional (Argentina)"},
-    {"slug": "conmebol.libertadores", "name": "Copa Libertadores"},
-    {"slug": "conmebol.sudamericana", "name": "Copa Sudamericana"},
-    {"slug": "bra.1", "name": "Brasileirão Série A"},
-    {"slug": "bra.2", "name": "Brasileirão Série B"},
-    {"slug": "por.1", "name": "Liga Portugal (Primeira Liga)"},
-    {"slug": "esp.1", "name": "LaLiga (España)"},
-    {"slug": "eng.1", "name": "Premier League (Inglaterra)"},
-    {"slug": "ita.1", "name": "Serie A (Italia)"},
-    {"slug": "ger.1", "name": "Bundesliga (Alemania)"},
-    {"slug": "fra.1", "name": "Ligue 1 (Francia)"},
-    {"slug": "ned.1", "name": "Eredivisie (Países Bajos)"},
-    {"slug": "mex.1", "name": "Liga MX (México)"},
-    {"slug": "col.1", "name": "Liga BetPlay (Colombia)"},
-    {"slug": "chi.1", "name": "Primera División (Chile)"},
-    {"slug": "uru.1", "name": "Liga AUF (Uruguay)"},
-    {"slug": "usa.1", "name": "MLS (EE.UU.)"},
-    {"slug": "uefa.champions", "name": "UEFA Champions League"},
-    {"slug": "uefa.europa", "name": "UEFA Europa League"},
-    {"slug": "uefa.europa.conf", "name": "UEFA Conference League"},
-]
+CLUB_DIRECTORY_LEAGUES: List[Dict[str, str]] = [lg for lg in TARGET_LEAGUES if lg["slug"] != "club.friendly"]
 
 DOMESTIC_PRIORITY = {
     "arg.1": 1, "arg.2": 2, "arg.copa": 3, "arg.supercopa": 4, "arg.friendly": 5,
@@ -142,7 +124,7 @@ DOMESTIC_PRIORITY = {
     "uefa.nations": 43, "uefa.euro": 44, "uefa.super_cup": 45, "uefa.wchampions": 46,
     "por.1": 50, "eng.1": 51, "esp.1": 52, "ita.1": 53, "ger.1": 54,
     "fra.1": 55, "ned.1": 56, "bel.1": 57, "tur.1": 58, "sco.1": 59,
-    "gre.1": 60, "sui.1": 61, "aut.1": 62, "den.1": 63,
+    "gre.1": 60, "sui.1": 61, "aut.1": 62, "den.1": 63, "nor.1": 63, "swe.1": 63, "rou.1": 63,
     "eng.2": 64, "esp.2": 65, "ita.2": 66, "ger.2": 67, "fra.2": 68,
     "bra.1": 70, "bra.2": 71, "mex.1": 72, "col.1": 73, "uru.1": 74,
     "chi.1": 75, "par.1": 76, "ecu.1": 77, "per.1": 78, "bol.1": 79,
@@ -809,7 +791,7 @@ def fetch_team_home_stadium(slug: str, tid: str) -> Tuple[str, str]:
 
 def fetch_league_teams_directory(league: Dict[str, str]) -> List[Dict[str, str]]:
     slug = league["slug"]
-    data = fetch_json(f"{ESPN_BASE}/{slug}/teams?limit=200", timeout=10)
+    data = fetch_json(f"{ESPN_BASE}/{slug}/teams?limit=500", timeout=12)
     teams_raw = ((((data or {}).get("sports") or [{}])[0].get("leagues") or [{}])[0].get("teams") or [])
     out: List[Dict[str, str]] = []
     for tw in teams_raw:
@@ -832,11 +814,21 @@ def fetch_league_teams_directory(league: Dict[str, str]) -> List[Dict[str, str]]
 
 def sync_all_club_directories(conn: sqlite3.Connection, now_utc: datetime) -> int:
     existing: Dict[Tuple[str, str], Tuple[str, str, str, str]] = {}
-    for row in conn.execute("SELECT team_id, league_slug, stadium, roster_json, updated_at, league_name FROM team_rosters"):
-        existing[(str(row[0]), str(row[1]))] = (str(row[2] or ""), str(row[3] or "[]"), str(row[4] or ""), str(row[5] or ""))
+    best_by_tid: Dict[str, Tuple[str, str, str]] = {}
+    for row in conn.execute("SELECT team_id, league_slug, stadium, roster_json, updated_at, league_name, stadium_city FROM team_rosters"):
+        tid_r = str(row[0])
+        slug_r = str(row[1])
+        st_r = str(row[2] or "")
+        rj_r = str(row[3] or "[]")
+        upd_r = str(row[4] or "")
+        ln_r = str(row[5] or "")
+        sc_r = str(row[6] or "")
+        existing[(tid_r, slug_r)] = (st_r, rj_r, upd_r, ln_r)
+        if tid_r not in best_by_tid or (len(rj_r) > len(best_by_tid[tid_r][1])):
+            best_by_tid[tid_r] = (st_r, rj_r, sc_r)
 
     all_entries: List[Dict[str, str]] = []
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=12) as pool:
         futs = [pool.submit(fetch_league_teams_directory, lg) for lg in CLUB_DIRECTORY_LEAGUES]
         for f in as_completed(futs):
             try:
@@ -845,75 +837,88 @@ def sync_all_club_directories(conn: sqlite3.Connection, now_utc: datetime) -> in
                 pass
 
     force = os.environ.get("FORCE_CLUB_SYNC") == "1"
-    seen_domestic_ids = set()
-    to_sync: List[Dict[str, str]] = []
-    for entry in sorted(all_entries, key=lambda e: DOMESTIC_PRIORITY.get(e["league_slug"], 99)):
+    entries_sorted = sorted(all_entries, key=lambda e: DOMESTIC_PRIORITY.get(e["league_slug"], 99))
+
+    # Determine which unique team_ids actually need a fresh ESPN roster/stadium fetch
+    fetch_candidates: Dict[str, Dict[str, str]] = {}
+    rows_to_upsert: List[Dict[str, str]] = []
+    for entry in entries_sorted:
         tid = entry["team_id"]
         slug = entry["league_slug"]
-        # Skip cup duplicate if already present in a higher-priority domestic league
-        if DOMESTIC_PRIORITY.get(slug, 99) > 11 and tid in seen_domestic_ids:
-            continue
-        if DOMESTIC_PRIORITY.get(slug, 99) <= 11:
-            seen_domestic_ids.add(tid)
-
         ex = existing.get((tid, slug))
-        needs = force or (ex is None)
-        if ex is not None:
+        best = best_by_tid.get(tid)
+        needs_fetch = force
+        if ex is None:
+            # New (team_id, league_slug) link: only hit ESPN if we don't already have good cached roster/stadium for this team_id
+            if not best or len(best[1]) < 10:
+                needs_fetch = True
+        else:
             stadium, rjson, upd_str, lname = ex
-            if not stadium or len(rjson) < 10:
-                needs = True
-            elif not lname:
-                conn.execute("UPDATE team_rosters SET league_name = ? WHERE team_id = ? AND league_slug = ?", (entry["league_name"], tid, slug))
+            if len(rjson) < 10:
+                needs_fetch = True
             else:
                 try:
                     upd_dt = datetime.strptime(upd_str[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
-                    if (now_utc - upd_dt) > timedelta(hours=36):
-                        needs = True
+                    if (now_utc - upd_dt) > timedelta(hours=72):
+                        needs_fetch = True
                 except Exception:
-                    needs = True
-        if needs:
-            to_sync.append(entry)
+                    needs_fetch = True
+        if needs_fetch and tid not in fetch_candidates:
+            fetch_candidates[tid] = entry
+        rows_to_upsert.append(entry)
 
-    def fetch_club_bundle(entry: Dict[str, str]) -> Tuple[Dict[str, str], List[Dict[str, Any]], str, str]:
-        tid = entry["team_id"]
-        slug = entry["league_slug"]
-        squad = fetch_team_roster_cached(slug, tid)
-        stadium, city = fetch_team_home_stadium(slug, tid)
-        return entry, squad[:45], stadium, city
+    fetched_by_tid: Dict[str, Tuple[str, str, str]] = {}
+    if fetch_candidates:
+        def fetch_club_bundle(entry: Dict[str, str]) -> Tuple[str, List[Dict[str, Any]], str, str]:
+            tid = entry["team_id"]
+            slug = entry["league_slug"]
+            squad = fetch_team_roster_cached(slug, tid)
+            stadium, city = fetch_team_home_stadium(slug, tid)
+            return tid, squad[:45], stadium, city
+
+        with ThreadPoolExecutor(max_workers=20) as pool:
+            for tid, squad, stadium, city in pool.map(fetch_club_bundle, fetch_candidates.values()):
+                rjson = json.dumps(squad, ensure_ascii=False) if squad else "[]"
+                fetched_by_tid[tid] = (stadium, rjson, city)
 
     synced = 0
-    if to_sync:
-        with ThreadPoolExecutor(max_workers=14) as pool:
-            for entry, squad, stadium, city in pool.map(fetch_club_bundle, to_sync):
-                # Keep existing roster if temporary timeout returned empty
-                ex = existing.get((entry["team_id"], entry["league_slug"]))
-                final_squad_json = json.dumps(squad, ensure_ascii=False) if squad else (ex[1] if ex else "[]")
-                final_stadium = stadium or (ex[0] if ex else "")
-                conn.execute(
-                    """
-                    INSERT INTO team_rosters (team_id, team_name, league_slug, league_name, crest_url, stadium, stadium_city, roster_json, updated_at)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
-                    ON CONFLICT(team_id, league_slug) DO UPDATE SET
-                        team_name = excluded.team_name,
-                        league_name = excluded.league_name,
-                        crest_url = CASE WHEN excluded.crest_url != '' THEN excluded.crest_url ELSE team_rosters.crest_url END,
-                        stadium = CASE WHEN excluded.stadium != '' THEN excluded.stadium ELSE team_rosters.stadium END,
-                        stadium_city = CASE WHEN excluded.stadium_city != '' THEN excluded.stadium_city ELSE team_rosters.stadium_city END,
-                        roster_json = CASE WHEN length(excluded.roster_json) > 5 THEN excluded.roster_json ELSE team_rosters.roster_json END,
-                        updated_at = CURRENT_TIMESTAMP
-                    """,
-                    (
-                        entry["team_id"],
-                        entry["team_name"],
-                        entry["league_slug"],
-                        entry["league_name"],
-                        entry["crest_url"],
-                        final_stadium,
-                        city,
-                        final_squad_json,
-                    ),
-                )
-                synced += 1
+    for entry in rows_to_upsert:
+        tid = entry["team_id"]
+        slug = entry["league_slug"]
+        ex = existing.get((tid, slug))
+        fetched = fetched_by_tid.get(tid)
+        best = best_by_tid.get(tid)
+        final_stadium = (fetched[0] if fetched and fetched[0] else "") or (ex[0] if ex and ex[0] else "") or (best[0] if best else "")
+        final_city = (fetched[2] if fetched and fetched[2] else "") or (best[2] if best else "")
+        final_squad_json = (fetched[1] if fetched and len(fetched[1]) > 5 else "") or (ex[1] if ex and len(ex[1]) > 5 else "") or (best[1] if best and len(best[1]) > 5 else "[]")
+
+        # Always upsert so every (team_id, league_slug) pair is guaranteed present in DB
+        if ex is None or fetched is not None or ex[3] != entry["league_name"] or len(ex[1]) < len(final_squad_json):
+            conn.execute(
+                """
+                INSERT INTO team_rosters (team_id, team_name, league_slug, league_name, crest_url, stadium, stadium_city, roster_json, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+                ON CONFLICT(team_id, league_slug) DO UPDATE SET
+                    team_name = excluded.team_name,
+                    league_name = excluded.league_name,
+                    crest_url = CASE WHEN excluded.crest_url != '' THEN excluded.crest_url ELSE team_rosters.crest_url END,
+                    stadium = CASE WHEN excluded.stadium != '' THEN excluded.stadium ELSE team_rosters.stadium END,
+                    stadium_city = CASE WHEN excluded.stadium_city != '' THEN excluded.stadium_city ELSE team_rosters.stadium_city END,
+                    roster_json = CASE WHEN length(excluded.roster_json) > 5 THEN excluded.roster_json ELSE team_rosters.roster_json END,
+                    updated_at = CURRENT_TIMESTAMP
+                """,
+                (
+                    tid,
+                    entry["team_name"],
+                    slug,
+                    entry["league_name"],
+                    entry["crest_url"],
+                    final_stadium,
+                    final_city,
+                    final_squad_json,
+                ),
+            )
+            synced += 1
     conn.commit()
     return synced
 
@@ -1181,35 +1186,45 @@ def main() -> None:
         ]
 
         league_name_map = {lg["slug"]: lg["name"] for lg in TARGET_LEAGUES}
-        seen_team_ids = set()
         raw_roster_rows = list(conn.execute(
             "SELECT team_id, team_name, league_slug, league_name, crest_url, stadium, stadium_city, roster_json, updated_at FROM team_rosters"
         ))
         raw_roster_rows.sort(key=lambda r: (DOMESTIC_PRIORITY.get(str(r[2]), 50), str(r[1]).lower()))
-        roster_export = []
+        by_team: Dict[str, Dict[str, Any]] = {}
         for r in raw_roster_rows:
             tid_s = str(r[0])
             slug_s = str(r[2])
-            if tid_s in seen_team_ids:
-                continue
-            seen_team_ids.add(tid_s)
+            lname_s = r[3] or league_name_map.get(slug_s, slug_s)
             try:
-                players_list = json.loads(r[7] or "[]")
+                players_list = json.loads(r[7] or "[]")[:32]
             except Exception:
                 players_list = []
-            roster_export.append(
-                {
+            if tid_s not in by_team:
+                by_team[tid_s] = {
                     "teamId": tid_s,
                     "teamName": r[1],
                     "leagueSlug": slug_s,
-                    "leagueName": r[3] or league_name_map.get(slug_s, slug_s),
+                    "leagueName": lname_s,
+                    "leagueSlugs": [slug_s],
+                    "leagueNames": [lname_s],
                     "crestUrl": r[4] or f"https://a.espncdn.com/i/teamlogos/soccer/500/{tid_s}.png",
                     "stadium": r[5] or "",
                     "stadiumCity": r[6] or "",
                     "players": players_list,
                     "updatedAt": r[8],
                 }
-            )
+            else:
+                obj = by_team[tid_s]
+                if slug_s not in obj["leagueSlugs"]:
+                    obj["leagueSlugs"].append(slug_s)
+                if lname_s not in obj["leagueNames"]:
+                    obj["leagueNames"].append(lname_s)
+                if not obj["stadium"] and r[5]:
+                    obj["stadium"] = r[5]
+                    obj["stadiumCity"] = r[6] or ""
+                if len(players_list) > len(obj["players"]):
+                    obj["players"] = players_list
+        roster_export = list(by_team.values())
 
     status_counts = {
         "live": sum(1 for m in matches_out if m["status"] == "live"),
@@ -1218,7 +1233,7 @@ def main() -> None:
     }
 
     payload = {
-        "engineVersion": "5.2.0-CAMPO90",
+        "engineVersion": "5.3.0-CAMPO90",
         "lastUpdated": datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M ART"),
         "statusCounts": status_counts,
         "dbStats": {

@@ -10,23 +10,23 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Campo 90" />
-  <link rel="manifest" href="./manifest.json?v=5.2" />
-  <link rel="icon" href="./icons/icon-192.png?v=5.2" sizes="192x192" type="image/png" />
-  <link rel="icon" href="./icons/icon-512.png?v=5.2" sizes="512x512" type="image/png" />
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=5.2" />
+  <link rel="manifest" href="./manifest.json?v=5.3" />
+  <link rel="icon" href="./icons/icon-192.png?v=5.3" sizes="192x192" type="image/png" />
+  <link rel="icon" href="./icons/icon-512.png?v=5.3" sizes="512x512" type="image/png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=5.3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
-        var BUILD = '5.2.0';
+        var BUILD = '5.3.0';
         if (localStorage.getItem('campo90_build') !== BUILD) {
           localStorage.setItem('campo90_build', BUILD);
           if ('caches' in window) {
             caches.keys().then(function (keys) {
               keys.forEach(function (k) {
-                if (k !== 'campo90-v5.2.0') caches.delete(k);
+                if (k !== 'campo90-v5.3.0') caches.delete(k);
               });
             });
           }
@@ -191,9 +191,9 @@
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
     }
@@ -317,10 +317,11 @@
     }
 
     .drawer-brand img {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
       object-fit: cover;
+      flex-shrink: 0;
     }
 
     .drawer-brand-title {
@@ -1397,7 +1398,7 @@
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <a href="#matches" class="brand-link" data-nav="matches">
-          <img src="./icons/icon-192.png?v=5.2" alt="Campo 90" class="brand-mark" referrerpolicy="no-referrer" />
+          <img src="./icons/icon-192.png?v=5.3" alt="Campo 90" class="brand-mark" referrerpolicy="no-referrer" />
           <span class="brand-wordmark">Campo <em>90</em></span>
         </a>
       </div>
@@ -1421,7 +1422,7 @@
   <aside id="nav-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menú principal desplegable">
     <div class="drawer-head">
       <div class="drawer-brand">
-        <img src="./assets/campo90_mark.jpg?v=5.2" alt="Emblema Campo 90" referrerpolicy="no-referrer" />
+        <img src="./assets/campo90_mark.png?v=5.3" alt="Emblema Campo 90" referrerpolicy="no-referrer" />
         <div>
           <div class="drawer-brand-title">Campo 90</div>
           <div class="drawer-brand-sub" id="drawer-sync-label">Sincronizando jornada</div>
@@ -1512,7 +1513,7 @@
     <section id="tab-matches">
       <div class="hero-split">
         <div class="hero-spotlight">
-          <img id="hero-banner-img" src="./assets/hero_aerial.jpg?v=5.2" alt="Vista aérea de estadio al anochecer" class="hero-photo" referrerpolicy="no-referrer" />
+          <img id="hero-banner-img" src="./assets/hero_aerial.jpg?v=5.3" alt="Vista aérea de estadio al anochecer" class="hero-photo" referrerpolicy="no-referrer" />
           <div class="hero-scrim"></div>
           <div class="hero-spot-body">
             <div class="hero-kicker">
@@ -1552,7 +1553,7 @@
 
     <section id="tab-standings" class="hidden">
       <div class="section-banner">
-        <img src="./assets/mls_spotlight.jpg?v=5.2" alt="Estadio MLS al atardecer" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/mls_spotlight.jpg?v=5.3" alt="Estadio MLS al atardecer" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -1569,7 +1570,7 @@
 
     <section id="tab-parlay" class="hidden">
       <div class="section-banner">
-        <img src="./assets/ball_penalty.jpg?v=5.2" alt="Balón en el punto penal" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/ball_penalty.jpg?v=5.3" alt="Balón en el punto penal" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -1592,7 +1593,7 @@
 
     <section id="tab-rosters" class="hidden">
       <div class="section-banner">
-        <img src="./assets/tunnel_bench.jpg?v=5.2" alt="Vestuario y túnel de estadio" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/tunnel_bench.jpg?v=5.3" alt="Vestuario y túnel de estadio" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -1613,7 +1614,7 @@
 
     <section id="tab-history" class="hidden">
       <div class="section-banner">
-        <img src="./assets/hero_aerial.jpg?v=5.2" alt="Estadio iluminado" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/hero_aerial.jpg?v=5.3" alt="Estadio iluminado" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -1664,7 +1665,7 @@
   <div id="match-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-hero">
-        <img id="modal-hero-img" src="./assets/ball_penalty.jpg?v=5.2" alt="Estadio" class="modal-hero-img" referrerpolicy="no-referrer" />
+        <img id="modal-hero-img" src="./assets/ball_penalty.jpg?v=5.3" alt="Estadio" class="modal-hero-img" referrerpolicy="no-referrer" />
         <div class="modal-hero-content">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
             <h2 id="modal-title" style="font-family:var(--font-display);font-size:1.45rem;font-weight:800;">Ficha Técnica</h2>
@@ -1679,6 +1680,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=5.2.0" defer></script>
+  <script src="./app.js?v=5.3.0" defer></script>
 </body>
 </html>

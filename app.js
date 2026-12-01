@@ -52,6 +52,9 @@
     { slug: 'sui.1', name: 'Super League Suiza', group: 'euro_dom' },
     { slug: 'aut.1', name: 'Bundesliga Austria', group: 'euro_dom' },
     { slug: 'den.1', name: 'Superliga Dinamarca', group: 'euro_dom' },
+    { slug: 'nor.1', name: 'Eliteserien Noruega', group: 'euro_dom' },
+    { slug: 'swe.1', name: 'Allsvenskan Suecia', group: 'euro_dom' },
+    { slug: 'rou.1', name: 'SuperLiga Rumania', group: 'euro_dom' },
     { slug: 'eng.2', name: 'Championship Ing.', group: 'euro_dom' },
     { slug: 'esp.2', name: 'LaLiga 2', group: 'euro_dom' },
     { slug: 'ita.2', name: 'Serie B Italia', group: 'euro_dom' },
@@ -124,6 +127,9 @@
     'sui.1': 61,
     'aut.1': 62,
     'den.1': 63,
+    'nor.1': 63,
+    'swe.1': 63,
+    'rou.1': 63,
     'eng.2': 64,
     'esp.2': 65,
     'ita.2': 66,
@@ -148,8 +154,11 @@
 
   const STANDINGS_LEAGUES = [
     { slug: 'arg.1', label: 'Liga Argentina' },
+    { slug: 'arg.2', label: 'Nacional B' },
     { slug: 'conmebol.libertadores', label: 'Libertadores' },
+    { slug: 'conmebol.sudamericana', label: 'Sudamericana' },
     { slug: 'bra.1', label: 'Brasileirão A' },
+    { slug: 'bra.2', label: 'Brasileirão B' },
     { slug: 'por.1', label: 'Liga Portugal' },
     { slug: 'eng.1', label: 'Premier League' },
     { slug: 'esp.1', label: 'LaLiga' },
@@ -157,6 +166,21 @@
     { slug: 'ger.1', label: 'Bundesliga' },
     { slug: 'fra.1', label: 'Ligue 1' },
     { slug: 'ned.1', label: 'Eredivisie' },
+    { slug: 'bel.1', label: 'Bélgica' },
+    { slug: 'tur.1', label: 'Turquía' },
+    { slug: 'sco.1', label: 'Escocia' },
+    { slug: 'gre.1', label: 'Grecia' },
+    { slug: 'sui.1', label: 'Suiza' },
+    { slug: 'aut.1', label: 'Austria' },
+    { slug: 'den.1', label: 'Dinamarca' },
+    { slug: 'nor.1', label: 'Noruega' },
+    { slug: 'swe.1', label: 'Suecia' },
+    { slug: 'rou.1', label: 'Rumania' },
+    { slug: 'eng.2', label: 'Championship Ing.' },
+    { slug: 'esp.2', label: 'LaLiga 2' },
+    { slug: 'ita.2', label: 'Serie B Italia' },
+    { slug: 'ger.2', label: '2. Bundesliga' },
+    { slug: 'fra.2', label: 'Ligue 2' },
     { slug: 'uefa.champions', label: 'Champions League' },
     { slug: 'uefa.europa', label: 'Europa League' },
     { slug: 'uefa.europa.conf', label: 'Conference League' },
@@ -165,6 +189,13 @@
     { slug: 'col.1', label: 'Colombia' },
     { slug: 'uru.1', label: 'Uruguay' },
     { slug: 'chi.1', label: 'Chile' },
+    { slug: 'par.1', label: 'Paraguay' },
+    { slug: 'ecu.1', label: 'Ecuador' },
+    { slug: 'per.1', label: 'Perú' },
+    { slug: 'bol.1', label: 'Bolivia' },
+    { slug: 'ven.1', label: 'Venezuela' },
+    { slug: 'crc.1', label: 'Costa Rica' },
+    { slug: 'fifa.worldq.conmebol', label: 'Elim. CONMEBOL' },
   ];
 
   const ARG_CLUB_KEYWORDS = [
@@ -512,37 +543,37 @@
     const desc = document.getElementById('hero-desc');
     if (img && eye && title && desc) {
       if (state.selectedLeague === 'group:mls' || state.selectedLeague === 'usa.1') {
-        img.src = './assets/mls_spotlight.jpg?v=5.2';
+        img.src = './assets/mls_spotlight.jpg?v=5.3';
         eye.textContent = 'Major League Soccer · EE.UU.';
         title.textContent = 'MLS · Partidos, Playoffs y Conferencias';
         desc.textContent = 'Seguimiento completo de la MLS: cruces en vivo, calendario de clubes, rematadores al arco, estadios y tablas Este y Oeste.';
       } else if (state.selectedLeague === 'group:uefa' || state.selectedLeague === 'group:nat' || state.selectedLeague === 'fifa.world') {
-        img.src = './assets/tunnel_bench.jpg?v=5.2';
+        img.src = './assets/tunnel_bench.jpg?v=5.3';
         eye.textContent = state.selectedLeague === 'group:uefa' ? 'Competiciones UEFA' : 'Mundial · Eliminatorias · Amistosos';
         title.textContent = state.selectedLeague === 'group:uefa' ? 'UEFA · Champions, Europa y Conference' : 'Selecciones, Eliminatorias y Mundial';
         desc.textContent = 'Probabilidades 1X2 por Poisson, alineaciones confirmadas, mercados de goles, córners y top rematadores.';
       } else if (state.selectedLeague === 'group:arg' || (state.selectedLeague || '').startsWith('arg.')) {
-        img.src = './assets/hero_aerial.jpg?v=5.2';
+        img.src = './assets/hero_aerial.jpg?v=5.3';
         eye.textContent = 'Fútbol Argentino · LPF y Nacional B';
         title.textContent = 'Liga Profesional, Nacional B, Copa y Amistosos';
         desc.textContent = 'Horarios de Argentina (ART), peso de localía, promedios de remates al arco, tablas y planteles oficiales.';
       } else if (state.selectedLeague === 'group:conmebol' || (state.selectedLeague || '').startsWith('conmebol.')) {
-        img.src = './assets/hero_aerial.jpg?v=5.2';
+        img.src = './assets/hero_aerial.jpg?v=5.3';
         eye.textContent = 'CONMEBOL Sudamérica';
         title.textContent = 'Copa Libertadores, Sudamericana y Recopa';
         desc.textContent = 'Cruces continentales en vivo, tablas de grupos, modelos de goles y rematadores clave.';
       } else if (state.selectedLeague === 'group:euro_dom' || state.selectedLeague === 'por.1') {
-        img.src = './assets/tunnel_bench.jpg?v=5.2';
+        img.src = './assets/tunnel_bench.jpg?v=5.3';
         eye.textContent = 'Europa Completa y Liga Portuguesa';
         title.textContent = 'Portugal, Premier, LaLiga, Serie A, Bundesliga y más';
         desc.textContent = 'Todas las ligas europeas de primera y segunda división con probabilidades 1X2, xG y planteles.';
       } else if (state.selectedLeague === 'group:latam') {
-        img.src = './assets/hero_aerial.jpg?v=5.2';
+        img.src = './assets/hero_aerial.jpg?v=5.3';
         eye.textContent = 'Latinoamérica y Brasileirão';
         title.textContent = 'Brasileirão, México, Colombia, Uruguay, Chile y toda América';
         desc.textContent = 'Toda la actividad latinoamericana con tablas actualizadas, cuotas y rematadores al arco.';
       } else {
-        img.src = './assets/hero_aerial.jpg?v=5.2';
+        img.src = './assets/hero_aerial.jpg?v=5.3';
         eye.textContent = 'Cobertura Global en Vivo';
         title.textContent = 'Fútbol Argentino, Copas y Ligas del Mundo';
         desc.textContent = 'Liga Profesional, Nacional B, Copa Argentina, Libertadores, Sudamericana, Ligas de Europa, Portugal, UEFA, Brasileirão, Latinoamérica, MLS, Eliminatorias y Mundial.';
@@ -1339,9 +1370,9 @@
     const body = document.getElementById('modal-body');
 
     if (heroImg) {
-      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=5.2';
-      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=5.2';
-      else heroImg.src = './assets/ball_penalty.jpg?v=5.2';
+      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=5.3';
+      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=5.3';
+      else heroImg.src = './assets/ball_penalty.jpg?v=5.3';
     }
     if (title) title.textContent = `${m.home} vs ${m.away}`;
     if (subHeader) {
@@ -1572,8 +1603,8 @@
 
     if (heroImg) {
       heroImg.src = teamObj.leagueSlug === 'usa.1'
-        ? './assets/mls_spotlight.jpg?v=5.2'
-        : './assets/tunnel_bench.jpg?v=5.2';
+        ? './assets/mls_spotlight.jpg?v=5.3'
+        : './assets/tunnel_bench.jpg?v=5.3';
     }
     title.textContent = `${teamObj.teamName} — Plantel Oficial`;
     const stadiumStr = teamObj.stadium
@@ -1613,21 +1644,34 @@
     if (!box) return;
 
     const merged = new Map();
-    state.rosters.forEach((r) => {
-      const key = String(r.teamId || normName(r.teamName));
-      merged.set(key, r);
-    });
+    const upsertClub = (item) => {
+      const key = String(item.teamId || normName(item.teamName));
+      const slugs = Array.isArray(item.leagueSlugs) && item.leagueSlugs.length
+        ? item.leagueSlugs.slice()
+        : (item.leagueSlug ? [item.leagueSlug] : []);
+      const names = Array.isArray(item.leagueNames) && item.leagueNames.length
+        ? item.leagueNames.slice()
+        : (item.leagueName ? [item.leagueName] : []);
+      if (!merged.has(key)) {
+        merged.set(key, Object.assign({}, item, { leagueSlugs: slugs, leagueNames: names }));
+      } else {
+        const cur = merged.get(key);
+        slugs.forEach((s) => { if (s && !cur.leagueSlugs.includes(s)) cur.leagueSlugs.push(s); });
+        names.forEach((n) => { if (n && !cur.leagueNames.includes(n)) cur.leagueNames.push(n); });
+        if (!cur.stadium && item.stadium) cur.stadium = item.stadium;
+        if ((!cur.players || !cur.players.length) && item.players && item.players.length) cur.players = item.players;
+      }
+    };
+    state.rosters.forEach(upsertClub);
     state.matches.forEach((m) => {
-      const hKey = String(m.homeId || normName(m.home));
-      if (m.home && !merged.has(hKey)) {
-        merged.set(hKey, {
+      if (m.home) {
+        upsertClub({
           teamId: m.homeId, teamName: m.home, leagueSlug: m.leagueSlug, leagueName: m.league,
           crestUrl: m.homeCrest, stadium: m.venue || '', stadiumCity: '', players: m.homeSquad || [],
         });
       }
-      const aKey = String(m.awayId || normName(m.away));
-      if (m.away && !merged.has(aKey)) {
-        merged.set(aKey, {
+      if (m.away) {
+        upsertClub({
           teamId: m.awayId, teamName: m.away, leagueSlug: m.leagueSlug, leagueName: m.league,
           crestUrl: m.awayCrest, stadium: '', stadiumCity: '', players: m.awaySquad || [],
         });
@@ -1645,30 +1689,57 @@
       { key: 'all', label: `Todos (${allClubs.length})` },
       { key: 'arg.1', label: 'Liga Prof. Arg.' },
       { key: 'arg.2', label: 'Nacional B' },
-      { key: 'conmebol', label: 'Libertadores / Sud.' },
-      { key: 'bra.1', label: 'Brasil A' },
-      { key: 'bra.2', label: 'Brasil B' },
-      { key: 'latam', label: 'Latinoamérica' },
+      { key: 'arg.copa', label: 'Copa Argentina' },
+      { key: 'conmebol.libertadores', label: 'Libertadores' },
+      { key: 'conmebol.sudamericana', label: 'Sudamericana' },
+      { key: 'fifa.world', label: 'Mundial 2026' },
+      { key: 'worldq', label: 'Eliminatorias' },
       { key: 'por.1', label: 'Liga Portugal' },
-      { key: 'esp.1', label: 'LaLiga' },
       { key: 'eng.1', label: 'Premier League' },
+      { key: 'esp.1', label: 'LaLiga' },
       { key: 'ita.1', label: 'Serie A' },
       { key: 'ger.1', label: 'Bundesliga' },
       { key: 'fra.1', label: 'Ligue 1' },
       { key: 'ned.1', label: 'Eredivisie' },
+      { key: 'bel.1', label: 'Bélgica' },
+      { key: 'tur.1', label: 'Turquía' },
+      { key: 'sco.1', label: 'Escocia' },
+      { key: 'gre.1', label: 'Grecia' },
+      { key: 'sui.1', label: 'Suiza' },
+      { key: 'aut.1', label: 'Austria' },
+      { key: 'den.1', label: 'Dinamarca' },
+      { key: 'nor.1', label: 'Noruega' },
+      { key: 'swe.1', label: 'Suecia' },
+      { key: 'rou.1', label: 'Rumania' },
+      { key: 'euro2', label: '2ª Div. Europa' },
+      { key: 'bra.1', label: 'Brasileirão A' },
+      { key: 'bra.2', label: 'Brasileirão B' },
+      { key: 'mex.1', label: 'Liga MX' },
+      { key: 'col.1', label: 'Colombia' },
+      { key: 'uru.1', label: 'Uruguay' },
+      { key: 'chi.1', label: 'Chile' },
+      { key: 'par.1', label: 'Paraguay' },
+      { key: 'ecu.1', label: 'Ecuador' },
+      { key: 'per.1', label: 'Perú' },
+      { key: 'bol.1', label: 'Bolivia' },
+      { key: 'ven.1', label: 'Venezuela' },
+      { key: 'crc.1', label: 'Costa Rica' },
+      { key: 'concacaf.champions', label: 'Concacaf Champ.' },
       { key: 'usa.1', label: 'MLS EE.UU.' },
       { key: 'cups', label: 'Copas UEFA' },
       { key: 'nat', label: 'Selecciones' },
     ];
 
     const matchesRosterChip = (t, key) => {
-      const slug = t.leagueSlug || '';
       if (key === 'all') return true;
-      if (key === 'conmebol') return /^conmebol\.(libertadores|sudamericana|recopa)/.test(slug);
-      if (key === 'latam') return /^(mex|col|chi|uru|par|per|ecu|ven|bol|crc|concacaf)\./.test(slug);
-      if (key === 'cups') return /^uefa\.(champions|europa|europa\.conf|wchampions|super_cup)/.test(slug);
-      if (key === 'nat') return /^(fifa|concacaf|caf)\.|uefa\.(nations|euro)|conmebol\.america/.test(slug);
-      return slug === key;
+      const slugs = Array.isArray(t.leagueSlugs) && t.leagueSlugs.length
+        ? t.leagueSlugs
+        : (t.leagueSlug ? [t.leagueSlug] : []);
+      if (key === 'worldq') return slugs.some((s) => /^fifa\.worldq\./.test(s));
+      if (key === 'euro2') return slugs.some((s) => /^(eng|esp|ita|ger|fra)\.2$/.test(s));
+      if (key === 'cups') return slugs.some((s) => /^uefa\.(champions|europa|europa\.conf|wchampions|super_cup)/.test(s));
+      if (key === 'nat') return slugs.some((s) => /^(fifa\.(?!cwc)|concacaf\.(?!champions)|caf\.)|uefa\.(nations|euro)|conmebol\.america/.test(s));
+      return slugs.includes(key);
     };
 
     const chipsBox = document.getElementById('roster-league-chips');
@@ -1696,7 +1767,7 @@
       return inName || inPlayers;
     });
 
-    const limit = state.rosterShowAll ? filtered.length : 60;
+    const limit = (state.rosterShowAll || state.selectedRosterLeague !== 'all' || q.length > 0) ? filtered.length : 60;
     const arr = filtered.slice(0, limit);
     const rSum = document.getElementById('roster-summary');
     if (rSum) {
@@ -1713,7 +1784,7 @@
             <div style="display:flex;align-items:center;gap:12px;min-width:0;">
               <div class="crest-disc">${crestImgTag(t.crestUrl, t.teamName)}</div>
               <div style="min-width:0;">
-                <div style="font-size:0.74rem;font-weight:700;color:var(--cobalt);">${escHtml(t.leagueName || t.leagueSlug || '')}</div>
+                <div style="font-size:0.74rem;font-weight:700;color:var(--cobalt);">${escHtml((t.leagueNames && t.leagueNames.length > 1) ? t.leagueNames.slice(0, 2).join(' · ') : (t.leagueName || t.leagueSlug || ''))}</div>
                 <div style="font-size:1rem;font-weight:700;overflow-wrap:break-word;line-height:1.25;">${escHtml(t.teamName)}</div>
                 <div style="font-size:0.76rem;color:var(--muted);">${stadiumTxt}</div>
               </div>
