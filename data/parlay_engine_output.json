@@ -1,16 +1,16 @@
 {
   "engineVersion": "5.3.0-CAMPO90",
-  "lastUpdated": "04/12/2026 03:49 ART",
+  "lastUpdated": "04/12/2026 13:50 ART",
   "statusCounts": {
     "live": 0,
-    "scheduled": 112,
-    "finished": 49
+    "scheduled": 114,
+    "finished": 48
   },
   "dbStats": {
-    "teamsInXgCache": 950,
+    "teamsInXgCache": 952,
     "seasonHistoryRows": 1672,
-    "liveMatchesLogged": 328,
-    "newMatchesIngestedThisRun": 2,
+    "liveMatchesLogged": 329,
+    "newMatchesIngestedThisRun": 1,
     "teamRostersCached": 1721
   },
   "leagues": [
@@ -1578,7 +1578,7 @@
         {
           "id": "171453",
           "number": "43",
-          "position": "M",
+          "position": "F",
           "name": "Kevin Gutiérrez",
           "appearances": 1,
           "totalShots": 0,
@@ -3183,7 +3183,7 @@
         "probBtts": 0.5142,
         "likelyScore": "1-1"
       },
-      "marketOdds": "ATL +150",
+      "marketOdds": "ATL +160",
       "overUnderLine": 1.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (atlanta) / quant_master.db (deportivo madryn)). Marcador probable 1-1."
     },
@@ -4315,7 +4315,7 @@
         {
           "id": "106507",
           "number": "-",
-          "position": "F",
+          "position": "D",
           "name": "Luiz Da Silva",
           "appearances": 0,
           "totalShots": 0,
@@ -6594,7 +6594,7 @@
         "probBtts": 0.5095,
         "likelyScore": "1-1"
       },
-      "marketOdds": "VIL -525",
+      "marketOdds": "VIL -550",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (villarreal) / quant_master.db (sabah fk)). Marcador probable 1-1."
     },
@@ -10039,7 +10039,7 @@
         "likelyScore": "2-1"
       },
       "marketOdds": "BAR -120",
-      "overUnderLine": 4.5,
+      "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (barcelona) / quant_master.db (manchester city)). Marcador probable 2-1."
     },
     {
@@ -10943,7 +10943,7 @@
         "probBtts": 0.4221,
         "likelyScore": "1-0"
       },
-      "marketOdds": "MUN -600",
+      "marketOdds": "MUN -650",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (bayern munich) / quant_master.db (slavia prague)). Marcador probable 1-0."
     },
@@ -13614,7 +13614,7 @@
         "probBtts": 0.4994,
         "likelyScore": "1-1"
       },
-      "marketOdds": "AND +155",
+      "marketOdds": "TSG +145",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (anderlecht) / quant_master.db (tsg hoffenheim)). Marcador probable 1-1."
     },
@@ -21545,7 +21545,7 @@
         {
           "id": "48106",
           "number": "50",
-          "position": "F",
+          "position": "D",
           "name": "Juan Angulo",
           "appearances": 0,
           "totalShots": 0,
@@ -32157,7 +32157,7 @@
         "probBtts": 0.5031,
         "likelyScore": "1-1"
       },
-      "marketOdds": "RSB -155",
+      "marketOdds": "RSB -180",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (iberia 1999) / quant_master.db (red star belgrade)). Marcador probable 1-1."
     },
@@ -32871,10 +32871,10 @@
             "goals": 1,
             "shotsPerGame": 1.5,
             "sotPerGame": 0.75,
-            "prob1PlusSot": 0.363,
-            "prob2PlusShots": 0.239,
+            "prob1PlusSot": 0.385,
+            "prob2PlusShots": 0.266,
             "shotScore": 4.22,
-            "propLabel": "1+ al Arco (36%)"
+            "propLabel": "1+ al Arco (39%)"
           },
           {
             "name": "Piotr Parzyszek",
@@ -32888,10 +32888,10 @@
             "goals": 0,
             "shotsPerGame": 1.75,
             "sotPerGame": 0.5,
-            "prob1PlusSot": 0.267,
-            "prob2PlusShots": 0.291,
+            "prob1PlusSot": 0.285,
+            "prob2PlusShots": 0.321,
             "shotScore": 3.67,
-            "propLabel": "1+ al Arco (27%)"
+            "propLabel": "1+ al Arco (28%)"
           },
           {
             "name": "Julius Eskesen",
@@ -32905,10 +32905,10 @@
             "goals": 0,
             "shotsPerGame": 0.75,
             "sotPerGame": 0.75,
-            "prob1PlusSot": 0.363,
-            "prob2PlusShots": 0.094,
+            "prob1PlusSot": 0.385,
+            "prob2PlusShots": 0.106,
             "shotScore": 2.72,
-            "propLabel": "1+ al Arco (36%)"
+            "propLabel": "1+ al Arco (39%)"
           }
         ],
         "away": [
@@ -32924,10 +32924,10 @@
             "goals": 2,
             "shotsPerGame": 4.0,
             "sotPerGame": 1.25,
-            "prob1PlusSot": 0.503,
-            "prob2PlusShots": 0.653,
+            "prob1PlusSot": 0.491,
+            "prob2PlusShots": 0.634,
             "shotScore": 7.83,
-            "propLabel": "1+ al Arco (50%)"
+            "propLabel": "1+ al Arco (49%)"
           },
           {
             "name": "Joël Zwarts",
@@ -32941,10 +32941,10 @@
             "goals": 1,
             "shotsPerGame": 2.0,
             "sotPerGame": 0.67,
-            "prob1PlusSot": 0.297,
-            "prob2PlusShots": 0.284,
+            "prob1PlusSot": 0.288,
+            "prob2PlusShots": 0.27,
             "shotScore": 4.19,
-            "propLabel": "1+ al Arco (30%)"
+            "propLabel": "1+ al Arco (29%)"
           },
           {
             "name": "Ioannis Pittas",
@@ -32958,45 +32958,45 @@
             "goals": 0,
             "shotsPerGame": 1.75,
             "sotPerGame": 0.75,
-            "prob1PlusSot": 0.351,
-            "prob2PlusShots": 0.274,
+            "prob1PlusSot": 0.34,
+            "prob2PlusShots": 0.26,
             "shotScore": 4.19,
-            "propLabel": "1+ al Arco (35%)"
+            "propLabel": "1+ al Arco (34%)"
           }
         ]
       },
       "xgModel": {
-        "homeXg": 1.15,
+        "homeXg": 1.28,
         "awayXg": 0.83,
-        "lambdaHome": 1.16,
-        "lambdaAway": 1.11,
+        "lambdaHome": 1.25,
+        "lambdaAway": 1.07,
         "sources": [
           "quant_master.db (kups kuopio)",
           "quant_master.db (cska sofia)"
         ]
       },
       "prediction": "Doble Oportunidad: KuPS Kuopio o Empate (1X)",
-      "probability": "66%",
-      "odds": "1.43",
-      "goals": "Más de 1.5 Goles (66%)",
-      "corners": "Más de 8.5 Córners (esp. 9.8)",
-      "cards": "Más de 3.5 Tarjetas (esp. 4.4)",
-      "shots": "Remates al arco esp.: 7.0",
-      "topShooter": "Gustav Engvall (KuPS Kuopio, 1.5 rem/pj · 36% prob. 1+ arco) / Santiago Godoy (CSKA Sofia, 4.0 rem/pj · 50% prob. 1+ arco)",
+      "probability": "68%",
+      "odds": "1.37",
+      "goals": "Más de 1.5 Goles (67%)",
+      "corners": "Más de 8.5 Córners (esp. 9.9)",
+      "cards": "Más de 3.5 Tarjetas (esp. 4.5)",
+      "shots": "Remates al arco esp.: 7.2",
+      "topShooter": "Gustav Engvall (KuPS Kuopio, 1.5 rem/pj · 38% prob. 1+ arco) / Santiago Godoy (CSKA Sofia, 4.0 rem/pj · 49% prob. 1+ arco)",
       "likelyScore": "1-1",
       "markets": {
-        "probHome": 0.3694,
-        "probDraw": 0.2859,
-        "probAway": 0.3446,
-        "prob1X": 0.6554,
-        "probX2": 0.6306,
-        "prob12": 0.7141,
-        "probOver15": 0.662,
-        "probOver25": 0.3958,
-        "probBtts": 0.4602,
+        "probHome": 0.4037,
+        "probDraw": 0.2809,
+        "probAway": 0.3154,
+        "prob1X": 0.6846,
+        "probX2": 0.5963,
+        "prob12": 0.7191,
+        "probOver15": 0.6736,
+        "probOver25": 0.409,
+        "probBtts": 0.4687,
         "likelyScore": "1-1"
       },
-      "marketOdds": "CSKA -125",
+      "marketOdds": "CSKA -120",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (kups kuopio) / quant_master.db (cska sofia)). Marcador probable 1-1."
     },
@@ -34740,7 +34740,7 @@
         "probBtts": 0.6274,
         "likelyScore": "1-1"
       },
-      "marketOdds": "ATA -150",
+      "marketOdds": "ATA -165",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (riga fc) / quant_master.db (atalanta)). Marcador probable 1-1."
     },
@@ -36451,7 +36451,7 @@
         "probBtts": 0.394,
         "likelyScore": "0-1"
       },
-      "marketOdds": "SCB -115",
+      "marketOdds": "SCB -110",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (sk brann) / quant_master.db (braga)). Marcador probable 0-1."
     },
@@ -39803,10 +39803,10 @@
             "goals": 2,
             "shotsPerGame": 3.67,
             "sotPerGame": 2.33,
-            "prob1PlusSot": 0.761,
-            "prob2PlusShots": 0.672,
+            "prob1PlusSot": 0.776,
+            "prob2PlusShots": 0.694,
             "shotScore": 8.95,
-            "propLabel": "1+ al Arco (76%)"
+            "propLabel": "1+ al Arco (78%)"
           },
           {
             "name": "Alessandro Albanese",
@@ -39820,10 +39820,10 @@
             "goals": 1,
             "shotsPerGame": 2.0,
             "sotPerGame": 1.25,
-            "prob1PlusSot": 0.584,
-            "prob2PlusShots": 0.426,
+            "prob1PlusSot": 0.599,
+            "prob2PlusShots": 0.447,
             "shotScore": 5.72,
-            "propLabel": "1+ al Arco (58%)"
+            "propLabel": "1+ al Arco (60%)"
           },
           {
             "name": "Daniel Claude Junior Adjessa",
@@ -39837,10 +39837,10 @@
             "goals": 0,
             "shotsPerGame": 2.25,
             "sotPerGame": 0.75,
-            "prob1PlusSot": 0.418,
-            "prob2PlusShots": 0.482,
+            "prob1PlusSot": 0.431,
+            "prob2PlusShots": 0.504,
             "shotScore": 4.65,
-            "propLabel": "1+ al Arco (42%)"
+            "propLabel": "1+ al Arco (43%)"
           }
         ],
         "away": [
@@ -39856,10 +39856,10 @@
             "goals": 0,
             "shotsPerGame": 1.67,
             "sotPerGame": 0.33,
-            "prob1PlusSot": 0.198,
-            "prob2PlusShots": 0.273,
+            "prob1PlusSot": 0.193,
+            "prob2PlusShots": 0.261,
             "shotScore": 3.0,
-            "propLabel": "1+ al Arco (20%)"
+            "propLabel": "1+ al Arco (19%)"
           },
           {
             "name": "Anthony Kalik",
@@ -39873,10 +39873,10 @@
             "goals": 1,
             "shotsPerGame": 1.0,
             "sotPerGame": 0.5,
-            "prob1PlusSot": 0.289,
-            "prob2PlusShots": 0.16,
+            "prob1PlusSot": 0.281,
+            "prob2PlusShots": 0.153,
             "shotScore": 2.68,
-            "propLabel": "1+ al Arco (29%)"
+            "propLabel": "1+ al Arco (28%)"
           },
           {
             "name": "Renan Oliveira",
@@ -39890,42 +39890,42 @@
             "goals": 1,
             "shotsPerGame": 0.67,
             "sotPerGame": 0.33,
-            "prob1PlusSot": 0.198,
-            "prob2PlusShots": 0.084,
+            "prob1PlusSot": 0.193,
+            "prob2PlusShots": 0.08,
             "shotScore": 2.48,
-            "propLabel": "1+ al Arco (20%)"
+            "propLabel": "1+ al Arco (19%)"
           }
         ]
       },
       "xgModel": {
         "homeXg": 1.45,
-        "awayXg": 1.45,
-        "lambdaHome": 1.39,
-        "lambdaAway": 1.27,
+        "awayXg": 1.38,
+        "lambdaHome": 1.45,
+        "lambdaAway": 1.23,
         "sources": [
           "quant_master.db (egnatia)",
           "quant_master.db (kauno zalgiris)"
         ]
       },
       "prediction": "Doble Oportunidad: Egnatia o Empate (1X)",
-      "probability": "66%",
-      "odds": "1.43",
-      "goals": "Más de 1.5 Goles (74%)",
+      "probability": "68%",
+      "odds": "1.38",
+      "goals": "Más de 1.5 Goles (75%)",
       "corners": "Más de 8.5 Córners (esp. 10.3)",
       "cards": "Más de 3.5 Tarjetas (esp. 4.7)",
-      "shots": "Remates al arco esp.: 8.2",
-      "topShooter": "Ildi Gruda (Egnatia, 3.67 rem/pj · 76% prob. 1+ arco) / Motiejus Burba (Kauno Zalgiris, 1.67 rem/pj · 20% prob. 1+ arco)",
+      "shots": "Remates al arco esp.: 8.3",
+      "topShooter": "Ildi Gruda (Egnatia, 3.67 rem/pj · 78% prob. 1+ arco) / Motiejus Burba (Kauno Zalgiris, 1.67 rem/pj · 19% prob. 1+ arco)",
       "likelyScore": "1-1",
       "markets": {
-        "probHome": 0.3977,
-        "probDraw": 0.2601,
-        "probAway": 0.3422,
-        "prob1X": 0.6578,
-        "probX2": 0.6023,
-        "prob12": 0.7399,
-        "probOver15": 0.7437,
-        "probOver25": 0.496,
-        "probBtts": 0.5399,
+        "probHome": 0.4217,
+        "probDraw": 0.2577,
+        "probAway": 0.3206,
+        "prob1X": 0.6794,
+        "probX2": 0.5783,
+        "prob12": 0.7423,
+        "probOver15": 0.7474,
+        "probOver25": 0.5009,
+        "probBtts": 0.5415,
         "likelyScore": "1-1"
       },
       "marketOdds": "EGN -125",
@@ -52689,7 +52689,7 @@
         "probBtts": 0.5552,
         "likelyScore": "1-1"
       },
-      "marketOdds": "SCP -750",
+      "marketOdds": "SCP -700",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (sporting cp) / baseline_league_prior). Marcador probable 1-1."
     },
@@ -54422,7 +54422,7 @@
         "probBtts": 0.5466,
         "likelyScore": "1-1"
       },
-      "marketOdds": "BOU -255",
+      "marketOdds": "BOU -260",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (afc bournemouth) / quant_master.db (hull city)). Marcador probable 1-1."
     },
@@ -56100,7 +56100,7 @@
         "probBtts": 0.5576,
         "likelyScore": "1-1"
       },
-      "marketOdds": "LEE -215",
+      "marketOdds": "LEE -225",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (leeds united) / quant_master.db (ipswich town)). Marcador probable 1-1."
     },
@@ -57756,7 +57756,7 @@
         "probBtts": 0.4917,
         "likelyScore": "1-1"
       },
-      "marketOdds": "BHA +145",
+      "marketOdds": "BHA +140",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (nottingham forest) / quant_master.db (brighton & hove albion)). Marcador probable 1-1."
     },
@@ -58551,7 +58551,7 @@
         "probBtts": 0.6035,
         "likelyScore": "1-1"
       },
-      "marketOdds": "MNC +100",
+      "marketOdds": "MNC +105",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (brentford) / quant_master.db (manchester city)). Marcador probable 1-1."
     },
@@ -59401,7 +59401,7 @@
         "probBtts": 0.4972,
         "likelyScore": "1-1"
       },
-      "marketOdds": "ALA -105",
+      "marketOdds": "ALA +100",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (alavés) / quant_master.db (r c d espanyol)). Marcador probable 1-1."
     },
@@ -60251,7 +60251,7 @@
         "probBtts": 0.5247,
         "likelyScore": "1-1"
       },
-      "marketOdds": "ROMA -145",
+      "marketOdds": "ROMA -140",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (bologna) / quant_master.db (as roma)). Marcador probable 1-1."
     },
@@ -61112,7 +61112,7 @@
         "probBtts": 0.5643,
         "likelyScore": "1-1"
       },
-      "marketOdds": "MUN -750",
+      "marketOdds": "MUN -700",
       "overUnderLine": 4.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (bayern munich) / quant_master.db (sc paderborn 07)). Marcador probable 1-1."
     },
@@ -61885,7 +61885,7 @@
         "probBtts": 0.5566,
         "likelyScore": "1-1"
       },
-      "marketOdds": "PSG -230",
+      "marketOdds": "PSG -245",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (toulouse) / quant_master.db (paris saint-germain)). Marcador probable 1-1."
     },
@@ -62680,7 +62680,7 @@
         "probBtts": 0.496,
         "likelyScore": "1-1"
       },
-      "marketOdds": "GRO +120",
+      "marketOdds": "GRO +110",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (telstar) / quant_master.db (fc groningen)). Marcador probable 1-1."
     },
@@ -62704,46 +62704,80 @@
       "awayScore": "0",
       "homeForm": "DWWWW",
       "awayForm": "WWWDL",
-      "lineupConfirmed": false,
+      "lineupConfirmed": true,
       "homeSquad": [
         {
-          "id": "228296",
-          "number": "45",
-          "position": "F",
-          "name": "Victor Osimhen",
-          "appearances": 8,
-          "totalShots": 57,
-          "shotsOnTarget": 25,
-          "totalGoals": 9,
-          "goalAssists": 3
+          "id": "222922",
+          "number": "1",
+          "position": "G",
+          "name": "Ugurcan Çakir",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 12,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
         },
         {
-          "id": "268478",
-          "number": "8",
-          "position": "M",
-          "name": "Gabriel Sara",
-          "appearances": 13,
-          "totalShots": 27,
-          "shotsOnTarget": 10,
-          "totalGoals": 2,
-          "goalAssists": 6
+          "id": "286569",
+          "number": "90",
+          "position": "D",
+          "name": "Wilfried Singo",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 7,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 1
         },
         {
-          "id": "258917",
-          "number": "27",
-          "position": "F",
-          "name": "Rafael Leão",
-          "appearances": 8,
-          "totalShots": 23,
-          "shotsOnTarget": 9,
+          "id": "268796",
+          "number": "4",
+          "position": "D",
+          "name": "Ismail Jakobs",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 11,
+          "totalShots": 7,
+          "shotsOnTarget": 1,
+          "totalGoals": 0,
+          "goalAssists": 1
+        },
+        {
+          "id": "193149",
+          "number": "42",
+          "position": "D",
+          "name": "Abdülkerim Bardakçi",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 11,
+          "totalShots": 12,
+          "shotsOnTarget": 6,
           "totalGoals": 2,
           "goalAssists": 0
         },
         {
+          "id": "197105",
+          "number": "6",
+          "position": "D",
+          "name": "Davinson Sánchez",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 12,
+          "totalShots": 10,
+          "shotsOnTarget": 2,
+          "totalGoals": 1,
+          "goalAssists": 1
+        },
+        {
           "id": "322538",
           "number": "53",
-          "position": "F",
+          "position": "M",
           "name": "Baris Alper Yilmaz",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 12,
           "totalShots": 20,
           "shotsOnTarget": 7,
@@ -62751,10 +62785,38 @@
           "goalAssists": 1
         },
         {
+          "id": "212973",
+          "number": "34",
+          "position": "M",
+          "name": "Lucas Torreira",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 12,
+          "totalShots": 10,
+          "shotsOnTarget": 3,
+          "totalGoals": 2,
+          "goalAssists": 3
+        },
+        {
+          "id": "268478",
+          "number": "8",
+          "position": "M",
+          "name": "Gabriel Sara",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 13,
+          "totalShots": 27,
+          "shotsOnTarget": 10,
+          "totalGoals": 2,
+          "goalAssists": 6
+        },
+        {
           "id": "266575",
           "number": "11",
-          "position": "F",
+          "position": "M",
           "name": "Yunus Akgün",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 13,
           "totalShots": 21,
           "shotsOnTarget": 6,
@@ -62762,21 +62824,12 @@
           "goalAssists": 0
         },
         {
-          "id": "193149",
-          "number": "42",
-          "position": "D",
-          "name": "Abdülkerim Bardakçi",
-          "appearances": 11,
-          "totalShots": 12,
-          "shotsOnTarget": 6,
-          "totalGoals": 2,
-          "goalAssists": 0
-        },
-        {
           "id": "355113",
           "number": "83",
           "position": "M",
           "name": "Alexey Batrakov",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 11,
           "totalShots": 14,
           "shotsOnTarget": 5,
@@ -62784,24 +62837,67 @@
           "goalAssists": 3
         },
         {
-          "id": "202641",
-          "number": "10",
-          "position": "F",
-          "name": "Leroy Sané",
-          "appearances": 13,
-          "totalShots": 12,
-          "shotsOnTarget": 5,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
           "id": "350513",
           "number": "21",
           "position": "F",
           "name": "Deniz Gül",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 9,
           "totalShots": 16,
           "shotsOnTarget": 4,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "304740",
+          "number": "3",
+          "position": "D",
+          "name": "El Chadaille Bitshiabu",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 1,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "301345",
+          "number": "88",
+          "position": "D",
+          "name": "Kazimcan Karatas",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 4,
+          "totalShots": 3,
+          "shotsOnTarget": 1,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "217267",
+          "number": "19",
+          "position": "G",
+          "name": "Günay Güvenc",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "202641",
+          "number": "10",
+          "position": "F",
+          "name": "Leroy Sané",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 13,
+          "totalShots": 12,
+          "shotsOnTarget": 5,
           "totalGoals": 0,
           "goalAssists": 0
         },
@@ -62810,6 +62906,8 @@
           "number": "7",
           "position": "F",
           "name": "Roland Sallai",
+          "starter": false,
+          "inMatchSquad": true,
           "appearances": 10,
           "totalShots": 15,
           "shotsOnTarget": 4,
@@ -62817,54 +62915,12 @@
           "goalAssists": 1
         },
         {
-          "id": "212973",
-          "number": "34",
-          "position": "M",
-          "name": "Lucas Torreira",
-          "appearances": 12,
-          "totalShots": 10,
-          "shotsOnTarget": 3,
-          "totalGoals": 2,
-          "goalAssists": 3
-        },
-        {
-          "id": "197105",
-          "number": "6",
-          "position": "D",
-          "name": "Davinson Sánchez",
-          "appearances": 12,
-          "totalShots": 10,
-          "shotsOnTarget": 2,
-          "totalGoals": 1,
-          "goalAssists": 1
-        },
-        {
-          "id": "287678",
-          "number": "17",
-          "position": "D",
-          "name": "Eren Elmali",
-          "appearances": 13,
-          "totalShots": 3,
-          "shotsOnTarget": 2,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "268796",
-          "number": "4",
-          "position": "D",
-          "name": "Ismail Jakobs",
-          "appearances": 11,
-          "totalShots": 7,
-          "shotsOnTarget": 1,
-          "totalGoals": 0,
-          "goalAssists": 1
-        },
-        {
           "id": "181729",
           "number": "99",
           "position": "M",
           "name": "Mario Lemina",
+          "starter": false,
+          "inMatchSquad": true,
           "appearances": 10,
           "totalShots": 4,
           "shotsOnTarget": 1,
@@ -62872,13 +62928,28 @@
           "goalAssists": 0
         },
         {
-          "id": "301345",
-          "number": "88",
-          "position": "D",
-          "name": "Kazimcan Karatas",
+          "id": "131424",
+          "number": "20",
+          "position": "M",
+          "name": "Ilkay Gündogan",
+          "starter": false,
+          "inMatchSquad": true,
           "appearances": 4,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "287678",
+          "number": "17",
+          "position": "D",
+          "name": "Eren Elmali",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 13,
           "totalShots": 3,
-          "shotsOnTarget": 1,
+          "shotsOnTarget": 2,
           "totalGoals": 0,
           "goalAssists": 0
         },
@@ -62887,6 +62958,8 @@
           "number": "18",
           "position": "M",
           "name": "Lesley Ugochukwu",
+          "starter": false,
+          "inMatchSquad": true,
           "appearances": 7,
           "totalShots": 1,
           "shotsOnTarget": 0,
@@ -62898,140 +62971,10 @@
           "number": "74",
           "position": "M",
           "name": "Renato Nhaga",
+          "starter": false,
+          "inMatchSquad": true,
           "appearances": 5,
           "totalShots": 1,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "159146",
-          "number": "23",
-          "position": "D",
-          "name": "Kaan Ayhan",
-          "appearances": 2,
-          "totalShots": 1,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "286569",
-          "number": "90",
-          "position": "D",
-          "name": "Wilfried Singo",
-          "appearances": 7,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 1
-        },
-        {
-          "id": "131424",
-          "number": "20",
-          "position": "M",
-          "name": "Ilkay Gündogan",
-          "appearances": 4,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "304740",
-          "number": "3",
-          "position": "D",
-          "name": "El Chadaille Bitshiabu",
-          "appearances": 1,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "357512",
-          "number": "91",
-          "position": "D",
-          "name": "Arda Ünyay",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "346757",
-          "number": "5",
-          "position": "M",
-          "name": "Eyüp Aydin",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "400113",
-          "number": "-",
-          "position": "M",
-          "name": "Furkan Koçak",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "415122",
-          "number": "-",
-          "position": "M",
-          "name": "Eyüp Karasu",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "392690",
-          "number": "76",
-          "position": "F",
-          "name": "Berat Lus",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "403895",
-          "number": "29",
-          "position": "F",
-          "name": "Can Güner",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "407331",
-          "number": "-",
-          "position": "F",
-          "name": "Ada Yüzgec",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "222922",
-          "number": "1",
-          "position": "G",
-          "name": "Ugurcan Çakir",
-          "appearances": 12,
-          "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
           "goalAssists": 0
@@ -63045,18 +62988,9 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "217267",
-          "number": "19",
-          "position": "G",
-          "name": "Günay Güvenc",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         },
         {
           "id": "407654",
@@ -63067,7 +63001,9 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         },
         {
           "id": "415732",
@@ -63078,70 +63014,162 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "159146",
+          "number": "23",
+          "position": "D",
+          "name": "Kaan Ayhan",
+          "appearances": 2,
+          "totalShots": 1,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "357512",
+          "number": "91",
+          "position": "D",
+          "name": "Arda Ünyay",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "346757",
+          "number": "5",
+          "position": "M",
+          "name": "Eyüp Aydin",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "400113",
+          "number": "-",
+          "position": "M",
+          "name": "Furkan Koçak",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "415122",
+          "number": "-",
+          "position": "M",
+          "name": "Eyüp Karasu",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "228296",
+          "number": "45",
+          "position": "F",
+          "name": "Victor Osimhen",
+          "appearances": 8,
+          "totalShots": 57,
+          "shotsOnTarget": 25,
+          "totalGoals": 9,
+          "goalAssists": 3,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "258917",
+          "number": "27",
+          "position": "F",
+          "name": "Rafael Leão",
+          "appearances": 8,
+          "totalShots": 23,
+          "shotsOnTarget": 9,
+          "totalGoals": 2,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "392690",
+          "number": "76",
+          "position": "F",
+          "name": "Berat Lus",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "403895",
+          "number": "29",
+          "position": "F",
+          "name": "Can Güner",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "407331",
+          "number": "-",
+          "position": "F",
+          "name": "Ada Yüzgec",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         }
       ],
       "awaySquad": [
         {
-          "id": "174010",
-          "number": "9",
-          "position": "F",
-          "name": "Ali Sowe",
-          "appearances": 13,
-          "totalShots": 30,
-          "shotsOnTarget": 13,
-          "totalGoals": 6,
-          "goalAssists": 0
-        },
-        {
-          "id": "226180",
-          "number": "20",
-          "position": "M",
-          "name": "Qazim Laçi",
-          "appearances": 13,
-          "totalShots": 27,
-          "shotsOnTarget": 12,
-          "totalGoals": 4,
-          "goalAssists": 1
-        },
-        {
-          "id": "266562",
-          "number": "23",
-          "position": "F",
-          "name": "Ahmed Kutucu",
-          "appearances": 11,
-          "totalShots": 31,
-          "shotsOnTarget": 10,
+          "id": "292144",
+          "number": "30",
+          "position": "G",
+          "name": "Zafer Görgen",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 4,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
           "totalGoals": 0,
           "goalAssists": 0
-        },
-        {
-          "id": "299572",
-          "number": "10",
-          "position": "F",
-          "name": "Ibrahim Olawoyin",
-          "appearances": 13,
-          "totalShots": 17,
-          "shotsOnTarget": 6,
-          "totalGoals": 1,
-          "goalAssists": 2
-        },
-        {
-          "id": "365404",
-          "number": "99",
-          "position": "F",
-          "name": "Emrecan Bulut",
-          "appearances": 13,
-          "totalShots": 13,
-          "shotsOnTarget": 4,
-          "totalGoals": 3,
-          "goalAssists": 1
         },
         {
           "id": "388794",
           "number": "17",
           "position": "D",
           "name": "Zakaria Ariss",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 12,
           "totalShots": 16,
           "shotsOnTarget": 3,
@@ -63149,65 +63177,38 @@
           "goalAssists": 0
         },
         {
-          "id": "266162",
-          "number": "93",
+          "id": "260782",
+          "number": "4",
           "position": "D",
-          "name": "Modibo Sagnan",
-          "appearances": 11,
-          "totalShots": 10,
-          "shotsOnTarget": 3,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "375314",
-          "number": "79",
-          "position": "F",
-          "name": "Iustin Doicaru",
-          "appearances": 8,
-          "totalShots": 10,
-          "shotsOnTarget": 3,
-          "totalGoals": 1,
-          "goalAssists": 1
-        },
-        {
-          "id": "267008",
-          "number": "7",
-          "position": "F",
-          "name": "Valentin Mihaila",
-          "appearances": 6,
-          "totalShots": 9,
-          "shotsOnTarget": 3,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "286948",
-          "number": "29",
-          "position": "F",
-          "name": "Gennaro Borrelli",
-          "appearances": 5,
-          "totalShots": 5,
-          "shotsOnTarget": 3,
-          "totalGoals": 3,
-          "goalAssists": 0
-        },
-        {
-          "id": "328463",
-          "number": "11",
-          "position": "F",
-          "name": "Adedire Mebude",
+          "name": "Attila Mocsi",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 10,
           "totalShots": 5,
-          "shotsOnTarget": 2,
+          "shotsOnTarget": 1,
           "totalGoals": 0,
-          "goalAssists": 3
+          "goalAssists": 0
+        },
+        {
+          "id": "373422",
+          "number": "21",
+          "position": "D",
+          "name": "Siaka Bakayoko",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 8,
+          "totalShots": 2,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
         },
         {
           "id": "306808",
           "number": "54",
-          "position": "M",
+          "position": "D",
           "name": "Mithat Pala",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 13,
           "totalShots": 8,
           "shotsOnTarget": 1,
@@ -63219,6 +63220,8 @@
           "number": "14",
           "position": "M",
           "name": "Taylan Antalyali",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 13,
           "totalShots": 6,
           "shotsOnTarget": 1,
@@ -63226,57 +63229,119 @@
           "goalAssists": 0
         },
         {
-          "id": "291634",
-          "number": "8",
+          "id": "299572",
+          "number": "10",
           "position": "M",
-          "name": "Dal Varesanovic",
-          "appearances": 8,
-          "totalShots": 6,
-          "shotsOnTarget": 1,
+          "name": "Ibrahim Olawoyin",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 13,
+          "totalShots": 17,
+          "shotsOnTarget": 6,
+          "totalGoals": 1,
+          "goalAssists": 2
+        },
+        {
+          "id": "266562",
+          "number": "23",
+          "position": "M",
+          "name": "Ahmed Kutucu",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 11,
+          "totalShots": 31,
+          "shotsOnTarget": 10,
           "totalGoals": 0,
           "goalAssists": 0
         },
         {
-          "id": "260782",
-          "number": "4",
-          "position": "D",
-          "name": "Attila Mocsi",
+          "id": "226180",
+          "number": "20",
+          "position": "M",
+          "name": "Qazim Laçi",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 13,
+          "totalShots": 27,
+          "shotsOnTarget": 12,
+          "totalGoals": 4,
+          "goalAssists": 1
+        },
+        {
+          "id": "328463",
+          "number": "11",
+          "position": "M",
+          "name": "Adedire Mebude",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 10,
           "totalShots": 5,
-          "shotsOnTarget": 1,
+          "shotsOnTarget": 2,
+          "totalGoals": 0,
+          "goalAssists": 3
+        },
+        {
+          "id": "174010",
+          "number": "9",
+          "position": "F",
+          "name": "Ali Sowe",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 13,
+          "totalShots": 30,
+          "shotsOnTarget": 13,
+          "totalGoals": 6,
+          "goalAssists": 0
+        },
+        {
+          "id": "286948",
+          "number": "29",
+          "position": "F",
+          "name": "Gennaro Borrelli",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 5,
+          "totalShots": 5,
+          "shotsOnTarget": 3,
+          "totalGoals": 3,
+          "goalAssists": 0
+        },
+        {
+          "id": "266162",
+          "number": "93",
+          "position": "D",
+          "name": "Modibo Sagnan",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 11,
+          "totalShots": 10,
+          "shotsOnTarget": 3,
           "totalGoals": 0,
           "goalAssists": 0
+        },
+        {
+          "id": "375314",
+          "number": "79",
+          "position": "F",
+          "name": "Iustin Doicaru",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 8,
+          "totalShots": 10,
+          "shotsOnTarget": 3,
+          "totalGoals": 1,
+          "goalAssists": 1
         },
         {
           "id": "228546",
           "number": "6",
           "position": "M",
           "name": "Moussa Diakité",
+          "starter": false,
+          "inMatchSquad": true,
           "appearances": 9,
           "totalShots": 2,
           "shotsOnTarget": 1,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "373422",
-          "number": "21",
-          "position": "D",
-          "name": "Siaka Bakayoko",
-          "appearances": 8,
-          "totalShots": 2,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "367665",
-          "number": "37",
-          "position": "D",
-          "name": "Taha Sahin",
-          "appearances": 2,
-          "totalShots": 1,
-          "shotsOnTarget": 0,
           "totalGoals": 0,
           "goalAssists": 0
         },
@@ -63285,40 +63350,9 @@
           "number": "5",
           "position": "D",
           "name": "Tayyib Talha Sanuc",
+          "starter": false,
+          "inMatchSquad": true,
           "appearances": 5,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "303790",
-          "number": "70",
-          "position": "M",
-          "name": "Can Bozdogan",
-          "appearances": 3,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 1
-        },
-        {
-          "id": "3126864",
-          "number": "19",
-          "position": "D",
-          "name": "Umut Erdem",
-          "appearances": 2,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "3127782",
-          "number": "80",
-          "position": "F",
-          "name": "Mustafa Coşkun Tosun",
-          "appearances": 2,
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
@@ -63329,6 +63363,8 @@
           "number": "2",
           "position": "D",
           "name": "Khusniddin Alikulov",
+          "starter": false,
+          "inMatchSquad": true,
           "appearances": 0,
           "totalShots": 0,
           "shotsOnTarget": 0,
@@ -63336,10 +63372,12 @@
           "goalAssists": 0
         },
         {
-          "id": "5335088",
-          "number": "-",
-          "position": "D",
-          "name": "Ahmet Efe Atalay",
+          "id": "400055",
+          "number": "97",
+          "position": "G",
+          "name": "Efe Dogan",
+          "starter": false,
+          "inMatchSquad": true,
           "appearances": 0,
           "totalShots": 0,
           "shotsOnTarget": 0,
@@ -63347,66 +63385,39 @@
           "goalAssists": 0
         },
         {
-          "id": "410908",
-          "number": "-",
-          "position": "M",
-          "name": "Bayram Capoglu",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "413227",
-          "number": "-",
-          "position": "M",
-          "name": "Emir Coban",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "413228",
-          "number": "94",
-          "position": "M",
-          "name": "Yakup Ayan",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "5335089",
-          "number": "-",
-          "position": "M",
-          "name": "Yunus Emre Kolay",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "5335194",
-          "number": "-",
-          "position": "M",
-          "name": "Berkay Kuk",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "365752",
-          "number": "47",
+          "id": "365404",
+          "number": "99",
           "position": "F",
-          "name": "Emirhan Yilmaz",
-          "appearances": 0,
+          "name": "Emrecan Bulut",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 13,
+          "totalShots": 13,
+          "shotsOnTarget": 4,
+          "totalGoals": 3,
+          "goalAssists": 1
+        },
+        {
+          "id": "291634",
+          "number": "8",
+          "position": "M",
+          "name": "Dal Varesanovic",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 8,
+          "totalShots": 6,
+          "shotsOnTarget": 1,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "3126864",
+          "number": "19",
+          "position": "D",
+          "name": "Umut Erdem",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 2,
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
@@ -63421,29 +63432,9 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 1
-        },
-        {
-          "id": "292144",
-          "number": "30",
-          "position": "G",
-          "name": "Zafer Görgen",
-          "appearances": 4,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "400055",
-          "number": "97",
-          "position": "G",
-          "name": "Efe Dogan",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 1,
+          "starter": false,
+          "inMatchSquad": false
         },
         {
           "id": "3128768",
@@ -63454,51 +63445,162 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "367665",
+          "number": "37",
+          "position": "D",
+          "name": "Taha Sahin",
+          "appearances": 2,
+          "totalShots": 1,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "5335088",
+          "number": "-",
+          "position": "D",
+          "name": "Ahmet Efe Atalay",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "303790",
+          "number": "70",
+          "position": "M",
+          "name": "Can Bozdogan",
+          "appearances": 3,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 1,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "410908",
+          "number": "-",
+          "position": "M",
+          "name": "Bayram Capoglu",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "413227",
+          "number": "-",
+          "position": "M",
+          "name": "Emir Coban",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "413228",
+          "number": "94",
+          "position": "M",
+          "name": "Yakup Ayan",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "5335089",
+          "number": "-",
+          "position": "M",
+          "name": "Yunus Emre Kolay",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "5335194",
+          "number": "-",
+          "position": "M",
+          "name": "Berkay Kuk",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "267008",
+          "number": "7",
+          "position": "F",
+          "name": "Valentin Mihaila",
+          "appearances": 6,
+          "totalShots": 9,
+          "shotsOnTarget": 3,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "365752",
+          "number": "47",
+          "position": "F",
+          "name": "Emirhan Yilmaz",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "3127782",
+          "number": "80",
+          "position": "F",
+          "name": "Mustafa Coşkun Tosun",
+          "appearances": 2,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         }
       ],
       "topShooters": {
         "home": [
           {
-            "name": "Victor Osimhen",
-            "team": "Galatasaray",
-            "position": "F",
-            "number": "45",
-            "starter": false,
-            "appearances": 8,
-            "totalShots": 57,
-            "shotsOnTarget": 25,
-            "goals": 9,
-            "shotsPerGame": 7.12,
-            "sotPerGame": 3.12,
-            "prob1PlusSot": 0.872,
-            "prob2PlusShots": 0.92,
-            "shotScore": 18.76,
-            "propLabel": "1+ al Arco (87%)"
-          },
-          {
-            "name": "Rafael Leão",
-            "team": "Galatasaray",
-            "position": "F",
-            "number": "27",
-            "starter": false,
-            "appearances": 8,
-            "totalShots": 23,
-            "shotsOnTarget": 9,
-            "goals": 2,
-            "shotsPerGame": 2.88,
-            "sotPerGame": 1.12,
-            "prob1PlusSot": 0.528,
-            "prob2PlusShots": 0.574,
-            "shotScore": 7.58,
-            "propLabel": "1+ al Arco (53%)"
-          },
-          {
             "name": "Gabriel Sara",
             "team": "Galatasaray",
             "position": "M",
             "number": "8",
-            "starter": false,
+            "starter": true,
             "appearances": 13,
             "totalShots": 27,
             "shotsOnTarget": 10,
@@ -63507,8 +63609,42 @@
             "sotPerGame": 0.77,
             "prob1PlusSot": 0.431,
             "prob2PlusShots": 0.451,
-            "shotScore": 5.68,
+            "shotScore": 8.28,
             "propLabel": "1+ al Arco (43%)"
+          },
+          {
+            "name": "Baris Alper Yilmaz",
+            "team": "Galatasaray",
+            "position": "M",
+            "number": "53",
+            "starter": true,
+            "appearances": 12,
+            "totalShots": 20,
+            "shotsOnTarget": 7,
+            "goals": 3,
+            "shotsPerGame": 1.67,
+            "sotPerGame": 0.58,
+            "prob1PlusSot": 0.347,
+            "prob2PlusShots": 0.344,
+            "shotScore": 7.28,
+            "propLabel": "1+ al Arco (35%)"
+          },
+          {
+            "name": "Deniz Gül",
+            "team": "Galatasaray",
+            "position": "F",
+            "number": "21",
+            "starter": true,
+            "appearances": 9,
+            "totalShots": 16,
+            "shotsOnTarget": 4,
+            "goals": 0,
+            "shotsPerGame": 1.78,
+            "sotPerGame": 0.44,
+            "prob1PlusSot": 0.27,
+            "prob2PlusShots": 0.351,
+            "shotScore": 6.95,
+            "propLabel": "1+ al Arco (27%)"
           }
         ],
         "away": [
@@ -63517,7 +63653,7 @@
             "team": "Caykur Rizespor",
             "position": "F",
             "number": "9",
-            "starter": false,
+            "starter": true,
             "appearances": 13,
             "totalShots": 30,
             "shotsOnTarget": 13,
@@ -63526,15 +63662,15 @@
             "sotPerGame": 1.0,
             "prob1PlusSot": 0.506,
             "prob2PlusShots": 0.486,
-            "shotScore": 7.62,
+            "shotScore": 10.22,
             "propLabel": "1+ al Arco (51%)"
           },
           {
             "name": "Ahmed Kutucu",
             "team": "Caykur Rizespor",
-            "position": "F",
+            "position": "M",
             "number": "23",
-            "starter": false,
+            "starter": true,
             "appearances": 11,
             "totalShots": 31,
             "shotsOnTarget": 10,
@@ -63543,7 +63679,7 @@
             "sotPerGame": 0.91,
             "prob1PlusSot": 0.465,
             "prob2PlusShots": 0.577,
-            "shotScore": 7.1,
+            "shotScore": 9.15,
             "propLabel": "1+ al Arco (47%)"
           },
           {
@@ -63551,7 +63687,7 @@
             "team": "Caykur Rizespor",
             "position": "M",
             "number": "20",
-            "starter": false,
+            "starter": true,
             "appearances": 13,
             "totalShots": 27,
             "shotsOnTarget": 12,
@@ -63560,7 +63696,7 @@
             "sotPerGame": 0.92,
             "prob1PlusSot": 0.479,
             "prob2PlusShots": 0.434,
-            "shotScore": 6.34,
+            "shotScore": 8.94,
             "propLabel": "1+ al Arco (48%)"
           }
         ]
@@ -63582,7 +63718,7 @@
       "corners": "Más de 8.5 Córners (esp. 9.6)",
       "cards": "Más de 3.5 Tarjetas (esp. 4.4)",
       "shots": "Remates al arco esp.: 6.5",
-      "topShooter": "Victor Osimhen (Galatasaray, 7.12 rem/pj · 87% prob. 1+ arco) / Ali Sowe (Caykur Rizespor, 2.31 rem/pj · 51% prob. 1+ arco)",
+      "topShooter": "Gabriel Sara (Galatasaray, 2.08 rem/pj · 43% prob. 1+ arco) / Ali Sowe (Caykur Rizespor, 2.31 rem/pj · 51% prob. 1+ arco)",
       "likelyScore": "1-0",
       "markets": {
         "probHome": 0.3731,
@@ -63596,7 +63732,7 @@
         "probBtts": 0.4195,
         "likelyScore": "1-0"
       },
-      "marketOdds": "GAL -220",
+      "marketOdds": "GAL -270",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (galatasaray) / baseline_league_prior). Marcador probable 1-0."
     },
@@ -64369,7 +64505,7 @@
         "probBtts": 0.5347,
         "likelyScore": "1-1"
       },
-      "marketOdds": "ABE +120",
+      "marketOdds": "ABE +125",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (baseline_league_prior / baseline_league_prior). Marcador probable 1-1."
     },
@@ -65197,7 +65333,7 @@
         "probBtts": 0.4526,
         "likelyScore": "1-1"
       },
-      "marketOdds": "CEL -550",
+      "marketOdds": "CEL -525",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (celtic) / baseline_league_prior). Marcador probable 1-1."
     },
@@ -66875,7 +67011,7 @@
         "probBtts": 0.5347,
         "likelyScore": "1-1"
       },
-      "marketOdds": "MOT -125",
+      "marketOdds": "MOT -120",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (baseline_league_prior / baseline_league_prior). Marcador probable 1-1."
     },
@@ -68641,8 +68777,8 @@
         "probBtts": 0.5309,
         "likelyScore": "1-1"
       },
-      "marketOdds": "SLZ -135",
-      "overUnderLine": 3.5,
+      "marketOdds": "SLZ -140",
+      "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (baseline_league_prior / quant_master.db (rb salzburg)). Marcador probable 1-1."
     },
     {
@@ -69590,7 +69726,7 @@
         "probBtts": 0.5171,
         "likelyScore": "1-1"
       },
-      "marketOdds": "VFK -120",
+      "marketOdds": "VFK -155",
       "overUnderLine": 4.5,
       "analysis": "Modelo Poisson + historial (baseline_league_prior / quant_master.db (viking fk)). Marcador probable 1-1."
     },
@@ -70473,8 +70609,8 @@
         "probBtts": 0.5681,
         "likelyScore": "1-1"
       },
-      "marketOdds": "AGF -195",
-      "overUnderLine": 2.5,
+      "marketOdds": "AGF -210",
+      "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (agf) / baseline_league_prior). Marcador probable 1-1."
     },
     {
@@ -71257,7 +71393,7 @@
         "probBtts": 0.5175,
         "likelyScore": "1-1"
       },
-      "marketOdds": "WHU +140",
+      "marketOdds": "WHU +145",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (sheffield united) / quant_master.db (west ham united)). Marcador probable 1-1."
     },
@@ -72140,7 +72276,7 @@
         "probBtts": 0.5617,
         "likelyScore": "1-1"
       },
-      "marketOdds": "RSO2 +125",
+      "marketOdds": "RSO2 +130",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (real sociedad) / quant_master.db (c d leganés)). Marcador probable 1-1."
     },
@@ -73807,7 +73943,7 @@
         "probBtts": 0.5425,
         "likelyScore": "1-1"
       },
-      "marketOdds": "AND +120",
+      "marketOdds": "AND +115",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (f c andorra) / quant_master.db (real oviedo)). Marcador probable 1-1."
     },
@@ -74926,6 +75062,130 @@
       "marketOdds": null,
       "overUnderLine": null,
       "analysis": "Modelo Poisson + historial (quant_master.db (palestino) / quant_master.db (everton cd)). Marcador probable 1-1."
+    },
+    {
+      "id": "401888552",
+      "leagueSlug": "par.1",
+      "league": "Primera División (Paraguay)",
+      "leagueGroup": "latam",
+      "dateUtc": "2026-12-04T20:30Z",
+      "date": "04/12/2026 17:30 ART",
+      "status": "scheduled",
+      "statusText": "Próximo",
+      "venue": "Defensores del Chaco",
+      "home": "Club Olimpia",
+      "away": "Sportivo San Lorenzo",
+      "homeId": "2675",
+      "awayId": "17671",
+      "homeCrest": "https://a.espncdn.com/i/teamlogos/soccer/500/2675.png",
+      "awayCrest": "https://a.espncdn.com/i/teamlogos/soccer/500/17671.png",
+      "homeScore": "0",
+      "awayScore": "0",
+      "homeForm": "WWWWW",
+      "awayForm": "WDDWW",
+      "lineupConfirmed": false,
+      "homeSquad": [],
+      "awaySquad": [],
+      "topShooters": {
+        "home": [],
+        "away": []
+      },
+      "xgModel": {
+        "homeXg": 1.35,
+        "awayXg": 0.81,
+        "lambdaHome": 1.21,
+        "lambdaAway": 0.94,
+        "sources": [
+          "baseline_league_prior",
+          "quant_master.db (san lorenzo)"
+        ]
+      },
+      "prediction": "Doble Oportunidad: Club Olimpia o Empate (1X)",
+      "probability": "71%",
+      "odds": "1.32",
+      "goals": "Más de 1.5 Goles (63%)",
+      "corners": "Más de 8.5 Córners (esp. 9.7)",
+      "cards": "Más de 3.5 Tarjetas (esp. 4.5)",
+      "shots": "Remates al arco esp.: 6.7",
+      "topShooter": "Ver rematadores en Alineación y Plantel",
+      "likelyScore": "1-0",
+      "markets": {
+        "probHome": 0.4224,
+        "probDraw": 0.2919,
+        "probAway": 0.2858,
+        "prob1X": 0.7142,
+        "probX2": 0.5776,
+        "prob12": 0.7081,
+        "probOver15": 0.633,
+        "probOver25": 0.3636,
+        "probBtts": 0.4276,
+        "likelyScore": "1-0"
+      },
+      "marketOdds": null,
+      "overUnderLine": null,
+      "analysis": "Modelo Poisson + historial (baseline_league_prior / quant_master.db (san lorenzo)). Marcador probable 1-0."
+    },
+    {
+      "id": "401888550",
+      "leagueSlug": "par.1",
+      "league": "Primera División (Paraguay)",
+      "leagueGroup": "latam",
+      "dateUtc": "2026-12-04T23:00Z",
+      "date": "04/12/2026 20:00 ART",
+      "status": "scheduled",
+      "statusText": "Próximo",
+      "venue": "Estadio La Arboleda",
+      "home": "Guaraní",
+      "away": "Sportivo Trinidense",
+      "homeId": "7385",
+      "awayId": "7466",
+      "homeCrest": "https://a.espncdn.com/i/teamlogos/soccer/500/7385.png",
+      "awayCrest": "https://a.espncdn.com/i/teamlogos/soccer/500/7466.png",
+      "homeScore": "0",
+      "awayScore": "0",
+      "homeForm": "WDLWW",
+      "awayForm": "LLWDL",
+      "lineupConfirmed": false,
+      "homeSquad": [],
+      "awaySquad": [],
+      "topShooters": {
+        "home": [],
+        "away": []
+      },
+      "xgModel": {
+        "homeXg": 0.8,
+        "awayXg": 1.35,
+        "lambdaHome": 1.07,
+        "lambdaAway": 1.05,
+        "sources": [
+          "quant_master.db (guaraní)",
+          "baseline_league_prior"
+        ]
+      },
+      "prediction": "Doble Oportunidad: Guaraní o Empate (1X)",
+      "probability": "65%",
+      "odds": "1.44",
+      "goals": "Más de 1.5 Goles (63%)",
+      "corners": "Más de 8.5 Córners (esp. 9.6)",
+      "cards": "Más de 3.5 Tarjetas (esp. 4.4)",
+      "shots": "Remates al arco esp.: 6.6",
+      "topShooter": "Ver rematadores en Alineación y Plantel",
+      "likelyScore": "1-1",
+      "markets": {
+        "probHome": 0.3562,
+        "probDraw": 0.2979,
+        "probAway": 0.3459,
+        "prob1X": 0.6541,
+        "probX2": 0.6438,
+        "prob12": 0.7021,
+        "probOver15": 0.6254,
+        "probOver25": 0.3556,
+        "probBtts": 0.427,
+        "likelyScore": "1-1"
+      },
+      "marketOdds": null,
+      "overUnderLine": null,
+      "analysis": "Modelo Poisson + historial (quant_master.db (guaraní) / baseline_league_prior). Marcador probable 1-1."
     },
     {
       "id": "401921360",
@@ -77939,68 +78199,6 @@
       "marketOdds": null,
       "overUnderLine": null,
       "analysis": "Modelo Poisson + historial (quant_master.db (fortaleza) / quant_master.db (criciúma)). Marcador probable 1-1."
-    },
-    {
-      "id": "401888642",
-      "leagueSlug": "par.1",
-      "league": "Primera División (Paraguay)",
-      "leagueGroup": "latam",
-      "dateUtc": "2026-12-03T22:00Z",
-      "date": "03/12/2026 19:00 ART",
-      "status": "finished",
-      "statusText": "Finalizado",
-      "venue": "Estadio La Arboleda",
-      "home": "Rubio Ñú",
-      "away": "Cerro Porteño",
-      "homeId": "10080",
-      "awayId": "2671",
-      "homeCrest": "https://a.espncdn.com/i/teamlogos/soccer/500/10080.png",
-      "awayCrest": "https://a.espncdn.com/i/teamlogos/soccer/500/2671.png",
-      "homeScore": "2",
-      "awayScore": "3",
-      "homeForm": "LLLDL",
-      "awayForm": "WLLDW",
-      "lineupConfirmed": false,
-      "homeSquad": [],
-      "awaySquad": [],
-      "topShooters": {
-        "home": [],
-        "away": []
-      },
-      "xgModel": {
-        "homeXg": 1.35,
-        "awayXg": 1.35,
-        "lambdaHome": 1.41,
-        "lambdaAway": 1.23,
-        "sources": [
-          "baseline_league_prior",
-          "baseline_league_prior"
-        ]
-      },
-      "prediction": "Doble Oportunidad: Rubio Ñú o Empate (1X)",
-      "probability": "67%",
-      "odds": "1.4",
-      "goals": "Más de 1.5 Goles (74%)",
-      "corners": "Más de 8.5 Córners (esp. 10.2)",
-      "cards": "Más de 3.5 Tarjetas (esp. 4.7)",
-      "shots": "Remates al arco esp.: 8.2",
-      "topShooter": "Ver rematadores en Alineación y Plantel",
-      "likelyScore": "1-1",
-      "markets": {
-        "probHome": 0.4114,
-        "probDraw": 0.2606,
-        "probAway": 0.328,
-        "prob1X": 0.672,
-        "probX2": 0.5886,
-        "prob12": 0.7394,
-        "probOver15": 0.74,
-        "probOver25": 0.4911,
-        "probBtts": 0.5347,
-        "likelyScore": "1-1"
-      },
-      "marketOdds": null,
-      "overUnderLine": null,
-      "analysis": "Modelo Poisson + historial (baseline_league_prior / baseline_league_prior). Marcador probable 1-1."
     },
     {
       "id": "401933535",
@@ -97010,25 +97208,25 @@
       "analysis": "Modelo Poisson + historial (quant_master.db (san jose earthquakes) / quant_master.db (houston dynamo fc)). Marcador probable 1-1."
     },
     {
-      "id": "401937533",
+      "id": "401937734",
       "leagueSlug": "club.friendly",
       "league": "Amistosos de Clubes",
       "leagueGroup": "friendly",
-      "dateUtc": "2026-12-03T12:00Z",
-      "date": "03/12/2026 09:00 ART",
+      "dateUtc": "2026-12-04T10:00Z",
+      "date": "04/12/2026 07:00 ART",
       "status": "finished",
       "statusText": "Finalizado",
-      "venue": "Tammelan Stadion",
-      "home": "KuPS Kuopio",
-      "away": "Kauno Zalgiris",
-      "homeId": "8169",
-      "awayId": "20028",
-      "homeCrest": "https://a.espncdn.com/i/teamlogos/soccer/500/8169.png",
-      "awayCrest": "https://a.espncdn.com/i/teamlogos/soccer/500/20028.png",
-      "homeScore": "2",
-      "awayScore": "1",
-      "homeForm": "LDLLW",
-      "awayForm": "WLLLW",
+      "venue": "Sportovní Areál Na Lukách",
+      "home": "FC Sellier & Bellot Vla'im",
+      "away": "Dukla Prague II",
+      "homeId": "132496",
+      "awayId": "134190",
+      "homeCrest": "https://a.espncdn.com/i/teamlogos/soccer/500/132496.png",
+      "awayCrest": "https://a.espncdn.com/i/teamlogos/soccer/500/134190.png",
+      "homeScore": "4",
+      "awayScore": "3",
+      "homeForm": "",
+      "awayForm": "",
       "lineupConfirmed": false,
       "homeSquad": [],
       "awaySquad": [],
@@ -97037,18 +97235,18 @@
         "away": []
       },
       "xgModel": {
-        "homeXg": 1.15,
-        "awayXg": 1.45,
-        "lambdaHome": 1.2,
-        "lambdaAway": 1.45,
+        "homeXg": 1.35,
+        "awayXg": 1.35,
+        "lambdaHome": 1.41,
+        "lambdaAway": 1.23,
         "sources": [
-          "quant_master.db (kups kuopio)",
-          "quant_master.db (kauno zalgiris)"
+          "baseline_league_prior",
+          "baseline_league_prior"
         ]
       },
-      "prediction": "Doble Oportunidad: Empate o Kauno Zalgiris (X2)",
-      "probability": "69%",
-      "odds": "1.37",
+      "prediction": "Doble Oportunidad: FC Sellier & Bellot Vla'im o Empate (1X)",
+      "probability": "67%",
+      "odds": "1.4",
       "goals": "Más de 1.5 Goles (74%)",
       "corners": "Más de 8.5 Córners (esp. 10.2)",
       "cards": "Más de 3.5 Tarjetas (esp. 4.7)",
@@ -97056,20 +97254,20 @@
       "topShooter": "Ver rematadores en Alineación y Plantel",
       "likelyScore": "1-1",
       "markets": {
-        "probHome": 0.3128,
-        "probDraw": 0.2589,
-        "probAway": 0.4283,
-        "prob1X": 0.5717,
-        "probX2": 0.6872,
-        "prob12": 0.7411,
-        "probOver15": 0.7419,
-        "probOver25": 0.4935,
+        "probHome": 0.4114,
+        "probDraw": 0.2606,
+        "probAway": 0.328,
+        "prob1X": 0.672,
+        "probX2": 0.5886,
+        "prob12": 0.7394,
+        "probOver15": 0.74,
+        "probOver25": 0.4911,
         "probBtts": 0.5347,
         "likelyScore": "1-1"
       },
       "marketOdds": null,
       "overUnderLine": null,
-      "analysis": "Modelo Poisson + historial (quant_master.db (kups kuopio) / quant_master.db (kauno zalgiris)). Marcador probable 1-1."
+      "analysis": "Modelo Poisson + historial (baseline_league_prior / baseline_league_prior). Marcador probable 1-1."
     }
   ]
 }
