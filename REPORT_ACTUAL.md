@@ -1,26 +1,25 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 04/12/2026 21:49 ART
-- **En vivo ahora:** 1 | **Próximos:** 93 | **Recién finalizados:** 68
+- **Última ejecución:** 05/12/2026 07:28 ART
+- **En vivo ahora:** 0 | **Próximos:** 155 | **Recién finalizados:** 42
 - **Equipos en BD histórica (`quant_master.db`):** 973
-- **Partidos reales acumulados:** 349 (+20 nuevos en esta ejecución)
+- **Partidos reales acumulados:** 349 (+0 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 1721
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
-| Primera División (Paraguay) | 04/12/2026 20:00 ART | Guaraní (1) vs (0) Sportivo Trinidense | 90'+2' | Doble Oportunidad: Guaraní o Empate (1X) | 65% | Diego Fernández (Guaraní, 1.22 rem/pj · 26% prob. 1+ arco) / Luis Abreu (Trinidense, 1.41 rem/pj · 29% prob. 1+ arco) |
 | Liga Profesional Argentina | 06/12/2026 19:00 ART | River Plate (0) vs (0) Independiente | Próximo | Doble Oportunidad: River Plate o Empate (1X) | 78% | Thiago Almada (River Plate, 4.5 rem/pj · 60% prob. 1+ arco) / Santiago Montiel (Independiente, 4.5 rem/pj · 62% prob. 1+ arco) |
 | Liga Profesional Argentina | 06/12/2026 22:00 ART | Rosario Central (0) vs (0) Boca Juniors | Próximo | Doble Oportunidad: Empate o Boca Juniors (X2) | 69% | Enzo Copetti (Rosario Central, 2.0 rem/pj · 34% prob. 1+ arco) / Leandro Paredes (Boca , 3.0 rem/pj · 49% prob. 1+ arco) |
 | Primera Nacional (Argentina) | 06/12/2026 19:00 ART | Atlanta (0) vs (0) Deportivo Madryn | Próximo | Doble Oportunidad: Empate o Deportivo Madryn (X2) | 66% | Alejandro Quintana (Atlanta, F · 8% prob. 1+ arco) / Luis Silba (Dep. Madryn, F · 8% prob. 1+ arco) |
 | Primera Nacional (Argentina) | 06/12/2026 21:00 ART | Tristán Suárez (0) vs (0) Colón (Santa Fe) | Próximo | Doble Oportunidad: Tristán Suárez o Empate (1X) | 70% | Maximiliano Álvarez (T. Suárez, F · 8% prob. 1+ arco) / Ignacio Lagos (Colón SF, F · 8% prob. 1+ arco) |
 | Amistosos Internacionales | 09/12/2026 20:00 ART | Peru (0) vs (0) Panama | Próximo | Doble Oportunidad: Peru o Empate (1X) | 67% | Maxloren Castro (Peru, 0.67 rem/pj · 22% prob. 1+ arco) / Ismael Díaz (Panama, 1.0 rem/pj · 38% prob. 1+ arco) |
-| UEFA Champions League | 08/12/2026 14:45 ART | Viking FK (0) vs (0) Feyenoord Rotterdam | Próximo | Doble Oportunidad: Empate o Feyenoord Rotterdam (X2) | 73% | Zlatko Tripic (Viking FK, 2.6 rem/pj · 46% prob. 1+ arco) / Anis Hadj Moussa (Feyenoord, 3.4 rem/pj · 74% prob. 1+ arco) |
+| UEFA Champions League | 08/12/2026 14:45 ART | Viking FK (0) vs (0) Feyenoord Rotterdam | Próximo | Doble Oportunidad: Empate o Feyenoord Rotterdam (X2) | 66% | Zlatko Tripic (Viking FK, 2.6 rem/pj · 55% prob. 1+ arco) / Anis Hadj Moussa (Feyenoord, 3.4 rem/pj · 76% prob. 1+ arco) |
 | UEFA Champions League | 08/12/2026 14:45 ART | Villarreal (0) vs (0) Sabah FK | Próximo | Doble Oportunidad: Villarreal o Empate (1X) | 72% | Tajon Buchanan (Villarreal, 2.0 rem/pj · 60% prob. 1+ arco) / Joy-Lance Mickels (Sabah, 1.8 rem/pj · 38% prob. 1+ arco) |
-| UEFA Champions League | 08/12/2026 17:00 ART | AEK Athens (0) vs (0) Galatasaray | Próximo | Doble Oportunidad: AEK Athens o Empate (1X) | 70% | Aboubakary Koita (AEK Athens, 2.25 rem/pj · 15% prob. 1+ arco) / Victor Osimhen (Galatasaray, 4.0 rem/pj · 28% prob. 1+ arco) |
-| UEFA Champions League | 08/12/2026 17:00 ART | AS Roma (0) vs (0) Sporting CP | Próximo | Doble Oportunidad: AS Roma o Empate (1X) | 75% | Donyell Malen (AS Roma, 3.2 rem/pj · 82% prob. 1+ arco) / Luis Suárez (Sporting, 3.6 rem/pj · 73% prob. 1+ arco) |
-| UEFA Champions League | 08/12/2026 17:00 ART | Aston Villa (0) vs (0) Paris Saint-Germain | Próximo | Doble Oportunidad: Aston Villa o Empate (1X) | 65% | Nicolas Jackson (Aston Villa, 2.8 rem/pj · 70% prob. 1+ arco) / Ousmane Dembélé (PSG, 3.75 rem/pj · 68% prob. 1+ arco) |
+| UEFA Champions League | 08/12/2026 17:00 ART | AEK Athens (0) vs (0) Galatasaray | Próximo | Doble Oportunidad: AEK Athens o Empate (1X) | 66% | Aboubakary Koita (AEK Athens, 2.25 rem/pj · 16% prob. 1+ arco) / Victor Osimhen (Galatasaray, 4.0 rem/pj · 29% prob. 1+ arco) |
+| UEFA Champions League | 08/12/2026 17:00 ART | AS Roma (0) vs (0) Sporting CP | Próximo | Doble Oportunidad: AS Roma o Empate (1X) | 70% | Donyell Malen (AS Roma, 3.2 rem/pj · 82% prob. 1+ arco) / Luis Suárez (Sporting, 3.6 rem/pj · 76% prob. 1+ arco) |
+| UEFA Champions League | 08/12/2026 17:00 ART | Aston Villa (0) vs (0) Paris Saint-Germain | Próximo | Doble Oportunidad: Empate o Paris Saint-Germain (X2) | 64% | Nicolas Jackson (Aston Villa, 2.8 rem/pj · 68% prob. 1+ arco) / Ousmane Dembélé (PSG, 3.75 rem/pj · 69% prob. 1+ arco) |
 | UEFA Champions League | 08/12/2026 17:00 ART | Barcelona (0) vs (0) Manchester City | Próximo | Doble Oportunidad: Barcelona o Empate (1X) | 77% | Lamine Yamal (Barcelona, 4.75 rem/pj · 74% prob. 1+ arco) / Erling Haaland (Man City, 4.5 rem/pj · 82% prob. 1+ arco) |
-| UEFA Champions League | 08/12/2026 17:00 ART | Bayern Munich (0) vs (0) Slavia Prague | Próximo | Doble Oportunidad: Bayern Munich o Empate (1X) | 72% | Harry Kane (Bayern, 5.0 rem/pj · 65% prob. 1+ arco) / Lukás Provod (Slavia Prague, 5.5 rem/pj · 62% prob. 1+ arco) |
+| UEFA Champions League | 08/12/2026 17:00 ART | Bayern Munich (0) vs (0) Slavia Prague | Próximo | Doble Oportunidad: Bayern Munich o Empate (1X) | 73% | Harry Kane (Bayern, 5.0 rem/pj · 65% prob. 1+ arco) / Lukás Provod (Slavia Prague, 5.5 rem/pj · 62% prob. 1+ arco) |
 | UEFA Champions League | 08/12/2026 17:00 ART | Manchester United (0) vs (0) RB Leipzig | Próximo | Doble Oportunidad: Empate o RB Leipzig (X2) | 73% | Matheus Cunha (Man Utd, 2.5 rem/pj · 66% prob. 1+ arco) / Antonio Nusa (RB Leipzig, 3.2 rem/pj · 78% prob. 1+ arco) |
 | UEFA Champions League | 08/12/2026 17:00 ART | Napoli (0) vs (0) Club Brugge | Próximo | Doble Oportunidad: Napoli o Empate (1X) | 77% | Scott McTominay (Napoli, 3.75 rem/pj · 57% prob. 1+ arco) / Nicolo Tresoldi (Club Brugge, 3.8 rem/pj · 64% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 14:45 ART | Anderlecht (0) vs (0) TSG Hoffenheim | Próximo | Doble Oportunidad: Anderlecht o Empate (1X) | 74% | Mihajlo Cvetkovic (Anderlecht, 2.2 rem/pj · 56% prob. 1+ arco) / Adam Hlozek (Hoffenheim, 4.0 rem/pj · 42% prob. 1+ arco) |
@@ -39,7 +38,8 @@
 | UEFA Europa League | 10/12/2026 17:00 ART | Lech Poznan (0) vs (0) Ferencvaros | Próximo | Doble Oportunidad: Lech Poznan o Empate (1X) | 72% | Patrick Walemark (Lech Poznan, 2.0 rem/pj · 54% prob. 1+ arco) / Lenny Joseph (Ferencvaros, 3.0 rem/pj · 61% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 17:00 ART | Levski Sofia (0) vs (0) Lillestrom | Próximo | Doble Oportunidad: Levski Sofia o Empate (1X) | 67% | Reinaldo (Levski Sofia, 2.2 rem/pj · 41% prob. 1+ arco) / Thomas Lehne Olsen (Lillestrom, 2.75 rem/pj · 35% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 17:00 ART | Lyon (0) vs (0) Union St.-Gilloise | Próximo | Doble Oportunidad: Lyon o Empate (1X) | 64% | Keito Nakamura (Lyon, 2.2 rem/pj · 48% prob. 1+ arco) / Raul Florucz (Union SG, 7.0 rem/pj · 78% prob. 1+ arco) |
-| UEFA Europa League | 10/12/2026 17:00 ART | RB Salzburg (0) vs (0) Sparta Prague | Próximo | Doble Oportunidad: RB Salzburg o Empate (1X) | 72% | Bartosz Mazurek (RB Salzburg, 1.6 rem/pj · 52% prob. 1+ arco) / Patrik Vydra (Sparta, 3.67 rem/pj · 59% prob. 1+ arco) |
+| UEFA Europa League | 10/12/2026 17:00 ART | RB Salzburg (0) vs (0) Sparta Prague | Próximo | Doble Oportunidad: RB Salzburg o Empate (1X) | 78% | Bartosz Mazurek (RB Salzburg, 1.6 rem/pj · 55% prob. 1+ arco) / Patrik Vydra (Sparta, 3.67 rem/pj · 59% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 17:00 ART | Real Sociedad (0) vs (0) Torreense | Próximo | Doble Oportunidad: Real Sociedad o Empate (1X) | 64% | Orri Óskarsson (Real Sociedad, 1.6 rem/pj · 62% prob. 1+ arco) / Manuel Pozo (Torreense, 1.2 rem/pj · 38% prob. 1+ arco) |
 | UEFA Conference League | 10/12/2026 12:30 ART | Kairat Almaty (0) vs (0) Universitatea Craiova | Próximo | Doble Oportunidad: Kairat Almaty o Empate (1X) | 74% | Marc Gual (Kairat Almaty, 3.75 rem/pj · 55% prob. 1+ arco) / Assad Al-Hamlawi (Craiova, 2.67 rem/pj · 54% prob. 1+ arco) |
 | UEFA Conference League | 10/12/2026 14:45 ART | F.C. København (0) vs (0) FC Lugano | Próximo | Doble Oportunidad: F.C. København o Empate (1X) | 68% | Andreas Cornelius (København, 1.0 rem/pj · 40% prob. 1+ arco) / Albian Ajeti (FC Lugano, 2.5 rem/pj · 64% prob. 1+ arco) |
+| UEFA Conference League | 10/12/2026 14:45 ART | Getafe (0) vs (0) Inter D'Escaldes | Próximo | Doble Oportunidad: Empate o Inter D'Escaldes (X2) | 75% | Martín Satriano (Getafe, 4.0 rem/pj · 60% prob. 1+ arco) / Borja Arellano Monedero (Inter D'Escaldes, 1.75 rem/pj · 40% prob. 1+ arco) |
