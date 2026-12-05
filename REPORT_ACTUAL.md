@@ -1,13 +1,14 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 04/12/2026 13:50 ART
-- **En vivo ahora:** 0 | **Próximos:** 114 | **Recién finalizados:** 48
-- **Equipos en BD histórica (`quant_master.db`):** 952
-- **Partidos reales acumulados:** 329 (+1 nuevos en esta ejecución)
+- **Última ejecución:** 04/12/2026 21:49 ART
+- **En vivo ahora:** 1 | **Próximos:** 93 | **Recién finalizados:** 68
+- **Equipos en BD histórica (`quant_master.db`):** 973
+- **Partidos reales acumulados:** 349 (+20 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 1721
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
+| Primera División (Paraguay) | 04/12/2026 20:00 ART | Guaraní (1) vs (0) Sportivo Trinidense | 90'+2' | Doble Oportunidad: Guaraní o Empate (1X) | 65% | Diego Fernández (Guaraní, 1.22 rem/pj · 26% prob. 1+ arco) / Luis Abreu (Trinidense, 1.41 rem/pj · 29% prob. 1+ arco) |
 | Liga Profesional Argentina | 06/12/2026 19:00 ART | River Plate (0) vs (0) Independiente | Próximo | Doble Oportunidad: River Plate o Empate (1X) | 78% | Thiago Almada (River Plate, 4.5 rem/pj · 60% prob. 1+ arco) / Santiago Montiel (Independiente, 4.5 rem/pj · 62% prob. 1+ arco) |
 | Liga Profesional Argentina | 06/12/2026 22:00 ART | Rosario Central (0) vs (0) Boca Juniors | Próximo | Doble Oportunidad: Empate o Boca Juniors (X2) | 69% | Enzo Copetti (Rosario Central, 2.0 rem/pj · 34% prob. 1+ arco) / Leandro Paredes (Boca , 3.0 rem/pj · 49% prob. 1+ arco) |
 | Primera Nacional (Argentina) | 06/12/2026 19:00 ART | Atlanta (0) vs (0) Deportivo Madryn | Próximo | Doble Oportunidad: Empate o Deportivo Madryn (X2) | 66% | Alejandro Quintana (Atlanta, F · 8% prob. 1+ arco) / Luis Silba (Dep. Madryn, F · 8% prob. 1+ arco) |
@@ -42,4 +43,3 @@
 | UEFA Europa League | 10/12/2026 17:00 ART | Real Sociedad (0) vs (0) Torreense | Próximo | Doble Oportunidad: Real Sociedad o Empate (1X) | 64% | Orri Óskarsson (Real Sociedad, 1.6 rem/pj · 62% prob. 1+ arco) / Manuel Pozo (Torreense, 1.2 rem/pj · 38% prob. 1+ arco) |
 | UEFA Conference League | 10/12/2026 12:30 ART | Kairat Almaty (0) vs (0) Universitatea Craiova | Próximo | Doble Oportunidad: Kairat Almaty o Empate (1X) | 74% | Marc Gual (Kairat Almaty, 3.75 rem/pj · 55% prob. 1+ arco) / Assad Al-Hamlawi (Craiova, 2.67 rem/pj · 54% prob. 1+ arco) |
 | UEFA Conference League | 10/12/2026 14:45 ART | F.C. København (0) vs (0) FC Lugano | Próximo | Doble Oportunidad: F.C. København o Empate (1X) | 68% | Andreas Cornelius (København, 1.0 rem/pj · 40% prob. 1+ arco) / Albian Ajeti (FC Lugano, 2.5 rem/pj · 64% prob. 1+ arco) |
-| UEFA Conference League | 10/12/2026 14:45 ART | Getafe (0) vs (0) Inter D'Escaldes | Próximo | Doble Oportunidad: Empate o Inter D'Escaldes (X2) | 75% | Martín Satriano (Getafe, 4.0 rem/pj · 60% prob. 1+ arco) / Borja Arellano Monedero (Inter D'Escaldes, 1.75 rem/pj · 40% prob. 1+ arco) |
