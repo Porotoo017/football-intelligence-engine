@@ -1,25 +1,24 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 06/12/2026 10:10 ART
-- **En vivo ahora:** 12 | **Próximos:** 126 | **Recién finalizados:** 48
-- **Equipos en BD histórica (`quant_master.db`):** 1047
-- **Partidos reales acumulados:** 436 (+2 nuevos en esta ejecución)
-- **Planteles actualizados en caché:** 1721
+- **Última ejecución:** 06/12/2026 18:44 ART
+- **En vivo ahora:** 11 | **Próximos:** 70 | **Recién finalizados:** 105
+- **Equipos en BD histórica (`quant_master.db`):** 1097
+- **Partidos reales acumulados:** 493 (+57 nuevos en esta ejecución)
+- **Planteles actualizados en caché:** 1723
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
-| LaLiga (España) | 06/12/2026 10:00 ART | Osasuna (1) vs (0) Elche | 9' | Doble Oportunidad: Osasuna o Empate (1X) | 70% | Ante Budimir (Osasuna, 2.71 rem/pj · 70% prob. 1+ arco) / Fer Niño (Elche, 1.64 rem/pj · 41% prob. 1+ arco) |
-| Serie A (Italia) | 06/12/2026 08:30 ART | Genoa (2) vs (1) Torino | 81' | Doble Oportunidad: Genoa o Empate (1X) | 65% | Milutin Osmajic (Genoa, 2.0 rem/pj · 52% prob. 1+ arco) / Giovanni Simeone (Torino, 2.0 rem/pj · 44% prob. 1+ arco) |
-| Süper Lig (Turquía) | 06/12/2026 10:00 ART | Besiktas (0) vs (0) Samsunspor | 10' | Doble Oportunidad: Besiktas o Empate (1X) | 67% | Dusan Vlahovic (Besiktas, 3.73 rem/pj · 80% prob. 1+ arco) / Mohamed Bayo (Samsunspor, 2.0 rem/pj · 36% prob. 1+ arco) |
-| Süper Lig (Turquía) | 06/12/2026 10:00 ART | Genclerbirligi (0) vs (0) Eyupspor | 11' | Doble Oportunidad: Genclerbirligi o Empate (1X) | 67% | Tiago Gouveia (Genclerbirli, 2.08 rem/pj · 54% prob. 1+ arco) / Yusuf Barasi (Eyupspor, 1.15 rem/pj · 32% prob. 1+ arco) |
-| Super League (Grecia) | 06/12/2026 10:00 ART | Kalamata (0) vs (0) Levadiakos | 8' | Doble Oportunidad: Kalamata o Empate (1X) | 70% | Dawid Kurminowski (Kalamata, 1.62 rem/pj · 57% prob. 1+ arco) / Moses Cobnan (Levadiakos, 2.2 rem/pj · 44% prob. 1+ arco) |
-| Superliga (Dinamarca) | 06/12/2026 10:00 ART | FC Midtjylland (0) vs (0) Silkeborg IF | 8' | Doble Oportunidad: FC Midtjylland o Empate (1X) | 69% | Friday Etim (Midtjylland, 2.31 rem/pj · 56% prob. 1+ arco) / Oliver Ross (Silkeborg, 2.0 rem/pj · 56% prob. 1+ arco) |
-| Superliga (Dinamarca) | 06/12/2026 10:00 ART | FC Nordsjælland (0) vs (0) Lyngby Boldklub | 10' | Doble Oportunidad: FC Nordsjælland o Empate (1X) | 67% | Ibrahim Adel (Nordsjælland, 2.56 rem/pj · 69% prob. 1+ arco) / Simon Colyn (Lyngby, 3.21 rem/pj · 66% prob. 1+ arco) |
-| Championship (Inglaterra) | 06/12/2026 09:00 ART | Burnley (1) vs (0) Preston North End | 49' | Doble Oportunidad: Empate o Preston North End (X2) | 66% | Largie Ramazani (Burnley, 2.73 rem/pj · 53% prob. 1+ arco) / Alfie Devine (Preston, 1.65 rem/pj · 24% prob. 1+ arco) |
-| LaLiga 2 (España) | 06/12/2026 10:00 ART | RC Celta Fortuna (0) vs (0) Mallorca | 8' | Doble Oportunidad: RC Celta Fortuna o Empate (1X) | 74% | Alvaro Marin (Celta Fortuna, 2.38 rem/pj · 62% prob. 1+ arco) / Fuentes (Mallorca, 2.0 rem/pj · 49% prob. 1+ arco) |
-| 2. Bundesliga (Alemania) | 06/12/2026 09:30 ART | St. Pauli (0) vs (0) 1. FC Heidenheim 1846 | 40' | Doble Oportunidad: St. Pauli o Empate (1X) | 65% | Abdoulie Ceesay (St. Pauli, 2.73 rem/pj · 58% prob. 1+ arco) / Budu Zivzivadze (Heidenheim, 3.0 rem/pj · 68% prob. 1+ arco) |
-| 2. Bundesliga (Alemania) | 06/12/2026 09:30 ART | SV Darmstadt 98 (1) vs (0) TSV Eintracht Braunschweig | 40' | Doble Oportunidad: SV Darmstadt 98 o Empate (1X) | 69% | Milan Smit (Darmstadt, 1.5 rem/pj · 45% prob. 1+ arco) / Yann Sturm (E Braunschweig, 2.85 rem/pj · 64% prob. 1+ arco) |
-| 2. Bundesliga (Alemania) | 06/12/2026 09:30 ART | VfL Wolfsburg (0) vs (1) 1. FC Magdeburg | 40' | Doble Oportunidad: VfL Wolfsburg o Empate (1X) | 67% | Fabian Reese (Wolfsburg, 4.08 rem/pj · 61% prob. 1+ arco) / Mateusz Zukowski (Magdeburg, 4.58 rem/pj · 80% prob. 1+ arco) |
+| Liga Portugal (Primeira Liga) | 06/12/2026 17:30 ART | FC Famalicao (1) vs (0) Académico de Viseu | 54' | Doble Oportunidad: FC Famalicao o Empate (1X) | 67% | Georgios Koutsias (FC Famalicao, 1.17 rem/pj · 47% prob. 1+ arco) / André Clóvis (Académico, 2.75 rem/pj · 70% prob. 1+ arco) |
+| LaLiga (España) | 06/12/2026 17:00 ART | Atlético Madrid (4) vs (4) Real Betis | 81' | Doble Oportunidad: Atlético Madrid o Empate (1X) | 77% | Jonathan David (Atlético, 1.78 rem/pj · 69% prob. 1+ arco) / Isco (Betis, 2.0 rem/pj · 56% prob. 1+ arco) |
+| LaLiga 2 (España) | 06/12/2026 17:00 ART | Girona (1) vs (0) Real Valladolid | 87' | Doble Oportunidad: Girona o Empate (1X) | 72% | Vladyslav Vanat (Girona, 1.82 rem/pj · 51% prob. 1+ arco) / Tai Abed (Valladolid, 2.62 rem/pj · 55% prob. 1+ arco) |
+| Primera División (Chile) | 06/12/2026 18:00 ART | Cobresal (0) vs (0) Colo Colo | 44' | Doble Oportunidad: Cobresal o Empate (1X) | 64% | Julián Brea (Cobresal, 2.88 rem/pj · 69% prob. 1+ arco) / Leandro Hernández (Colo Colo, 1.76 rem/pj · 48% prob. 1+ arco) |
+| Primera División (Chile) | 06/12/2026 18:00 ART | O'Higgins (1) vs (0) Coquimbo Unido | 44' | Doble Oportunidad: O'Higgins o Empate (1X) | 67% | Arnaldo Castillo (O'Higgins, 2.46 rem/pj · 72% prob. 1+ arco) / Lucas Pratto (Coquimbo, 0.76 rem/pj · 29% prob. 1+ arco) |
+| Primera División (Chile) | 06/12/2026 18:00 ART | Universidad de Chile (0) vs (0) Unión La Calera | 43' | Doble Oportunidad: Universidad de Chile o Empate (1X) | 76% | Gonzalo Reyna (U de Chile, 1.29 rem/pj · 40% prob. 1+ arco) / Sebastián Sáez (Unión La Calera, 2.67 rem/pj · 57% prob. 1+ arco) |
+| LigaPro (Ecuador) | 06/12/2026 18:30 ART | Barcelona SC (0) vs (0) Macará | 14' | Doble Oportunidad: Barcelona SC o Empate (1X) | 87% | Tomás Rodríguez (Barcelona, 1.68 rem/pj · 52% prob. 1+ arco) / Franco Posse (Macará, 2.84 rem/pj · 67% prob. 1+ arco) |
+| División Profesional (Bolivia) | 06/12/2026 17:00 ART | Always Ready (3) vs (0) GV San José | 86' | Doble Oportunidad: Always Ready o Empate (1X) | 73% | Enrique Triverio (Always Ready, F · 11% prob. 1+ arco) / Ronaldo Monteiro (GV San José, F · 8% prob. 1+ arco) |
+| División Profesional (Bolivia) | 06/12/2026 17:00 ART | Bolívar (2) vs (0) Aurora | 86' | Doble Oportunidad: Bolívar o Empate (1X) | 72% | Billy Arce (Bolívar, CF-L · 10% prob. 1+ arco) / Erwin Sánchez (Aurora, CF-L · 8% prob. 1+ arco) |
+| División Profesional (Bolivia) | 06/12/2026 17:00 ART | Guabirá (2) vs (0) ABB | 86' | Doble Oportunidad: Empate o ABB (X2) | 67% | Samuel Garzón (Guabirá, F · 8% prob. 1+ arco) / Juan Felipe Fajardo Gallego (ABB, F · 10% prob. 1+ arco) |
+| MLS (EE.UU.) | 06/12/2026 17:30 ART | FC Dallas (0) vs (0) St. Louis CITY SC | 45'+4' | Doble Oportunidad: FC Dallas o Empate (1X) | 71% | Petar Musa (Dallas, F · 10% prob. 1+ arco) / Rafael Navarro (St. Louis, F · 8% prob. 1+ arco) |
 | Liga Profesional Argentina | 06/12/2026 19:00 ART | River Plate (0) vs (0) Independiente | Próximo | Doble Oportunidad: River Plate o Empate (1X) | 78% | Thiago Almada (River Plate, 4.5 rem/pj · 60% prob. 1+ arco) / Santiago Montiel (Independiente, 4.5 rem/pj · 62% prob. 1+ arco) |
 | Liga Profesional Argentina | 06/12/2026 22:00 ART | Rosario Central (0) vs (0) Boca Juniors | Próximo | Doble Oportunidad: Empate o Boca Juniors (X2) | 69% | Enzo Copetti (Rosario Central, 2.0 rem/pj · 34% prob. 1+ arco) / Leandro Paredes (Boca , 3.0 rem/pj · 49% prob. 1+ arco) |
 | Primera Nacional (Argentina) | 06/12/2026 19:00 ART | Atlanta (0) vs (0) Deportivo Madryn | Próximo | Doble Oportunidad: Empate o Deportivo Madryn (X2) | 66% | Alejandro Quintana (Atlanta, F · 8% prob. 1+ arco) / Luis Silba (Dep. Madryn, F · 8% prob. 1+ arco) |
@@ -43,3 +42,4 @@
 | UEFA Europa League | 10/12/2026 14:45 ART | NK Celje (0) vs (0) Olympiacos | Próximo | Doble Oportunidad: NK Celje o Empate (1X) | 67% | Svit Seslar (NK Celje, 1.6 rem/pj · 50% prob. 1+ arco) / Jota Silva (Olympiacos, 5.5 rem/pj · 44% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 14:45 ART | Omonia Nicosia (0) vs (0) Celtic | Próximo | Doble Oportunidad: Empate o Celtic (X2) | 70% | Jaden Montnor (Omonia, 1.8 rem/pj · 54% prob. 1+ arco) / Camilo Durán (Celtic, 2.2 rem/pj · 68% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 14:45 ART | Stade Rennais (0) vs (0) Dinamo Zagreb | Próximo | Doble Oportunidad: Stade Rennais o Empate (1X) | 70% | Esteban Lepaul (Rennes, 5.67 rem/pj · 64% prob. 1+ arco) / Dion Drena Beljo (Dinamo Zagreb, 3.0 rem/pj · 60% prob. 1+ arco) |
+| UEFA Europa League | 10/12/2026 17:00 ART | AC Milan (0) vs (0) Sunderland | Próximo | Doble Oportunidad: AC Milan o Empate (1X) | 85% | Alphadjo Cissè (Milan, 2.2 rem/pj · 74% prob. 1+ arco) / Malick Fofana (Sunderland, 2.2 rem/pj · 44% prob. 1+ arco) |
