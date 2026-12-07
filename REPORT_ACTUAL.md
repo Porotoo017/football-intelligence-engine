@@ -1,14 +1,13 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 07/12/2026 00:15 ART
-- **En vivo ahora:** 1 | **Próximos:** 61 | **Recién finalizados:** 124
-- **Equipos en BD histórica (`quant_master.db`):** 1109
-- **Partidos reales acumulados:** 512 (+19 nuevos en esta ejecución)
+- **Última ejecución:** 07/12/2026 11:58 ART
+- **En vivo ahora:** 0 | **Próximos:** 87 | **Recién finalizados:** 86
+- **Equipos en BD histórica (`quant_master.db`):** 1111
+- **Partidos reales acumulados:** 513 (+1 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 1723
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
-| Liga MX (México) | 06/12/2026 23:07 ART | Guadalajara (1) vs (1) Monterrey | Entretiempo | Doble Oportunidad: Guadalajara o Empate (1X) | 67% | Roberto Alvarado (Guadalajara, 1.74 rem/pj · 54% prob. 1+ arco) / Lucas Ocampos (Monterrey, 3.33 rem/pj · 60% prob. 1+ arco) |
 | Amistosos Internacionales | 09/12/2026 20:00 ART | Peru (0) vs (0) Panama | Próximo | Doble Oportunidad: Peru o Empate (1X) | 67% | Maxloren Castro (Peru, 0.67 rem/pj · 22% prob. 1+ arco) / Carlos Harvey (Panama, 0.33 rem/pj · 22% prob. 1+ arco) |
 | UEFA Champions League | 08/12/2026 14:45 ART | Viking FK (0) vs (0) Feyenoord Rotterdam | Próximo | Doble Oportunidad: Empate o Feyenoord Rotterdam (X2) | 63% | Zlatko Tripic (Viking FK, 2.6 rem/pj · 56% prob. 1+ arco) / Anis Hadj Moussa (Feyenoord, 3.4 rem/pj · 73% prob. 1+ arco) |
 | UEFA Champions League | 08/12/2026 14:45 ART | Villarreal (0) vs (0) Sabah FK | Próximo | Doble Oportunidad: Villarreal o Empate (1X) | 75% | Tajon Buchanan (Villarreal, 2.0 rem/pj · 64% prob. 1+ arco) / Joy-Lance Mickels (Sabah, 1.8 rem/pj · 38% prob. 1+ arco) |
@@ -43,3 +42,4 @@
 | UEFA Conference League | 10/12/2026 14:45 ART | Iberia 1999 (0) vs (0) Red Star Belgrade | Próximo | Doble Oportunidad: Iberia 1999 o Empate (1X) | 69% | Giorgi Kobuladze (Iberia 1999, 0.75 rem/pj · 41% prob. 1+ arco) / Bamba Dieng (Red Star, 4.67 rem/pj · 30% prob. 1+ arco) |
 | UEFA Conference League | 10/12/2026 14:45 ART | KuPS Kuopio (0) vs (0) CSKA Sofia | Próximo | Doble Oportunidad: KuPS Kuopio o Empate (1X) | 68% | Gustav Engvall (KuPS Kuopio, 1.5 rem/pj · 38% prob. 1+ arco) / Santiago Godoy (CSKA Sofia, 4.0 rem/pj · 49% prob. 1+ arco) |
 | UEFA Conference League | 10/12/2026 14:45 ART | Lincoln Red Imps (0) vs (0) FC Midtjylland | Próximo | Doble Oportunidad: Empate o FC Midtjylland (X2) | 66% | Enrique Gómez (Red Imps, 1.0 rem/pj · 16% prob. 1+ arco) / Mileta Rajovic (Midtjylland, 3.0 rem/pj · 66% prob. 1+ arco) |
+| UEFA Conference League | 10/12/2026 14:45 ART | Riga FC (0) vs (0) Atalanta | Próximo | Doble Oportunidad: Empate o Atalanta (X2) | 67% | Muhammed Badamosi (Riga FC, 2.25 rem/pj · 43% prob. 1+ arco) / Jon Rowe (Atalanta, 2.67 rem/pj · 72% prob. 1+ arco) |
