@@ -1,9 +1,9 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 07/12/2026 11:58 ART
-- **En vivo ahora:** 0 | **Próximos:** 87 | **Recién finalizados:** 86
-- **Equipos en BD histórica (`quant_master.db`):** 1111
-- **Partidos reales acumulados:** 513 (+1 nuevos en esta ejecución)
+- **Última ejecución:** 08/12/2026 01:55 ART
+- **En vivo ahora:** 0 | **Próximos:** 74 | **Recién finalizados:** 99
+- **Equipos en BD histórica (`quant_master.db`):** 1126
+- **Partidos reales acumulados:** 527 (+14 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 1723
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
