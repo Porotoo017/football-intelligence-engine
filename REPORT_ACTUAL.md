@@ -1,16 +1,17 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 08/12/2026 01:55 ART
-- **En vivo ahora:** 0 | **Próximos:** 74 | **Recién finalizados:** 99
+- **Última ejecución:** 08/12/2026 15:02 ART
+- **En vivo ahora:** 3 | **Próximos:** 90 | **Recién finalizados:** 76
 - **Equipos en BD histórica (`quant_master.db`):** 1126
-- **Partidos reales acumulados:** 527 (+14 nuevos en esta ejecución)
+- **Partidos reales acumulados:** 530 (+3 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 1723
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
+| UEFA Champions League | 08/12/2026 14:45 ART | Viking FK (1) vs (0) Feyenoord Rotterdam | 16' | Doble Oportunidad: Empate o Feyenoord Rotterdam (X2) | 63% | Zlatko Tripic (Viking FK, 2.6 rem/pj · 56% prob. 1+ arco) / Oussama Targhaline (Feyenoord, 1.0 rem/pj · 30% prob. 1+ arco) |
+| UEFA Champions League | 08/12/2026 14:45 ART | Villarreal (2) vs (0) Sabah FK | 17' | Doble Oportunidad: Villarreal o Empate (1X) | 75% | Tajon Buchanan (Villarreal, 2.0 rem/pj · 64% prob. 1+ arco) / Joy-Lance Mickels (Sabah, 1.8 rem/pj · 38% prob. 1+ arco) |
+| Serie B (Italia) | 08/12/2026 13:15 ART | Ascoli (3) vs (3) Juve Stabia | 89' | Doble Oportunidad: Ascoli o Empate (1X) | 65% | Andrea Silipo (Ascoli, 2.13 rem/pj · 66% prob. 1+ arco) / Antonio Di Nardo (Juve Stabia, 2.64 rem/pj · 62% prob. 1+ arco) |
 | Amistosos Internacionales | 09/12/2026 20:00 ART | Peru (0) vs (0) Panama | Próximo | Doble Oportunidad: Peru o Empate (1X) | 67% | Maxloren Castro (Peru, 0.67 rem/pj · 22% prob. 1+ arco) / Carlos Harvey (Panama, 0.33 rem/pj · 22% prob. 1+ arco) |
-| UEFA Champions League | 08/12/2026 14:45 ART | Viking FK (0) vs (0) Feyenoord Rotterdam | Próximo | Doble Oportunidad: Empate o Feyenoord Rotterdam (X2) | 63% | Zlatko Tripic (Viking FK, 2.6 rem/pj · 56% prob. 1+ arco) / Anis Hadj Moussa (Feyenoord, 3.4 rem/pj · 73% prob. 1+ arco) |
-| UEFA Champions League | 08/12/2026 14:45 ART | Villarreal (0) vs (0) Sabah FK | Próximo | Doble Oportunidad: Villarreal o Empate (1X) | 75% | Tajon Buchanan (Villarreal, 2.0 rem/pj · 64% prob. 1+ arco) / Joy-Lance Mickels (Sabah, 1.8 rem/pj · 38% prob. 1+ arco) |
 | UEFA Champions League | 08/12/2026 17:00 ART | AEK Athens (0) vs (0) Galatasaray | Próximo | Doble Oportunidad: AEK Athens o Empate (1X) | 66% | Aboubakary Koita (AEK Athens, 2.25 rem/pj · 16% prob. 1+ arco) / Victor Osimhen (Galatasaray, 4.0 rem/pj · 29% prob. 1+ arco) |
 | UEFA Champions League | 08/12/2026 17:00 ART | AS Roma (0) vs (0) Sporting CP | Próximo | Doble Oportunidad: AS Roma o Empate (1X) | 70% | Donyell Malen (AS Roma, 3.2 rem/pj · 82% prob. 1+ arco) / Luis Suárez (Sporting, 3.6 rem/pj · 76% prob. 1+ arco) |
 | UEFA Champions League | 08/12/2026 17:00 ART | Aston Villa (0) vs (0) Paris Saint-Germain | Próximo | Doble Oportunidad: Aston Villa o Empate (1X) | 63% | Nicolas Jackson (Aston Villa, 2.8 rem/pj · 72% prob. 1+ arco) / Ousmane Dembélé (PSG, 3.75 rem/pj · 72% prob. 1+ arco) |
@@ -27,7 +28,7 @@
 | UEFA Europa League | 10/12/2026 14:45 ART | NK Celje (0) vs (0) Olympiacos | Próximo | Doble Oportunidad: NK Celje o Empate (1X) | 67% | Svit Seslar (NK Celje, 1.6 rem/pj · 50% prob. 1+ arco) / Jota Silva (Olympiacos, 5.5 rem/pj · 44% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 14:45 ART | Omonia Nicosia (0) vs (0) Celtic | Próximo | Doble Oportunidad: Empate o Celtic (X2) | 70% | Jaden Montnor (Omonia, 1.8 rem/pj · 54% prob. 1+ arco) / Camilo Durán (Celtic, 2.2 rem/pj · 68% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 14:45 ART | Stade Rennais (0) vs (0) Dinamo Zagreb | Próximo | Doble Oportunidad: Stade Rennais o Empate (1X) | 73% | Esteban Lepaul (Rennes, 5.67 rem/pj · 72% prob. 1+ arco) / Dion Drena Beljo (Dinamo Zagreb, 3.0 rem/pj · 60% prob. 1+ arco) |
-| UEFA Europa League | 10/12/2026 17:00 ART | AC Milan (0) vs (0) Sunderland | Próximo | Doble Oportunidad: AC Milan o Empate (1X) | 84% | Alphadjo Cissè (Milan, 2.2 rem/pj · 74% prob. 1+ arco) / Malick Fofana (Sunderland, 2.2 rem/pj · 44% prob. 1+ arco) |
+| UEFA Europa League | 10/12/2026 17:00 ART | AC Milan (0) vs (0) Sunderland | Próximo | Doble Oportunidad: AC Milan o Empate (1X) | 84% | Alphadjo Cissè (Milan, 2.2 rem/pj · 74% prob. 1+ arco) / Enzo Le Fée (Sunderland, 2.0 rem/pj · 44% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 17:00 ART | AFC Bournemouth (0) vs (0) Viktoria Plzen | Próximo | Doble Oportunidad: Empate o Viktoria Plzen (X2) | 70% | Evanilson (Bournemouth, 2.25 rem/pj · 55% prob. 1+ arco) / Prince Adu (Viktoria Plzen, 3.67 rem/pj · 66% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 17:00 ART | Bayer Leverkusen (0) vs (0) Besiktas | Próximo | Doble Oportunidad: Bayer Leverkusen o Empate (1X) | 69% | Jonas Hofmann (Leverkusen, 1.67 rem/pj · 70% prob. 1+ arco) / Junior Olaitan (Besiktas, 2.4 rem/pj · 51% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 17:00 ART | Benfica (0) vs (0) OFI Crete | Próximo | Doble Oportunidad: Benfica o Empate (1X) | 64% | Gianluca Prestianni (Benfica, 3.5 rem/pj · 63% prob. 1+ arco) / Taxiarchis Fountas (OFI Crete, 1.6 rem/pj · 43% prob. 1+ arco) |
@@ -42,4 +43,3 @@
 | UEFA Conference League | 10/12/2026 14:45 ART | Iberia 1999 (0) vs (0) Red Star Belgrade | Próximo | Doble Oportunidad: Iberia 1999 o Empate (1X) | 69% | Giorgi Kobuladze (Iberia 1999, 0.75 rem/pj · 41% prob. 1+ arco) / Bamba Dieng (Red Star, 4.67 rem/pj · 30% prob. 1+ arco) |
 | UEFA Conference League | 10/12/2026 14:45 ART | KuPS Kuopio (0) vs (0) CSKA Sofia | Próximo | Doble Oportunidad: KuPS Kuopio o Empate (1X) | 68% | Gustav Engvall (KuPS Kuopio, 1.5 rem/pj · 38% prob. 1+ arco) / Santiago Godoy (CSKA Sofia, 4.0 rem/pj · 49% prob. 1+ arco) |
 | UEFA Conference League | 10/12/2026 14:45 ART | Lincoln Red Imps (0) vs (0) FC Midtjylland | Próximo | Doble Oportunidad: Empate o FC Midtjylland (X2) | 66% | Enrique Gómez (Red Imps, 1.0 rem/pj · 16% prob. 1+ arco) / Mileta Rajovic (Midtjylland, 3.0 rem/pj · 66% prob. 1+ arco) |
-| UEFA Conference League | 10/12/2026 14:45 ART | Riga FC (0) vs (0) Atalanta | Próximo | Doble Oportunidad: Empate o Atalanta (X2) | 67% | Muhammed Badamosi (Riga FC, 2.25 rem/pj · 43% prob. 1+ arco) / Jon Rowe (Atalanta, 2.67 rem/pj · 72% prob. 1+ arco) |
