@@ -1,18 +1,19 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 15/12/2026 08:18 ART
-- **En vivo ahora:** 0 | **Próximos:** 43 | **Recién finalizados:** 91
+- **Última ejecución:** 16/12/2026 02:50 ART
+- **En vivo ahora:** 0 | **Próximos:** 64 | **Recién finalizados:** 80
 - **Equipos en BD histórica (`quant_master.db`):** 1150
-- **Partidos reales acumulados:** 780 (+5 nuevos en esta ejecución)
+- **Partidos reales acumulados:** 780 (+0 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 1736
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
+| Primera Nacional (Argentina) | 19/12/2026 17:30 ART | Deportivo Madryn (0) vs (0) Colón (Santa Fe) | Próximo | Doble Oportunidad: Deportivo Madryn o Empate (1X) | 72% | Luis Silba (Dep. Madryn, F · 8% prob. 1+ arco) / Ignacio Lagos (Colón SF, F · 8% prob. 1+ arco) |
 | UEFA Conference League | 17/12/2026 17:00 ART | Ajax Amsterdam (0) vs (0) Getafe | Próximo | Doble Oportunidad: Ajax Amsterdam o Empate (1X) | 84% | Tolu Arokodare (Ajax, 3.75 rem/pj · 68% prob. 1+ arco) / Ivan Azón (Getafe, 4.67 rem/pj · 75% prob. 1+ arco) |
 | UEFA Conference League | 17/12/2026 17:00 ART | AS Monaco (0) vs (0) Lincoln Red Imps | Próximo | Doble Oportunidad: AS Monaco o Empate (1X) | 76% | Paris Brunner (Monaco, 3.33 rem/pj · 80% prob. 1+ arco) / Enrique Gómez (Red Imps, 0.8 rem/pj · 15% prob. 1+ arco) |
 | UEFA Conference League | 17/12/2026 17:00 ART | Atalanta (0) vs (0) Mjällby AIF | Próximo | Doble Oportunidad: Atalanta o Empate (1X) | 82% | Jon Rowe (Atalanta, 3.0 rem/pj · 83% prob. 1+ arco) / Jeppe Kjaer Jensen (Mjällby, 3.25 rem/pj · 51% prob. 1+ arco) |
 | UEFA Conference League | 17/12/2026 17:00 ART | Borac Banja Luka (0) vs (0) Riga FC | Próximo | Doble Oportunidad: Borac Banja Luka o Empate (1X) | 73% | Luka Juricic (Borac, 1.6 rem/pj · 60% prob. 1+ arco) / Reginaldo Ramires (Riga FC, 1.8 rem/pj · 41% prob. 1+ arco) |
-| UEFA Conference League | 17/12/2026 17:00 ART | Braga (0) vs (0) Egnatia | Próximo | Doble Oportunidad: Braga o Empate (1X) | 65% | Gabri Martínez (Braga, 3.0 rem/pj · 70% prob. 1+ arco) / Ildi Gruda (Egnatia, 3.0 rem/pj · 67% prob. 1+ arco) |
+| UEFA Conference League | 17/12/2026 17:00 ART | Braga (0) vs (0) Egnatia | Próximo | Doble Oportunidad: Braga o Empate (1X) | 63% | Gabri Martínez (Braga, 3.0 rem/pj · 71% prob. 1+ arco) / Ildi Gruda (Egnatia, 3.0 rem/pj · 70% prob. 1+ arco) |
 | UEFA Conference League | 17/12/2026 17:00 ART | CSKA Sofia (0) vs (0) FC Thun | Próximo | Doble Oportunidad: CSKA Sofia o Empate (1X) | 72% | Santiago Godoy (CSKA Sofia, 4.2 rem/pj · 65% prob. 1+ arco) / Nils Reichmuth (FC Thun, 2.8 rem/pj · 60% prob. 1+ arco) |
 | UEFA Conference League | 17/12/2026 17:00 ART | FC Lugano (0) vs (0) Sint-Truidense | Próximo | Doble Oportunidad: Empate o Sint-Truidense (X2) | 67% | Albian Ajeti (FC Lugano, 2.0 rem/pj · 62% prob. 1+ arco) / Ilias Sebaoui (Sint-Truidense, 3.4 rem/pj · 56% prob. 1+ arco) |
 | UEFA Conference League | 17/12/2026 17:00 ART | FC Midtjylland (0) vs (0) Hajduk Split | Próximo | Doble Oportunidad: FC Midtjylland o Empate (1X) | 85% | Mileta Rajovic (Midtjylland, 3.75 rem/pj · 86% prob. 1+ arco) / Michele Sego (Hajduk Split, 1.6 rem/pj · 37% prob. 1+ arco) |
@@ -27,7 +28,7 @@
 | UEFA Conference League | 17/12/2026 17:00 ART | Red Star Belgrade (0) vs (0) Trabzonspor | Próximo | Doble Oportunidad: Red Star Belgrade o Empate (1X) | 64% | Vladimir Lucic (Red Star, 3.2 rem/pj · 58% prob. 1+ arco) / Paul Onuachu (Trabzonspor, 3.5 rem/pj · 68% prob. 1+ arco) |
 | UEFA Conference League | 17/12/2026 17:00 ART | Universitatea Craiova (0) vs (0) F.C. København | Próximo | Doble Oportunidad: Universitatea Craiova o Empate (1X) | 69% | Assad Al-Hamlawi (Craiova, 2.25 rem/pj · 62% prob. 1+ arco) / Andreas Cornelius (København, 1.0 rem/pj · 43% prob. 1+ arco) |
 | UEFA Champions Femenina | 16/12/2026 17:00 ART | Bayern Munich (0) vs (0) Barcelona | Próximo | Doble Oportunidad: Empate o Barcelona (X2) | 82% | Klara Bühl (Bayern, 3.4 rem/pj · 53% prob. 1+ arco) / Clàudia Pina (Barcelona, 5.0 rem/pj · 91% prob. 1+ arco) |
-| UEFA Champions Femenina | 16/12/2026 17:00 ART | HB Køge (0) vs (0) Benfica | Próximo | Doble Oportunidad: Empate o Benfica (X2) | 67% | Nadia Nadim (HB Køge, 2.75 rem/pj · 65% prob. 1+ arco) / Nycole Raysla (Benfica, 1.75 rem/pj · 56% prob. 1+ arco) |
+| UEFA Champions Femenina | 16/12/2026 17:00 ART | HB Køge (0) vs (0) Benfica | Próximo | Doble Oportunidad: Empate o Benfica (X2) | 67% | Nadia Nadim (HB Køge, 2.75 rem/pj · 66% prob. 1+ arco) / Nycole Raysla (Benfica, 1.75 rem/pj · 58% prob. 1+ arco) |
 | UEFA Champions Femenina | 16/12/2026 17:00 ART | Internazionale (0) vs (0) Arsenal | Próximo | Doble Oportunidad: Internazionale o Empate (1X) | 69% | Michela Cambiaghi (Inter Milan, 1.8 rem/pj · 45% prob. 1+ arco) / Alessia Russo (Arsenal, 4.6 rem/pj · 72% prob. 1+ arco) |
 | UEFA Champions Femenina | 16/12/2026 17:00 ART | Manchester City (0) vs (0) Austria Vienna | Próximo | Doble Oportunidad: Manchester City o Empate (1X) | 79% | Khadija Shaw (Man City, 4.25 rem/pj · 79% prob. 1+ arco) / Modesta Uka (Vienna, 3.0 rem/pj · 40% prob. 1+ arco) |
 | UEFA Champions Femenina | 16/12/2026 17:00 ART | OL Lyonnes (0) vs (0) BK Häcken | Próximo | Doble Oportunidad: OL Lyonnes o Empate (1X) | 73% | Marie-Antoinette Katoto (Lyonnes, 2.6 rem/pj · 76% prob. 1+ arco) / Anna Anvegard (BK Häcken, 3.75 rem/pj · 42% prob. 1+ arco) |
@@ -35,11 +36,10 @@
 | UEFA Champions Femenina | 16/12/2026 17:00 ART | Paris Saint-Germain (0) vs (0) Juventus | Próximo | Doble Oportunidad: Empate o Juventus (X2) | 69% | Rasheedat Ajibade (PSG, 4.0 rem/pj · 55% prob. 1+ arco) / Alba Redondo (Juventus, 3.6 rem/pj · 73% prob. 1+ arco) |
 | UEFA Champions Femenina | 16/12/2026 17:00 ART | Roma (0) vs (0) Real Madrid | Próximo | Doble Oportunidad: Empate o Real Madrid (X2) | 66% | Kayleigh Van Dooren (Roma, 2.0 rem/pj · 60% prob. 1+ arco) / Lineth Beerensteyn (Real Madrid, 2.6 rem/pj · 76% prob. 1+ arco) |
 | UEFA Champions Femenina | 16/12/2026 17:00 ART | Servette (0) vs (0) Paris FC | Próximo | Doble Oportunidad: Empate o Paris FC (X2) | 66% | Magdalena Sobal (Servette, 1.8 rem/pj · 49% prob. 1+ arco) / Evelyne Viens (Paris FC, 3.2 rem/pj · 63% prob. 1+ arco) |
-| Serie A (Italia) | 18/12/2026 14:30 ART | Frosinone (0) vs (0) Lazio | Próximo | Doble Oportunidad: Frosinone o Empate (1X) | 64% | Farès Ghedjemis (Frosinone, 3.54 rem/pj · 85% prob. 1+ arco) / Mattia Zaccagni (Lazio, 2.54 rem/pj · 70% prob. 1+ arco) |
-| Serie A (Italia) | 18/12/2026 16:45 ART | Lecce (0) vs (0) Internazionale | Próximo | Doble Oportunidad: Empate o Internazionale (X2) | 68% | Konan N’Dri (Lecce, 1.53 rem/pj · 47% prob. 1+ arco) / Marcus Thuram (Inter Milan, 3.62 rem/pj · 79% prob. 1+ arco) |
-| Bundesliga (Alemania) | 18/12/2026 16:30 ART | Bayern Munich (0) vs (0) Werder Bremen | Próximo | Doble Oportunidad: Bayern Munich o Empate (1X) | 66% | Michael Olise (Bayern, 4.09 rem/pj · 88% prob. 1+ arco) / Niclas Füllkrug (Bremen, 3.69 rem/pj · 85% prob. 1+ arco) |
-| Eredivisie (Países Bajos) | 18/12/2026 16:00 ART | Telstar (0) vs (0) Willem II | Próximo | Doble Oportunidad: Empate o Willem II (X2) | 65% | Nökkvi Thórisson (Telstar, 1.83 rem/pj · 43% prob. 1+ arco) / Devin Haen (Willem II, 2.31 rem/pj · 39% prob. 1+ arco) |
-| Liga Bélgica (Pro League) | 18/12/2026 16:45 ART | Antwerp (0) vs (0) OH Leuven | Próximo | Doble Oportunidad: Empate o OH Leuven (X2) | 64% | Michael Frey (Antwerp, 2.23 rem/pj · 48% prob. 1+ arco) / Emmanuel Addai (OH Leuven, 3.83 rem/pj · 58% prob. 1+ arco) |
-| Süper Lig (Turquía) | 18/12/2026 14:00 ART | Amed SFK (0) vs (0) Goztepe | Próximo | Doble Oportunidad: Amed SFK o Empate (1X) | 70% | Gift Orban (Amed SFK, 3.0 rem/pj · 78% prob. 1+ arco) / Juan (Goztepe, 2.2 rem/pj · 64% prob. 1+ arco) |
-| Süper Lig (Turquía) | 18/12/2026 14:00 ART | Kasimpasa (0) vs (0) Fenerbahce | Próximo | Doble Oportunidad: Kasimpasa o Empate (1X) | 65% | Adrian Benedyczak (Kasimpasa, 3.0 rem/pj · 64% prob. 1+ arco) / Mason Greenwood (Fenerbahce, 4.21 rem/pj · 81% prob. 1+ arco) |
-| Super League (Grecia) | 16/12/2026 14:00 ART | Atromitos (0) vs (0) AEK Athens | Próximo | Doble Oportunidad: Empate o AEK Athens (X2) | 72% | Juan Perea (Atromitos, 1.7 rem/pj · 38% prob. 1+ arco) / Zini (AEK Athens, 2.4 rem/pj · 78% prob. 1+ arco) |
+| Liga Portugal (Primeira Liga) | 19/12/2026 15:00 ART | Alverca (0) vs (0) Gil Vicente | Próximo | Doble Oportunidad: Alverca o Empate (1X) | 76% | Dawda Camara (Alverca, 2.1 rem/pj · 74% prob. 1+ arco) / Murilo (Gil Vicente, 2.46 rem/pj · 37% prob. 1+ arco) |
+| Liga Portugal (Primeira Liga) | 19/12/2026 17:30 ART | Arouca (0) vs (0) Casa Pia | Próximo | Doble Oportunidad: Arouca o Empate (1X) | 68% | Barbero (Arouca, 2.07 rem/pj · 65% prob. 1+ arco) / Mohamed Salah El Boukammiri (Casa Pia, 1.3 rem/pj · 28% prob. 1+ arco) |
+| Premier League (Inglaterra) | 19/12/2026 09:30 ART | Brentford (0) vs (0) Newcastle United | Próximo | Doble Oportunidad: Brentford o Empate (1X) | 72% | Keane Lewis-Potter (Brentford, 1.93 rem/pj · 45% prob. 1+ arco) / Harvey Barnes (Newcastle, 2.4 rem/pj · 53% prob. 1+ arco) |
+| Premier League (Inglaterra) | 19/12/2026 12:00 ART | AFC Bournemouth (0) vs (0) Coventry City | Próximo | Doble Oportunidad: AFC Bournemouth o Empate (1X) | 71% | Rayan (Bournemouth, 2.93 rem/pj · 67% prob. 1+ arco) / Brandon Thomas-Asante (Coventry, 1.73 rem/pj · 49% prob. 1+ arco) |
+| Premier League (Inglaterra) | 19/12/2026 12:00 ART | Leeds United (0) vs (0) Fulham | Próximo | Doble Oportunidad: Leeds United o Empate (1X) | 71% | Dominic Calvert-Lewin (Leeds, 2.2 rem/pj · 67% prob. 1+ arco) / Josh King (Fulham, 1.86 rem/pj · 48% prob. 1+ arco) |
+| Premier League (Inglaterra) | 19/12/2026 12:00 ART | Manchester City (0) vs (0) Hull City | Próximo | Doble Oportunidad: Empate o Hull City (X2) | 63% | Erling Haaland (Man City, 3.6 rem/pj · 82% prob. 1+ arco) / Mohamed Belloumi (Hull, 2.43 rem/pj · 55% prob. 1+ arco) |
+| Premier League (Inglaterra) | 19/12/2026 14:30 ART | Liverpool (0) vs (0) Tottenham Hotspur | Próximo | Doble Oportunidad: Liverpool o Empate (1X) | 68% | Alexander Isak (Liverpool, 2.71 rem/pj · 60% prob. 1+ arco) / Dominic Solanke (Spurs, 1.79 rem/pj · 42% prob. 1+ arco) |
