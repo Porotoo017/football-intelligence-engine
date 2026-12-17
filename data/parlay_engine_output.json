@@ -1,10 +1,10 @@
 {
   "engineVersion": "5.3.0-CAMPO90",
-  "lastUpdated": "17/12/2026 09:47 ART",
+  "lastUpdated": "17/12/2026 15:55 ART",
   "statusCounts": {
     "live": 0,
     "scheduled": 57,
-    "finished": 83
+    "finished": 82
   },
   "dbStats": {
     "teamsInXgCache": 1150,
@@ -2168,7 +2168,7 @@
         "probBtts": 0.4838,
         "likelyScore": "1-0"
       },
-      "marketOdds": "AJA -235",
+      "marketOdds": "AJA -215",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (ajax amsterdam) / quant_master.db (getafe)). Marcador probable 1-0."
     },
@@ -3901,7 +3901,7 @@
         "probBtts": 0.6077,
         "likelyScore": "2-1"
       },
-      "marketOdds": "ATA -650",
+      "marketOdds": "ATA -700",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (atalanta) / quant_master.db (mjällby aif)). Marcador probable 2-1."
     },
@@ -5634,7 +5634,7 @@
         "probBtts": 0.5692,
         "likelyScore": "1-1"
       },
-      "marketOdds": "SCB -450",
+      "marketOdds": "SCB -425",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (braga) / quant_master.db (egnatia)). Marcador probable 1-1."
     },
@@ -6462,7 +6462,7 @@
         "probBtts": 0.4811,
         "likelyScore": "1-1"
       },
-      "marketOdds": "CSKA -150",
+      "marketOdds": "CSKA -170",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (cska sofia) / quant_master.db (fc thun)). Marcador probable 1-1."
     },
@@ -9034,7 +9034,7 @@
         "probBtts": 0.5228,
         "likelyScore": "1-1"
       },
-      "marketOdds": "FCN -1000",
+      "marketOdds": "FCN -1200",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (fc nordsjælland) / quant_master.db (kups kuopio)). Marcador probable 1-1."
     },
@@ -10701,7 +10701,7 @@
         "probBtts": 0.5812,
         "likelyScore": "1-1"
       },
-      "marketOdds": "AGF -270",
+      "marketOdds": "AGF -290",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (inter d'escaldes) / quant_master.db (agf)). Marcador probable 1-1."
     },
@@ -11628,7 +11628,7 @@
         "probBtts": 0.4687,
         "likelyScore": "1-1"
       },
-      "marketOdds": "JABL -230",
+      "marketOdds": "JABL -310",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (jablonec) / quant_master.db (iberia 1999)). Marcador probable 1-1."
     },
@@ -12522,7 +12522,7 @@
         "probBtts": 0.5388,
         "likelyScore": "1-1"
       },
-      "marketOdds": "GENT -120",
+      "marketOdds": "GENT -110",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (kaa gent) / quant_master.db (sk brann)). Marcador probable 1-1."
     },
@@ -13328,7 +13328,7 @@
         "probBtts": 0.598,
         "likelyScore": "1-1"
       },
-      "marketOdds": "SCF -500",
+      "marketOdds": "SCF -550",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (kauno zalgiris) / quant_master.db (sc freiburg)). Marcador probable 1-1."
     },
@@ -14266,7 +14266,7 @@
         "probBtts": 0.4437,
         "likelyScore": "0-1"
       },
-      "marketOdds": "HOM +130",
+      "marketOdds": "HOM +140",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (pafos) / quant_master.db (heart of midlothian)). Marcador probable 0-1."
     },
@@ -15204,7 +15204,7 @@
         "probBtts": 0.5006,
         "likelyScore": "1-1"
       },
-      "marketOdds": "BHA -115",
+      "marketOdds": "BHA -120",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (panathinaikos) / quant_master.db (brighton & hove albion)). Marcador probable 1-1."
     },
@@ -16098,7 +16098,7 @@
         "probBtts": 0.5329,
         "likelyScore": "1-1"
       },
-      "marketOdds": "RSB +100",
+      "marketOdds": "RSB +110",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (red star belgrade) / quant_master.db (trabzonspor)). Marcador probable 1-1."
     },
@@ -16904,7 +16904,7 @@
         "probBtts": 0.5542,
         "likelyScore": "1-1"
       },
-      "marketOdds": "CRA +140",
+      "marketOdds": "CRA +135",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (universitatea craiova) / quant_master.db (f.c. københavn)). Marcador probable 1-1."
     },
@@ -17474,7 +17474,7 @@
         {
           "id": "345529",
           "number": "8",
-          "position": "M",
+          "position": "F",
           "name": "Mohamed Bamba",
           "appearances": 1,
           "totalShots": 2,
@@ -23748,7 +23748,7 @@
         "probBtts": 0.5755,
         "likelyScore": "1-1"
       },
-      "marketOdds": "SEV -190",
+      "marketOdds": "SEV -180",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (sevilla) / quant_master.db (racing santander)). Marcador probable 1-1."
     },
@@ -24653,7 +24653,7 @@
         "probBtts": 0.5412,
         "likelyScore": "1-1"
       },
-      "marketOdds": "VAL +110",
+      "marketOdds": "VAL +115",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (valencia) / quant_master.db (espanyol)). Marcador probable 1-1."
     },
@@ -27247,7 +27247,7 @@
         "probBtts": 0.6756,
         "likelyScore": "1-1"
       },
-      "marketOdds": "LAZ +115",
+      "marketOdds": "LAZ +105",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (frosinone) / quant_master.db (lazio)). Marcador probable 1-1."
     },
@@ -28152,7 +28152,7 @@
         "probBtts": 0.6472,
         "likelyScore": "1-1"
       },
-      "marketOdds": "INT -370",
+      "marketOdds": "INT -360",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (lecce) / quant_master.db (internazionale)). Marcador probable 1-1."
     },
@@ -29013,7 +29013,7 @@
         "probBtts": 0.6512,
         "likelyScore": "1-1"
       },
-      "marketOdds": "MUN -330",
+      "marketOdds": "MUN -270",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (bayern munich) / quant_master.db (werder bremen)). Marcador probable 1-1."
     },
@@ -30768,7 +30768,7 @@
         "probBtts": 0.5395,
         "likelyScore": "1-1"
       },
-      "marketOdds": "ANT +140",
+      "marketOdds": "ANT +150",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (antwerp) / quant_master.db (oh leuven)). Marcador probable 1-1."
     },
@@ -32424,7 +32424,7 @@
         "probBtts": 0.4963,
         "likelyScore": "1-1"
       },
-      "marketOdds": "FEN -220",
+      "marketOdds": "FEN -215",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (kasimpasa) / quant_master.db (fenerbahce)). Marcador probable 1-1."
     },
@@ -45306,7 +45306,7 @@
         "probBtts": 0.4894,
         "likelyScore": "1-1"
       },
-      "marketOdds": "FCN -125",
+      "marketOdds": "FCN -120",
       "overUnderLine": 2.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (1. fc nürnberg) / quant_master.db (vfl osnabruck)). Marcador probable 1-1."
     },
@@ -46167,7 +46167,7 @@
         "probBtts": 0.5481,
         "likelyScore": "1-1"
       },
-      "marketOdds": "KSV -110",
+      "marketOdds": "KSV -105",
       "overUnderLine": 3.5,
       "analysis": "Modelo Poisson + historial (quant_master.db (energie cottbus) / quant_master.db (holstein kiel)). Marcador probable 1-1."
     },
@@ -48885,8 +48885,8 @@
         {
           "id": "338923",
           "number": "24",
-          "position": "M",
-          "name": "Juan Giménez",
+          "position": "F",
+          "name": "Juan Gimenez",
           "starter": false,
           "inMatchSquad": true,
           "appearances": 4,
@@ -78438,68 +78438,6 @@
       "analysis": "Modelo Poisson + historial (quant_master.db (lask linz) / quant_master.db (austria vienna)). Marcador probable 1-0."
     },
     {
-      "id": "401874729",
-      "leagueSlug": "den.1",
-      "league": "Superliga (Dinamarca)",
-      "leagueGroup": "euro_dom",
-      "dateUtc": "2026-12-07T18:00Z",
-      "date": "07/12/2026 15:00 ART",
-      "status": "finished",
-      "statusText": "Finalizado",
-      "venue": "Viborg Stadion",
-      "home": "Viborg FF",
-      "away": "Sønderjyske Fodbold",
-      "homeId": "3153",
-      "awayId": "8118",
-      "homeCrest": "https://a.espncdn.com/i/teamlogos/soccer/500/3153.png",
-      "awayCrest": "https://a.espncdn.com/i/teamlogos/soccer/500/8118.png",
-      "homeScore": "2",
-      "awayScore": "0",
-      "homeForm": "WWDWW",
-      "awayForm": "LDLDL",
-      "lineupConfirmed": false,
-      "homeSquad": [],
-      "awaySquad": [],
-      "topShooters": {
-        "home": [],
-        "away": []
-      },
-      "xgModel": {
-        "homeXg": 1.45,
-        "awayXg": 1.15,
-        "lambdaHome": 1.53,
-        "lambdaAway": 1.05,
-        "sources": [
-          "quant_master.db (viborg ff)",
-          "quant_master.db (sønderjyske fodbold)"
-        ]
-      },
-      "prediction": "Doble Oportunidad: Viborg FF o Empate (1X)",
-      "probability": "74%",
-      "odds": "1.27",
-      "goals": "Más de 1.5 Goles (73%)",
-      "corners": "Más de 8.5 Córners (esp. 10.2)",
-      "cards": "Más de 3.5 Tarjetas (esp. 4.8)",
-      "shots": "Remates al arco esp.: 8.0",
-      "topShooter": "Ver rematadores en Alineación y Plantel",
-      "likelyScore": "1-1",
-      "markets": {
-        "probHome": 0.4832,
-        "probDraw": 0.2564,
-        "probAway": 0.2604,
-        "prob1X": 0.7396,
-        "probX2": 0.5168,
-        "prob12": 0.7436,
-        "probOver15": 0.7284,
-        "probOver25": 0.4759,
-        "probBtts": 0.5091,
-        "likelyScore": "1-1"
-      },
-      "marketOdds": null,
-      "overUnderLine": null,
-      "analysis": "Modelo Poisson + historial (quant_master.db (viborg ff) / quant_master.db (sønderjyske fodbold)). Marcador probable 1-1."
-    },
-    {
       "id": "401843507",
       "leagueSlug": "nor.1",
       "league": "Eliteserien (Noruega)",
@@ -78952,7 +78890,7 @@
       "homeScore": "3",
       "awayScore": "0",
       "homeForm": "DWWWL",
-      "awayForm": "DDLDW",
+      "awayForm": "DLDLD",
       "lineupConfirmed": false,
       "homeSquad": [],
       "awaySquad": [],
@@ -82289,7 +82227,7 @@
         {
           "id": "199032",
           "number": "20",
-          "position": "M",
+          "position": "D",
           "name": "Santiago Morales",
           "starter": false,
           "inMatchSquad": true,
