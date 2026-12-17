@@ -1,10 +1,10 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 16/12/2026 20:55 ART
-- **En vivo ahora:** 0 | **Próximos:** 53 | **Recién finalizados:** 84
+- **Última ejecución:** 17/12/2026 02:37 ART
+- **En vivo ahora:** 0 | **Próximos:** 56 | **Recién finalizados:** 83
 - **Equipos en BD histórica (`quant_master.db`):** 1150
-- **Partidos reales acumulados:** 791 (+11 nuevos en esta ejecución)
-- **Planteles actualizados en caché:** 1736
+- **Partidos reales acumulados:** 793 (+2 nuevos en esta ejecución)
+- **Planteles actualizados en caché:** 1740
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
@@ -32,14 +32,14 @@
 | Premier League (Inglaterra) | 19/12/2026 09:30 ART | Brentford (0) vs (0) Newcastle United | Próximo | Doble Oportunidad: Brentford o Empate (1X) | 72% | Keane Lewis-Potter (Brentford, 1.93 rem/pj · 45% prob. 1+ arco) / Harvey Barnes (Newcastle, 2.4 rem/pj · 53% prob. 1+ arco) |
 | Premier League (Inglaterra) | 19/12/2026 12:00 ART | AFC Bournemouth (0) vs (0) Coventry City | Próximo | Doble Oportunidad: AFC Bournemouth o Empate (1X) | 71% | Rayan (Bournemouth, 2.93 rem/pj · 67% prob. 1+ arco) / Brandon Thomas-Asante (Coventry, 1.73 rem/pj · 49% prob. 1+ arco) |
 | Premier League (Inglaterra) | 19/12/2026 12:00 ART | Leeds United (0) vs (0) Fulham | Próximo | Doble Oportunidad: Leeds United o Empate (1X) | 71% | Dominic Calvert-Lewin (Leeds, 2.2 rem/pj · 67% prob. 1+ arco) / Josh King (Fulham, 1.86 rem/pj · 48% prob. 1+ arco) |
-| Premier League (Inglaterra) | 19/12/2026 12:00 ART | Manchester City (0) vs (0) Hull City | Próximo | Doble Oportunidad: Empate o Hull City (X2) | 63% | Erling Haaland (Man City, 3.6 rem/pj · 82% prob. 1+ arco) / Mohamed Belloumi (Hull, 2.43 rem/pj · 55% prob. 1+ arco) |
+| Premier League (Inglaterra) | 19/12/2026 12:00 ART | Manchester City (0) vs (0) Hull City | Próximo | Doble Oportunidad: Manchester City o Empate (1X) | 66% | Erling Haaland (Man City, 3.6 rem/pj · 84% prob. 1+ arco) / Mohamed Belloumi (Hull, 2.43 rem/pj · 53% prob. 1+ arco) |
 | Premier League (Inglaterra) | 19/12/2026 14:30 ART | Liverpool (0) vs (0) Tottenham Hotspur | Próximo | Doble Oportunidad: Liverpool o Empate (1X) | 68% | Alexander Isak (Liverpool, 2.71 rem/pj · 60% prob. 1+ arco) / Dominic Solanke (Spurs, 1.79 rem/pj · 42% prob. 1+ arco) |
 | LaLiga (España) | 19/12/2026 10:00 ART | Sevilla (0) vs (0) Racing Santander | Próximo | Doble Oportunidad: Sevilla o Empate (1X) | 72% | Felix Correia (Sevilla, 1.5 rem/pj · 48% prob. 1+ arco) / Yassir Zabiri (Racing, 3.06 rem/pj · 75% prob. 1+ arco) |
 | LaLiga (España) | 19/12/2026 12:15 ART | Valencia (0) vs (0) Espanyol | Próximo | Doble Oportunidad: Valencia o Empate (1X) | 73% | Arnaut Danjuma (Valencia, 1.67 rem/pj · 58% prob. 1+ arco) / Roberto Fernández (Espanyol, 2.31 rem/pj · 54% prob. 1+ arco) |
 | LaLiga (España) | 19/12/2026 14:30 ART | Osasuna (0) vs (0) Villarreal | Próximo | Doble Oportunidad: Empate o Villarreal (X2) | 74% | Ante Budimir (Osasuna, 2.62 rem/pj · 59% prob. 1+ arco) / Georges Mikautadze (Villarreal, 2.56 rem/pj · 76% prob. 1+ arco) |
-| LaLiga (España) | 19/12/2026 17:00 ART | Barcelona (0) vs (0) Real Sociedad | Próximo | Doble Oportunidad: Barcelona o Empate (1X) | 86% | Lamine Yamal (Barcelona, 5.4 rem/pj · 88% prob. 1+ arco) / Mikel Oyarzabal (Real Sociedad, 2.62 rem/pj · 60% prob. 1+ arco) |
+| LaLiga (España) | 19/12/2026 17:00 ART | Barcelona (0) vs (0) Real Sociedad | Próximo | Doble Oportunidad: Barcelona o Empate (1X) | 81% | Lamine Yamal (Barcelona, 5.4 rem/pj · 88% prob. 1+ arco) / Mikel Oyarzabal (Real Sociedad, 2.62 rem/pj · 66% prob. 1+ arco) |
 | Serie A (Italia) | 18/12/2026 14:30 ART | Frosinone (0) vs (0) Lazio | Próximo | Doble Oportunidad: Frosinone o Empate (1X) | 64% | Farès Ghedjemis (Frosinone, 3.54 rem/pj · 85% prob. 1+ arco) / Mattia Zaccagni (Lazio, 2.54 rem/pj · 70% prob. 1+ arco) |
-| Serie A (Italia) | 18/12/2026 16:45 ART | Lecce (0) vs (0) Internazionale | Próximo | Doble Oportunidad: Empate o Internazionale (X2) | 68% | Konan N’Dri (Lecce, 1.53 rem/pj · 47% prob. 1+ arco) / Marcus Thuram (Inter Milan, 3.62 rem/pj · 79% prob. 1+ arco) |
-| Bundesliga (Alemania) | 18/12/2026 16:30 ART | Bayern Munich (0) vs (0) Werder Bremen | Próximo | Doble Oportunidad: Bayern Munich o Empate (1X) | 66% | Michael Olise (Bayern, 4.09 rem/pj · 88% prob. 1+ arco) / Niclas Füllkrug (Bremen, 3.69 rem/pj · 85% prob. 1+ arco) |
+| Serie A (Italia) | 18/12/2026 16:45 ART | Lecce (0) vs (0) Internazionale | Próximo | Doble Oportunidad: Lecce o Empate (1X) | 63% | Konan N’Dri (Lecce, 1.53 rem/pj · 54% prob. 1+ arco) / Marcus Thuram (Inter Milan, 3.62 rem/pj · 77% prob. 1+ arco) |
+| Bundesliga (Alemania) | 18/12/2026 16:30 ART | Bayern Munich (0) vs (0) Werder Bremen | Próximo | Doble Oportunidad: Bayern Munich o Empate (1X) | 70% | Michael Olise (Bayern, 4.09 rem/pj · 90% prob. 1+ arco) / Niclas Füllkrug (Bremen, 3.69 rem/pj · 86% prob. 1+ arco) |
 | Eredivisie (Países Bajos) | 18/12/2026 16:00 ART | Telstar (0) vs (0) Willem II | Próximo | Doble Oportunidad: Empate o Willem II (X2) | 65% | Nökkvi Thórisson (Telstar, 1.83 rem/pj · 43% prob. 1+ arco) / Devin Haen (Willem II, 2.31 rem/pj · 39% prob. 1+ arco) |
-| Liga Bélgica (Pro League) | 18/12/2026 16:45 ART | Antwerp (0) vs (0) OH Leuven | Próximo | Doble Oportunidad: Empate o OH Leuven (X2) | 64% | Michael Frey (Antwerp, 2.23 rem/pj · 48% prob. 1+ arco) / Emmanuel Addai (OH Leuven, 3.83 rem/pj · 58% prob. 1+ arco) |
+| Liga Bélgica (Pro League) | 18/12/2026 16:45 ART | Antwerp (0) vs (0) OH Leuven | Próximo | Doble Oportunidad: Antwerp o Empate (1X) | 69% | Michael Frey (Antwerp, 2.23 rem/pj · 54% prob. 1+ arco) / Emmanuel Addai (OH Leuven, 3.83 rem/pj · 55% prob. 1+ arco) |
