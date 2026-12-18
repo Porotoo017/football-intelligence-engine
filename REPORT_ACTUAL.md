@@ -1,13 +1,18 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 18/12/2026 09:26 ART
-- **En vivo ahora:** 0 | **Próximos:** 41 | **Recién finalizados:** 99
-- **Equipos en BD histórica (`quant_master.db`):** 1150
-- **Partidos reales acumulados:** 811 (+0 nuevos en esta ejecución)
+- **Última ejecución:** 18/12/2026 15:44 ART
+- **En vivo ahora:** 5 | **Próximos:** 34 | **Recién finalizados:** 101
+- **Equipos en BD histórica (`quant_master.db`):** 1153
+- **Partidos reales acumulados:** 813 (+2 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 1746
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
+| Serie A (Italia) | 18/12/2026 14:30 ART | Frosinone (0) vs (3) Lazio | 55' | Doble Oportunidad: Frosinone o Empate (1X) | 64% | Farès Ghedjemis (Frosinone, 3.54 rem/pj · 85% prob. 1+ arco) / Mattia Zaccagni (Lazio, 2.54 rem/pj · 70% prob. 1+ arco) |
+| Süper Lig (Turquía) | 18/12/2026 14:00 ART | Amed SFK (3) vs (0) Goztepe | 86' | Doble Oportunidad: Amed SFK o Empate (1X) | 70% | Gift Orban (Amed SFK, 3.0 rem/pj · 78% prob. 1+ arco) / Juan (Goztepe, 2.2 rem/pj · 64% prob. 1+ arco) |
+| Süper Lig (Turquía) | 18/12/2026 14:00 ART | Kasimpasa (0) vs (0) Fenerbahce | 85' | Doble Oportunidad: Kasimpasa o Empate (1X) | 65% | Adrian Benedyczak (Kasimpasa, 3.0 rem/pj · 64% prob. 1+ arco) / Mason Greenwood (Fenerbahce, 4.21 rem/pj · 81% prob. 1+ arco) |
+| 2. Bundesliga (Alemania) | 18/12/2026 14:30 ART | 1. FC Nürnberg (1) vs (0) VfL Osnabruck | 55' | Doble Oportunidad: 1. FC Nürnberg o Empate (1X) | 68% | Julian Justvan (1. FC Nürnberg, 2.27 rem/pj · 51% prob. 1+ arco) / Robin Meißner (Osnabruck, 2.71 rem/pj · 53% prob. 1+ arco) |
+| 2. Bundesliga (Alemania) | 18/12/2026 14:30 ART | Energie Cottbus (0) vs (0) Holstein Kiel | 54' | Doble Oportunidad: Empate o Holstein Kiel (X2) | 70% | Justin Butler (Cottbus, 2.14 rem/pj · 58% prob. 1+ arco) / Phil Harres (Holstein Kiel, 3.87 rem/pj · 78% prob. 1+ arco) |
 | Primera Nacional (Argentina) | 19/12/2026 17:30 ART | Deportivo Madryn (0) vs (0) Colón (Santa Fe) | Próximo | Doble Oportunidad: Deportivo Madryn o Empate (1X) | 72% | Luis Silba (Dep. Madryn, F · 8% prob. 1+ arco) / Ignacio Lagos (Colón SF, F · 8% prob. 1+ arco) |
 | Liga Portugal (Primeira Liga) | 19/12/2026 15:00 ART | Alverca (0) vs (0) Gil Vicente | Próximo | Doble Oportunidad: Alverca o Empate (1X) | 76% | Dawda Camara (Alverca, 2.1 rem/pj · 74% prob. 1+ arco) / Murilo (Gil Vicente, 2.46 rem/pj · 37% prob. 1+ arco) |
 | Liga Portugal (Primeira Liga) | 19/12/2026 17:30 ART | Arouca (0) vs (0) Casa Pia | Próximo | Doble Oportunidad: Arouca o Empate (1X) | 68% | Barbero (Arouca, 2.07 rem/pj · 65% prob. 1+ arco) / Mohamed Salah El Boukammiri (Casa Pia, 1.3 rem/pj · 28% prob. 1+ arco) |
@@ -20,13 +25,10 @@
 | LaLiga (España) | 19/12/2026 12:15 ART | Valencia (0) vs (0) Espanyol | Próximo | Doble Oportunidad: Valencia o Empate (1X) | 73% | Arnaut Danjuma (Valencia, 1.67 rem/pj · 58% prob. 1+ arco) / Roberto Fernández (Espanyol, 2.31 rem/pj · 54% prob. 1+ arco) |
 | LaLiga (España) | 19/12/2026 14:30 ART | Osasuna (0) vs (0) Villarreal | Próximo | Doble Oportunidad: Empate o Villarreal (X2) | 74% | Ante Budimir (Osasuna, 2.62 rem/pj · 59% prob. 1+ arco) / Georges Mikautadze (Villarreal, 2.56 rem/pj · 76% prob. 1+ arco) |
 | LaLiga (España) | 19/12/2026 17:00 ART | Barcelona (0) vs (0) Real Sociedad | Próximo | Doble Oportunidad: Barcelona o Empate (1X) | 81% | Lamine Yamal (Barcelona, 5.4 rem/pj · 88% prob. 1+ arco) / Mikel Oyarzabal (Real Sociedad, 2.62 rem/pj · 66% prob. 1+ arco) |
-| Serie A (Italia) | 18/12/2026 14:30 ART | Frosinone (0) vs (0) Lazio | Próximo | Doble Oportunidad: Frosinone o Empate (1X) | 64% | Farès Ghedjemis (Frosinone, 3.54 rem/pj · 85% prob. 1+ arco) / Mattia Zaccagni (Lazio, 2.54 rem/pj · 70% prob. 1+ arco) |
 | Serie A (Italia) | 18/12/2026 16:45 ART | Lecce (0) vs (0) Internazionale | Próximo | Doble Oportunidad: Lecce o Empate (1X) | 63% | Konan N’Dri (Lecce, 1.53 rem/pj · 54% prob. 1+ arco) / Marcus Thuram (Inter Milan, 3.62 rem/pj · 77% prob. 1+ arco) |
 | Bundesliga (Alemania) | 18/12/2026 16:30 ART | Bayern Munich (0) vs (0) Werder Bremen | Próximo | Doble Oportunidad: Bayern Munich o Empate (1X) | 70% | Michael Olise (Bayern, 4.09 rem/pj · 90% prob. 1+ arco) / Niclas Füllkrug (Bremen, 3.69 rem/pj · 86% prob. 1+ arco) |
-| Eredivisie (Países Bajos) | 18/12/2026 16:00 ART | Telstar (0) vs (0) Willem II | Próximo | Doble Oportunidad: Empate o Willem II (X2) | 65% | Nökkvi Thórisson (Telstar, 1.83 rem/pj · 43% prob. 1+ arco) / Devin Haen (Willem II, 2.31 rem/pj · 39% prob. 1+ arco) |
+| Eredivisie (Países Bajos) | 18/12/2026 16:00 ART | Telstar (0) vs (0) Willem II | Próximo | Doble Oportunidad: Empate o Willem II (X2) | 65% | Rui Mendes (Telstar, 1.15 rem/pj · 34% prob. 1+ arco) / Devin Haen (Willem II, 2.31 rem/pj · 39% prob. 1+ arco) |
 | Liga Bélgica (Pro League) | 18/12/2026 16:45 ART | Antwerp (0) vs (0) OH Leuven | Próximo | Doble Oportunidad: Antwerp o Empate (1X) | 69% | Michael Frey (Antwerp, 2.23 rem/pj · 54% prob. 1+ arco) / Emmanuel Addai (OH Leuven, 3.83 rem/pj · 55% prob. 1+ arco) |
-| Süper Lig (Turquía) | 18/12/2026 14:00 ART | Amed SFK (0) vs (0) Goztepe | Próximo | Doble Oportunidad: Amed SFK o Empate (1X) | 70% | Gift Orban (Amed SFK, 3.0 rem/pj · 78% prob. 1+ arco) / Juan (Goztepe, 2.2 rem/pj · 64% prob. 1+ arco) |
-| Süper Lig (Turquía) | 18/12/2026 14:00 ART | Kasimpasa (0) vs (0) Fenerbahce | Próximo | Doble Oportunidad: Kasimpasa o Empate (1X) | 65% | Adrian Benedyczak (Kasimpasa, 3.0 rem/pj · 64% prob. 1+ arco) / Mason Greenwood (Fenerbahce, 4.21 rem/pj · 81% prob. 1+ arco) |
 | Premiership (Escocia) | 19/12/2026 12:00 ART | Dundee United (0) vs (0) Kilmarnock | Próximo | Doble Oportunidad: Empate o Kilmarnock (X2) | 66% | Lyall Cameron (Dundee Utd, 2.45 rem/pj · 62% prob. 1+ arco) / Greg Kiltie (Kilmarnock, 2.22 rem/pj · 62% prob. 1+ arco) |
 | Premiership (Escocia) | 19/12/2026 12:00 ART | Hibernian (0) vs (0) St Johnstone | Próximo | Doble Oportunidad: Hibernian o Empate (1X) | 71% | Martin Boyle (Hibernian, 1.86 rem/pj · 47% prob. 1+ arco) / Josh Fowler (St Johnstone, 1.4 rem/pj · 37% prob. 1+ arco) |
 | Premiership (Escocia) | 19/12/2026 12:00 ART | Motherwell (0) vs (0) Dundee | Próximo | Doble Oportunidad: Empate o Dundee (X2) | 64% | Alexander Lowry (Motherwell, 2.33 rem/pj · 56% prob. 1+ arco) / Ashley Hay (Dundee, 2.31 rem/pj · 48% prob. 1+ arco) |
@@ -40,6 +42,4 @@
 | LaLiga 2 (España) | 19/12/2026 14:30 ART | Burgos (0) vs (0) Girona | Próximo | Doble Oportunidad: Burgos o Empate (1X) | 68% | Alex Fores (Burgos, 2.28 rem/pj · 45% prob. 1+ arco) / Vladyslav Vanat (Girona, 1.85 rem/pj · 48% prob. 1+ arco) |
 | LaLiga 2 (España) | 19/12/2026 14:30 ART | Real Sociedad II (0) vs (0) Córdoba | Próximo | Doble Oportunidad: Real Sociedad II o Empate (1X) | 67% | Lander Astiazarán (Real Sociedad II, 3.0 rem/pj · 56% prob. 1+ arco) / Percan (Córdoba, 2.83 rem/pj · 64% prob. 1+ arco) |
 | LaLiga 2 (España) | 19/12/2026 17:00 ART | Almería (0) vs (0) Real Valladolid | Próximo | Doble Oportunidad: Almería o Empate (1X) | 71% | Miguel de la Fuente (Almería, 2.22 rem/pj · 69% prob. 1+ arco) / Tai Abed (Valladolid, 2.3 rem/pj · 58% prob. 1+ arco) |
-| Serie B (Italia) | 18/12/2026 16:30 ART | Hellas Verona (0) vs (0) Cremonese | Próximo | Doble Oportunidad: Empate o Cremonese (X2) | 64% | Daniel Mosquera (Verona, 3.54 rem/pj · 72% prob. 1+ arco) / Federico Bonazzoli (Cremonese, 3.43 rem/pj · 65% prob. 1+ arco) |
-| 2. Bundesliga (Alemania) | 18/12/2026 14:30 ART | 1. FC Nürnberg (0) vs (0) VfL Osnabruck | Próximo | Doble Oportunidad: 1. FC Nürnberg o Empate (1X) | 68% | Mohamed Alì Zoma (1. FC Nürnberg, 3.12 rem/pj · 73% prob. 1+ arco) / Robin Meißner (Osnabruck, 2.71 rem/pj · 53% prob. 1+ arco) |
-| 2. Bundesliga (Alemania) | 18/12/2026 14:30 ART | Energie Cottbus (0) vs (0) Holstein Kiel | Próximo | Doble Oportunidad: Empate o Holstein Kiel (X2) | 70% | Tolcay Cigerci (Cottbus, 3.27 rem/pj · 58% prob. 1+ arco) / Phil Harres (Holstein Kiel, 3.87 rem/pj · 78% prob. 1+ arco) |
+| Serie B (Italia) | 18/12/2026 16:30 ART | Hellas Verona (0) vs (0) Cremonese | Próximo | Doble Oportunidad: Empate o Cremonese (X2) | 64% | Daniel Mosquera (Verona, 3.54 rem/pj · 72% prob. 1+ arco) / Tommaso Berti (Cremonese, 1.18 rem/pj · 30% prob. 1+ arco) |
