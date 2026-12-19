@@ -1,9 +1,9 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 18/12/2026 20:30 ART
-- **En vivo ahora:** 0 | **Próximos:** 27 | **Recién finalizados:** 113
-- **Equipos en BD histórica (`quant_master.db`):** 1155
-- **Partidos reales acumulados:** 825 (+12 nuevos en esta ejecución)
+- **Última ejecución:** 19/12/2026 01:51 ART
+- **En vivo ahora:** 0 | **Próximos:** 25 | **Recién finalizados:** 114
+- **Equipos en BD histórica (`quant_master.db`):** 1157
+- **Partidos reales acumulados:** 827 (+2 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 1746
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
@@ -32,14 +32,14 @@
 | LaLiga 2 (España) | 19/12/2026 14:30 ART | Burgos (0) vs (0) Girona | Próximo | Doble Oportunidad: Burgos o Empate (1X) | 68% | Alex Fores (Burgos, 2.28 rem/pj · 45% prob. 1+ arco) / Vladyslav Vanat (Girona, 1.85 rem/pj · 48% prob. 1+ arco) |
 | LaLiga 2 (España) | 19/12/2026 14:30 ART | Real Sociedad II (0) vs (0) Córdoba | Próximo | Doble Oportunidad: Real Sociedad II o Empate (1X) | 67% | Lander Astiazarán (Real Sociedad II, 3.0 rem/pj · 56% prob. 1+ arco) / Percan (Córdoba, 2.83 rem/pj · 64% prob. 1+ arco) |
 | LaLiga 2 (España) | 19/12/2026 17:00 ART | Almería (0) vs (0) Real Valladolid | Próximo | Doble Oportunidad: Almería o Empate (1X) | 71% | Miguel de la Fuente (Almería, 2.22 rem/pj · 69% prob. 1+ arco) / Tai Abed (Valladolid, 2.3 rem/pj · 58% prob. 1+ arco) |
-| MLS (EE.UU.) | 18/12/2026 23:00 ART | Vancouver Whitecaps (0) vs (0) New England Revolution | Próximo | Doble Oportunidad: Vancouver Whitecaps o Empate (1X) | 70% | Brian White (Vancouver, F · 10% prob. 1+ arco) / Jack Harrison (New England, F · 8% prob. 1+ arco) |
-| Amistosos de Clubes | 18/12/2026 16:00 ART | Ypiranga (0) vs (0) Concordia | Próximo | Doble Oportunidad: Ypiranga o Empate (1X) | 67% | Henrique (Ypiranga, F · 9% prob. 1+ arco) / Jackson Igor Vieira Guilhon (Concordia, - · 8% prob. 1+ arco) |
 | Amistosos de Clubes | 18/12/2026 17:00 ART | Querétaro (0) vs (0) Puebla | Próximo | Doble Oportunidad: Querétaro o Empate (1X) | 67% | Eduardo Pérez (Queretaro, F · 9% prob. 1+ arco) / Brayan Garnica (Puebla, F · 8% prob. 1+ arco) |
 | Liga Profesional Argentina | 12/12/2026 19:00 ART | Rosario Central (0) vs (0) River Plate | Final (Pen.) | Doble Oportunidad: Empate o River Plate (X2) | 69% | Vicente Pizarro (Rosario Central, 1.75 rem/pj · 25% prob. 1+ arco) / Ángel Correa (River Plate, 4.5 rem/pj · 67% prob. 1+ arco) |
 | Amistosos Internacionales | 13/12/2026 17:30 ART | United States (4) vs (0) Jamaica | Finalizado | Doble Oportunidad: United States o Empate (1X) | 83% | Julian Hall (USA, 2.6 rem/pj · 78% prob. 1+ arco) / Nicholas Simmonds (Jamaica, 0.5 rem/pj · 20% prob. 1+ arco) |
 | UEFA Champions League | 09/12/2026 14:45 ART | Real Betis (0) vs (0) Como | Finalizado | Doble Oportunidad: Real Betis o Empate (1X) | 67% | Abde Ezzalzouli (Betis, 4.0 rem/pj · 60% prob. 1+ arco) / Nico Paz (Como, 3.83 rem/pj · 65% prob. 1+ arco) |
 | UEFA Champions League | 09/12/2026 14:45 ART | Slovan Bratislava (0) vs (3) Shakhtar Donetsk | Finalizado | Doble Oportunidad: Empate o Shakhtar Donetsk (X2) | 77% | Suleiman Camara (S Bratislava, 1.2 rem/pj · 22% prob. 1+ arco) / Alisson Santana (Shakhtar, 2.67 rem/pj · 40% prob. 1+ arco) |
 | UEFA Champions League | 09/12/2026 17:00 ART | Arsenal (2) vs (4) Real Madrid | Finalizado | Doble Oportunidad: Empate o Real Madrid (X2) | 63% | Viktor Gyökeres (Arsenal, 1.83 rem/pj · 50% prob. 1+ arco) / Kylian Mbappé (Real Madrid, 5.5 rem/pj · 91% prob. 1+ arco) |
-| UEFA Champions League | 09/12/2026 17:00 ART | Borussia Dortmund (2) vs (1) Internazionale | Finalizado | Doble Oportunidad: Borussia Dortmund o Empate (1X) | 73% | Serhou Guirassy (Dortmund, 2.83 rem/pj · 74% prob. 1+ arco) / Lautaro Martínez (Inter Milan, 5.25 rem/pj · 76% prob. 1+ arco) |
-| UEFA Champions League | 09/12/2026 17:00 ART | LASK Linz (2) vs (2) Fenerbahce | Finalizado | Doble Oportunidad: LASK Linz o Empate (1X) | 69% | Samuel Adeniran (LASK Linz, 2.2 rem/pj · 49% prob. 1+ arco) / Mason Greenwood (Fenerbahce, 3.33 rem/pj · 56% prob. 1+ arco) |
+| UEFA Champions League | 09/12/2026 17:00 ART | Borussia Dortmund (2) vs (1) Internazionale | Finalizado | Doble Oportunidad: Borussia Dortmund o Empate (1X) | 67% | Serhou Guirassy (Dortmund, 2.83 rem/pj · 74% prob. 1+ arco) / Lautaro Martínez (Inter Milan, 5.25 rem/pj · 79% prob. 1+ arco) |
+| UEFA Champions League | 09/12/2026 17:00 ART | LASK Linz (2) vs (2) Fenerbahce | Finalizado | Doble Oportunidad: LASK Linz o Empate (1X) | 71% | Samuel Adeniran (LASK Linz, 2.2 rem/pj · 47% prob. 1+ arco) / Mason Greenwood (Fenerbahce, 3.33 rem/pj · 53% prob. 1+ arco) |
 | UEFA Champions League | 09/12/2026 17:00 ART | Lens (4) vs (0) Bodo/Glimt | Finalizado | Doble Oportunidad: Lens o Empate (1X) | 75% | Florian Thauvin (Lens, 3.0 rem/pj · 78% prob. 1+ arco) / Jens Petter Hauge (Bodo/Glimt, 1.33 rem/pj · 22% prob. 1+ arco) |
+| UEFA Champions League | 09/12/2026 17:00 ART | Liverpool (1) vs (2) FC Porto | Finalizado | Doble Oportunidad: Liverpool o Empate (1X) | 64% | Bradley Barcola (Liverpool, 2.67 rem/pj · 64% prob. 1+ arco) / Samu Aghehowa (FC Porto, 1.4 rem/pj · 41% prob. 1+ arco) |
+| UEFA Champions League | 09/12/2026 17:00 ART | PSV Eindhoven (1) vs (1) Atlético Madrid | Finalizado | Doble Oportunidad: PSV Eindhoven o Empate (1X) | 69% | Ruben Van Bommel (PSV, 2.0 rem/pj · 45% prob. 1+ arco) / Julián Álvarez (Atlético, 2.33 rem/pj · 61% prob. 1+ arco) |
