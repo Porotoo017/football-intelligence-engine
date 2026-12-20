@@ -1,9 +1,9 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 19/12/2026 21:40 ART
+- **Última ejecución:** 20/12/2026 04:51 ART
 - **En vivo ahora:** 0 | **Próximos:** 2 | **Recién finalizados:** 161
 - **Equipos en BD histórica (`quant_master.db`):** 1166
-- **Partidos reales acumulados:** 898 (+13 nuevos en esta ejecución)
+- **Partidos reales acumulados:** 899 (+1 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 1758
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
@@ -11,12 +11,12 @@
 | Amistosos de Clubes | 19/12/2026 15:00 ART | Democrata SL (0) vs (0) América Mineiro | Próximo | Doble Oportunidad: Democrata SL o Empate (1X) | 67% | Fabrício Dos Santos Messias (Democrata SL, F · 9% prob. 1+ arco) / Willian (América-MG, F · 8% prob. 1+ arco) |
 | Amistosos de Clubes | 19/12/2026 15:30 ART | Botafogo PB (0) vs (0) Atlético Pernambucano | Próximo | Doble Oportunidad: Empate o Atlético Pernambucano (X2) | 71% | Eduardo Hatamoto (Botafogo PB, F · 8% prob. 1+ arco) |
 | Liga Profesional Argentina | 12/12/2026 19:00 ART | Rosario Central (0) vs (0) River Plate | Final (Pen.) | Doble Oportunidad: Empate o River Plate (X2) | 69% | Vicente Pizarro (Rosario Central, 1.75 rem/pj · 25% prob. 1+ arco) / Ángel Correa (River Plate, 4.5 rem/pj · 67% prob. 1+ arco) |
-| Primera Nacional (Argentina) | 19/12/2026 17:30 ART | Deportivo Madryn (3) vs (2) Colón (Santa Fe) | Finalizado | Doble Oportunidad: Deportivo Madryn o Empate (1X) | 72% | Luis Silba (Dep. Madryn, CF-R · 8% prob. 1+ arco) / Ignacio Lagos (Colón SF, LM · 8% prob. 1+ arco) |
-| Amistosos Internacionales | 13/12/2026 17:30 ART | United States (4) vs (0) Jamaica | Finalizado | Doble Oportunidad: United States o Empate (1X) | 83% | Julian Hall (USA, 2.6 rem/pj · 78% prob. 1+ arco) / Nicholas Simmonds (Jamaica, 0.5 rem/pj · 20% prob. 1+ arco) |
+| Primera Nacional (Argentina) | 19/12/2026 17:30 ART | Deportivo Madryn (3) vs (2) Colón (Santa Fe) | Finalizado | Doble Oportunidad: Deportivo Madryn o Empate (1X) | 73% | Luis Silba (Dep. Madryn, CF-R · 8% prob. 1+ arco) / Ignacio Lagos (Colón SF, LM · 8% prob. 1+ arco) |
+| Amistosos Internacionales | 27/12/2026 12:00 ART | Saudi Arabia (0) vs (0) Qatar | Cancelado | Doble Oportunidad: Saudi Arabia o Empate (1X) | 68% | Yusuf Abdurisag (Qatar, 0.75 rem/pj · 16% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 14:45 ART | Anderlecht (1) vs (4) TSG Hoffenheim | Finalizado | Doble Oportunidad: Anderlecht o Empate (1X) | 64% | Mihajlo Cvetkovic (Anderlecht, 2.33 rem/pj · 52% prob. 1+ arco) / Adam Hlozek (Hoffenheim, 3.8 rem/pj · 66% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 14:45 ART | Ararat-Armenia (2) vs (3) NEC Nijmegen | Finalizado | Doble Oportunidad: Empate o NEC Nijmegen (X2) | 70% | Artur Serobyan (Ararat-Armenia, 2.67 rem/pj · 46% prob. 1+ arco) / Bryan Linssen (NEC, 3.0 rem/pj · 74% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 14:45 ART | AZ Alkmaar (1) vs (0) SK Sturm Graz | Finalizado | Doble Oportunidad: AZ Alkmaar o Empate (1X) | 76% | Mexx Meerdink (AZ Alkmaar, 1.6 rem/pj · 64% prob. 1+ arco) / Oumar Diakité (Sturm Graz, 2.5 rem/pj · 45% prob. 1+ arco) |
-| UEFA Europa League | 10/12/2026 14:45 ART | Hapoel Be'er (1) vs (5) Juventus | Finalizado | Doble Oportunidad: Empate o Juventus (X2) | 76% | Forson Amankwah (Hapoel Be'er, 1.5 rem/pj · 44% prob. 1+ arco) / Randal Kolo Muani (Juventus, 2.33 rem/pj · 70% prob. 1+ arco) |
+| UEFA Europa League | 10/12/2026 14:45 ART | Hapoel Be'er (1) vs (5) Juventus | Finalizado | Doble Oportunidad: Empate o Juventus (X2) | 78% | Forson Amankwah (Hapoel Be'er, 1.5 rem/pj · 43% prob. 1+ arco) / Randal Kolo Muani (Juventus, 2.33 rem/pj · 70% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 14:45 ART | Jagiellonia Bialystok (2) vs (2) Crystal Palace | Finalizado | Doble Oportunidad: Jagiellonia Bialystok o Empate (1X) | 67% | Kajetan Szmyt (Jagiellonia , 1.33 rem/pj · 48% prob. 1+ arco) / Jørgen Strand Larsen (C Palace, 2.6 rem/pj · 39% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 14:45 ART | Marseille (1) vs (1) Celta Vigo | Finalizado | Doble Oportunidad: Marseille o Empate (1X) | 78% | Keyliane Abdallah (Marseille, 3.0 rem/pj · 40% prob. 1+ arco) / Pablo Durán (Celta Vigo, 1.8 rem/pj · 37% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 14:45 ART | NK Celje (1) vs (1) Olympiacos | Finalizado | Doble Oportunidad: NK Celje o Empate (1X) | 65% | Svit Seslar (NK Celje, 1.5 rem/pj · 50% prob. 1+ arco) / Jota Silva (Olympiacos, 5.6 rem/pj · 53% prob. 1+ arco) |
@@ -30,7 +30,7 @@
 | UEFA Europa League | 10/12/2026 17:00 ART | Levski Sofia (3) vs (3) Lillestrom | Finalizado | Doble Oportunidad: Levski Sofia o Empate (1X) | 74% | Reinaldo (Levski Sofia, 2.33 rem/pj · 57% prob. 1+ arco) / Thomas Lehne Olsen (Lillestrom, 2.4 rem/pj · 41% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 17:00 ART | Lyon (2) vs (2) Union St.-Gilloise | Finalizado | Doble Oportunidad: Empate o Union St.-Gilloise (X2) | 68% | Corentin Tolisso (Lyon, 2.33 rem/pj · 62% prob. 1+ arco) / Guilherme Smith (Union SG, 2.83 rem/pj · 64% prob. 1+ arco) |
 | UEFA Europa League | 10/12/2026 17:00 ART | RB Salzburg (1) vs (0) Sparta Prague | Finalizado | Doble Oportunidad: RB Salzburg o Empate (1X) | 79% | Bartosz Mazurek (RB Salzburg, 1.83 rem/pj · 64% prob. 1+ arco) / Patrik Vydra (Sparta, 4.0 rem/pj · 56% prob. 1+ arco) |
-| UEFA Europa League | 10/12/2026 17:00 ART | Real Sociedad (3) vs (2) Torreense | Finalizado | Doble Oportunidad: Real Sociedad o Empate (1X) | 68% | Gonçalo Guedes (Real Sociedad, 2.17 rem/pj · 64% prob. 1+ arco) / Jorge Aguirre (Torreense, 1.0 rem/pj · 43% prob. 1+ arco) |
+| UEFA Europa League | 10/12/2026 17:00 ART | Real Sociedad (3) vs (2) Torreense | Finalizado | Doble Oportunidad: Real Sociedad o Empate (1X) | 64% | Gonçalo Guedes (Real Sociedad, 2.17 rem/pj · 60% prob. 1+ arco) / Jorge Aguirre (Torreense, 1.0 rem/pj · 44% prob. 1+ arco) |
 | UEFA Conference League | 17/12/2026 17:00 ART | Ajax Amsterdam (1) vs (2) Getafe | Finalizado | Doble Oportunidad: Ajax Amsterdam o Empate (1X) | 79% | Tolu Arokodare (Ajax, 3.0 rem/pj · 62% prob. 1+ arco) / Ivan Azón (Getafe, 4.75 rem/pj · 79% prob. 1+ arco) |
 | UEFA Conference League | 17/12/2026 17:00 ART | AS Monaco (6) vs (0) Lincoln Red Imps | Finalizado | Doble Oportunidad: AS Monaco o Empate (1X) | 87% | Folarin Balogun (Monaco, 3.25 rem/pj · 68% prob. 1+ arco) / Alejandro Mula (Red Imps, 1.0 rem/pj · 22% prob. 1+ arco) |
 | UEFA Conference League | 17/12/2026 17:00 ART | Atalanta (4) vs (0) Mjällby AIF | Finalizado | Doble Oportunidad: Atalanta o Empate (1X) | 88% | Gianluca Scamacca (Atalanta, 3.5 rem/pj · 70% prob. 1+ arco) / Jeppe Kjaer Jensen (Mjällby, 2.8 rem/pj · 44% prob. 1+ arco) |
