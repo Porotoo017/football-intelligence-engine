@@ -1,33 +1,33 @@
 {
-  "lastUpdated": "20/12/2026 16:20 ART",
+  "lastUpdated": "20/12/2026 16:54 ART",
   "dbStats": {
     "teamsInXgCache": 1167,
     "seasonHistoryRows": 1672,
-    "liveMatchesLogged": 934,
-    "newMatchesIngestedThisRun": 1,
+    "liveMatchesLogged": 939,
+    "newMatchesIngestedThisRun": 5,
     "teamRostersCached": 1762
   },
   "calibration": {
     "model": "Dixon-Coles + Elo + SoT-xG v6.6 (sin cup-bias)",
     "methodology": "Walk-forward cronológico sin fuga de datos",
-    "sampleSize": 934,
-    "sotMatches": 202,
-    "logLoss": 1.0466,
-    "brier1x2": 0.6295,
-    "brierOver25": 0.2443,
-    "acc1x2": 47.4,
-    "accDoubleChance": 73.1,
-    "accBestPick": 79.8,
-    "accOver25": 57.0,
-    "accBtts": 55.4,
+    "sampleSize": 939,
+    "sotMatches": 206,
+    "logLoss": 1.0463,
+    "brier1x2": 0.6294,
+    "brierOver25": 0.2445,
+    "acc1x2": 47.5,
+    "accDoubleChance": 73.3,
+    "accBestPick": 79.6,
+    "accOver25": 56.8,
+    "accBtts": 55.2,
     "avgHomeGoals": 1.71,
-    "avgAwayGoals": 1.36,
+    "avgAwayGoals": 1.35,
     "recent450": {
       "sampleSize": 450,
-      "logLoss": 1.0533,
-      "acc1x2": 44.9,
+      "logLoss": 1.05,
+      "acc1x2": 45.6,
       "accDoubleChance": 72.2,
-      "accBestPick": 80.4
+      "accBestPick": 80.0
     },
     "confidenceBuckets": {
       "alta": {
@@ -36,20 +36,20 @@
         "rate": 84.1
       },
       "media": {
-        "hits": 374,
-        "total": 505,
-        "rate": 74.1
+        "hits": 378,
+        "total": 509,
+        "rate": 74.3
       },
       "ajustada": {
-        "hits": 235,
-        "total": 341,
-        "rate": 68.9
+        "hits": 236,
+        "total": 342,
+        "rate": 69.0
       }
     },
     "baselineComparison": {
       "v53LogLoss": 1.1203,
       "v60LogLoss": 1.0655,
-      "v65LogLoss": 1.0466,
+      "v65LogLoss": 1.0463,
       "v60Acc1x2": 44.7,
       "v60AccDC": 70.4,
       "v60AccBest": 75.9
@@ -63,6 +63,51 @@
       "home": "Sporting Gijón",
       "away": "Leganés",
       "score": "3 - 0",
+      "corners": "- / -"
+    },
+    {
+      "event_id": "401882766",
+      "league": "LaLiga (España)",
+      "date": "20/12/2026 14:30 ART",
+      "home": "Alavés",
+      "away": "Elche",
+      "score": "2 - 0",
+      "corners": "6.0 / 1.0"
+    },
+    {
+      "event_id": "401882761",
+      "league": "LaLiga (España)",
+      "date": "20/12/2026 14:30 ART",
+      "home": "Getafe",
+      "away": "Levante",
+      "score": "1 - 0",
+      "corners": "4.0 / 2.0"
+    },
+    {
+      "event_id": "401878908",
+      "league": "Liga Bélgica (Pro League)",
+      "date": "20/12/2026 14:30 ART",
+      "home": "Union St.-Gilloise",
+      "away": "Club Brugge",
+      "score": "2 - 2",
+      "corners": "7.0 / 2.0"
+    },
+    {
+      "event_id": "401896707",
+      "league": "Super League (Grecia)",
+      "date": "20/12/2026 14:30 ART",
+      "home": "Aris",
+      "away": "AEK Athens",
+      "score": "0 - 0",
+      "corners": "5.0 / 8.0"
+    },
+    {
+      "event_id": "401883085",
+      "league": "LaLiga 2 (España)",
+      "date": "20/12/2026 14:30 ART",
+      "home": "FC Andorra",
+      "away": "Cádiz",
+      "score": "1 - 0",
       "corners": "- / -"
     },
     {
@@ -550,51 +595,6 @@
       "away": "Tottenham Hotspur",
       "score": "2 - 1",
       "corners": "7.0 / 5.0"
-    },
-    {
-      "event_id": "401882760",
-      "league": "LaLiga (España)",
-      "date": "19/12/2026 14:30 ART",
-      "home": "Osasuna",
-      "away": "Villarreal",
-      "score": "1 - 3",
-      "corners": "3.0 / 5.0"
-    },
-    {
-      "event_id": "401884699",
-      "league": "Bundesliga (Alemania)",
-      "date": "19/12/2026 14:30 ART",
-      "home": "RB Leipzig",
-      "away": "Borussia Dortmund",
-      "score": "2 - 0",
-      "corners": "7.0 / 3.0"
-    },
-    {
-      "event_id": "401896708",
-      "league": "Super League (Grecia)",
-      "date": "19/12/2026 14:30 ART",
-      "home": "Asteras Tripoli",
-      "away": "PAOK",
-      "score": "1 - 2",
-      "corners": "- / -"
-    },
-    {
-      "event_id": "401883084",
-      "league": "LaLiga 2 (España)",
-      "date": "19/12/2026 14:30 ART",
-      "home": "Burgos",
-      "away": "Girona",
-      "score": "3 - 1",
-      "corners": "- / -"
-    },
-    {
-      "event_id": "401882285",
-      "league": "LaLiga 2 (España)",
-      "date": "19/12/2026 14:30 ART",
-      "home": "Real Sociedad II",
-      "away": "Córdoba",
-      "score": "2 - 2",
-      "corners": "- / -"
     }
   ],
   "rosters": [
@@ -9217,7 +9217,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "17",
@@ -9655,7 +9655,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "18",
@@ -16733,7 +16733,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "10151",
@@ -17506,7 +17506,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "11978",
@@ -145211,7 +145211,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "349",
@@ -145647,7 +145647,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "441",
@@ -147376,7 +147376,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "1895",
@@ -147786,7 +147786,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "85",
@@ -149962,7 +149962,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "13083",
@@ -151264,7 +151264,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "490",
@@ -151659,7 +151659,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "987",
@@ -152069,7 +152069,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "167",
@@ -152505,7 +152505,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "176",
@@ -154221,7 +154221,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "435",
@@ -155527,7 +155527,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "3746",
@@ -156397,7 +156397,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "169",
@@ -157243,7 +157243,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "21615",
@@ -157677,7 +157677,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "7911",
@@ -158536,7 +158536,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "11706",
@@ -158918,7 +158918,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "7853",
@@ -159354,7 +159354,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "139",
@@ -159790,7 +159790,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "174",
@@ -160226,7 +160226,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "105",
@@ -160662,7 +160662,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "20710",
@@ -161096,7 +161096,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "2994",
@@ -161532,7 +161532,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "331",
@@ -161968,7 +161968,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "10834",
@@ -162350,7 +162350,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "21943",
@@ -162732,7 +162732,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "909",
@@ -163142,7 +163142,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "7672",
@@ -163578,7 +163578,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "572",
@@ -164001,7 +164001,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "3101",
@@ -164424,7 +164424,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "3024",
@@ -164860,7 +164860,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "152",
@@ -165270,7 +165270,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "2922",
@@ -165706,7 +165706,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "489",
@@ -166140,7 +166140,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "262",
@@ -166576,7 +166576,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "20025",
@@ -167010,7 +167010,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "20703",
@@ -167431,7 +167431,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "7922",
@@ -167865,7 +167865,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "3611",
@@ -168301,7 +168301,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "2528",
@@ -168683,7 +168683,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "20028",
@@ -169093,7 +169093,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "8169",
@@ -169529,7 +169529,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "17856",
@@ -169872,7 +169872,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "20301",
@@ -170308,7 +170308,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "22281",
@@ -170742,7 +170742,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "443",
@@ -171178,7 +171178,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "2290",
@@ -171586,7 +171586,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "19246",
@@ -172020,7 +172020,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "126",
@@ -172404,7 +172404,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "936",
@@ -172788,7 +172788,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "620",
@@ -173211,7 +173211,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "997",
@@ -173647,7 +173647,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "8089",
@@ -174019,7 +174019,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "19973",
@@ -174401,7 +174401,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "131643",
@@ -174757,7 +174757,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "20091",
@@ -175191,7 +175191,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "20103",
@@ -175625,7 +175625,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "20830",
@@ -176033,7 +176033,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "21124",
@@ -176467,7 +176467,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "19970",
@@ -176849,7 +176849,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "21127",
@@ -177283,7 +177283,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "131635",
@@ -177652,7 +177652,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "20092",
@@ -178047,7 +178047,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "19257",
@@ -178481,7 +178481,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "131423",
@@ -178863,7 +178863,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "19256",
@@ -179284,7 +179284,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "21640",
@@ -179679,7 +179679,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "19258",
@@ -180113,7 +180113,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "21128",
@@ -180547,7 +180547,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "21685",
@@ -180916,7 +180916,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "20835",
@@ -181311,7 +181311,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "21607",
@@ -181676,7 +181676,7 @@
       "stadium": "Stade du 5 Juillet",
       "stadiumCity": "Algiers",
       "players": [],
-      "updatedAt": "2026-12-20 19:20:56"
+      "updatedAt": "2026-12-20 19:54:48"
     },
     {
       "teamId": "21613",
@@ -183891,7 +183891,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "13310",
@@ -187364,7 +187364,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "12698",
@@ -189357,7 +189357,7 @@
       "stadium": "Laugardalsvöllur",
       "stadiumCity": "Reykjavik",
       "players": [],
-      "updatedAt": "2026-12-20 19:20:56"
+      "updatedAt": "2026-12-20 19:54:48"
     },
     {
       "teamId": "18227",
@@ -190881,7 +190881,7 @@
       "stadium": "Yongchuang Sports Center",
       "stadiumCity": "Chongqing",
       "players": [],
-      "updatedAt": "2026-12-20 19:20:56"
+      "updatedAt": "2026-12-20 19:54:48"
     },
     {
       "teamId": "22239",
@@ -191128,22 +191128,9 @@
           "goalAssists": 0
         },
         {
-          "id": "346675",
-          "number": "4",
-          "position": "CD-L",
-          "name": "Rafael Fernandes",
-          "starter": true,
-          "inMatchSquad": true,
-          "appearances": 7,
-          "totalShots": 2,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
           "id": "274283",
           "number": "44",
-          "position": "CD-R",
+          "position": "CD-L",
           "name": "Romain Correia",
           "starter": true,
           "inMatchSquad": true,
@@ -191151,6 +191138,19 @@
           "totalShots": 11,
           "shotsOnTarget": 1,
           "totalGoals": 1,
+          "goalAssists": 0
+        },
+        {
+          "id": "346675",
+          "number": "4",
+          "position": "CD-R",
+          "name": "Rafael Fernandes",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 7,
+          "totalShots": 2,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
           "goalAssists": 0
         },
         {
@@ -191479,7 +191479,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "2812",
@@ -191496,7 +191496,7 @@
       "stadium": "Estadio Victoria",
       "stadiumCity": "Aguascalientes",
       "players": [],
-      "updatedAt": "2026-12-20 19:20:56"
+      "updatedAt": "2026-12-20 19:54:48"
     },
     {
       "teamId": "3696",
@@ -191930,7 +191930,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "18221",
@@ -193456,7 +193456,7 @@
       "stadium": "",
       "stadiumCity": "",
       "players": [],
-      "updatedAt": "2026-12-20 19:20:56"
+      "updatedAt": "2026-12-20 19:54:48"
     },
     {
       "teamId": "2762",
@@ -195470,166 +195470,14 @@
       "stadiumCity": "Ponta Delgada",
       "players": [
         {
-          "id": "215726",
-          "number": "9",
-          "position": "F",
-          "name": "Gonçalo Paciência",
+          "id": "236200",
+          "number": "1",
+          "position": "G",
+          "name": "Lucas França",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 12,
-          "totalShots": 29,
-          "shotsOnTarget": 11,
-          "totalGoals": 5,
-          "goalAssists": 1
-        },
-        {
-          "id": "298067",
-          "number": "70",
-          "position": "F",
-          "name": "Vinícius Lopes",
-          "appearances": 14,
-          "totalShots": 23,
-          "shotsOnTarget": 6,
-          "totalGoals": 2,
-          "goalAssists": 1
-        },
-        {
-          "id": "338644",
-          "number": "10",
-          "position": "F",
-          "name": "Brenner",
-          "appearances": 12,
-          "totalShots": 22,
-          "shotsOnTarget": 6,
-          "totalGoals": 3,
-          "goalAssists": 0
-        },
-        {
-          "id": "334366",
-          "number": "20",
-          "position": "M",
-          "name": "Tiago Ribeiro",
-          "appearances": 10,
-          "totalShots": 15,
-          "shotsOnTarget": 5,
-          "totalGoals": 2,
-          "goalAssists": 0
-        },
-        {
-          "id": "374766",
-          "number": "7",
-          "position": "F",
-          "name": "Fernando",
-          "appearances": 12,
-          "totalShots": 14,
-          "shotsOnTarget": 5,
-          "totalGoals": 2,
-          "goalAssists": 0
-        },
-        {
-          "id": "382869",
-          "number": "99",
-          "position": "F",
-          "name": "Sorriso",
-          "appearances": 11,
-          "totalShots": 12,
-          "shotsOnTarget": 3,
-          "totalGoals": 0,
-          "goalAssists": 1
-        },
-        {
-          "id": "141692",
-          "number": "4",
-          "position": "D",
-          "name": "Pedro Pacheco",
-          "appearances": 13,
-          "totalShots": 8,
-          "shotsOnTarget": 3,
-          "totalGoals": 0,
-          "goalAssists": 1
-        },
-        {
-          "id": "271772",
-          "number": "42",
-          "position": "D",
-          "name": "Lucas Soares",
-          "appearances": 10,
-          "totalShots": 6,
-          "shotsOnTarget": 3,
-          "totalGoals": 0,
-          "goalAssists": 1
-        },
-        {
-          "id": "318190",
-          "number": "41",
-          "position": "M",
-          "name": "Daniel Borges",
-          "appearances": 12,
-          "totalShots": 6,
-          "shotsOnTarget": 2,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "357900",
-          "number": "73",
-          "position": "F",
-          "name": "Leo Jacó",
-          "appearances": 6,
-          "totalShots": 3,
-          "shotsOnTarget": 2,
-          "totalGoals": 1,
-          "goalAssists": 0
-        },
-        {
-          "id": "403567",
-          "number": "8",
-          "position": "M",
-          "name": "Djé",
-          "appearances": 13,
-          "totalShots": 15,
-          "shotsOnTarget": 1,
-          "totalGoals": 1,
-          "goalAssists": 3
-        },
-        {
-          "id": "256866",
-          "number": "5",
-          "position": "D",
-          "name": "Guilherme Romão",
-          "appearances": 13,
-          "totalShots": 9,
-          "shotsOnTarget": 1,
-          "totalGoals": 0,
-          "goalAssists": 1
-        },
-        {
-          "id": "290439",
-          "number": "11",
-          "position": "F",
-          "name": "Welinton Torrão",
-          "appearances": 11,
-          "totalShots": 4,
-          "shotsOnTarget": 1,
-          "totalGoals": 1,
-          "goalAssists": 1
-        },
-        {
-          "id": "364653",
-          "number": "17",
-          "position": "M",
-          "name": "João Gonçalves",
-          "appearances": 9,
-          "totalShots": 4,
-          "shotsOnTarget": 1,
-          "totalGoals": 1,
-          "goalAssists": 1
-        },
-        {
-          "id": "306663",
-          "number": "6",
-          "position": "M",
-          "name": "Pedro Ferreira",
-          "appearances": 12,
-          "totalShots": 7,
+          "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
           "goalAssists": 0
@@ -195637,8 +195485,10 @@
         {
           "id": "3100806",
           "number": "21",
-          "position": "D",
+          "position": "CD-L",
           "name": "Emanuel Moreira",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 12,
           "totalShots": 3,
           "shotsOnTarget": 0,
@@ -195648,8 +195498,10 @@
         {
           "id": "383095",
           "number": "3",
-          "position": "D",
+          "position": "CD-R",
           "name": "Henrique Silva",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 6,
           "totalShots": 2,
           "shotsOnTarget": 0,
@@ -195657,21 +195509,25 @@
           "goalAssists": 0
         },
         {
-          "id": "380102",
-          "number": "22",
-          "position": "M",
-          "name": "Vitinho",
-          "appearances": 5,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
+          "id": "256866",
+          "number": "5",
+          "position": "LB",
+          "name": "Guilherme Romão",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 13,
+          "totalShots": 9,
+          "shotsOnTarget": 1,
           "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 1
         },
         {
           "id": "412880",
           "number": "80",
-          "position": "F",
+          "position": "RB",
           "name": "Tiago Duarte",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 3,
           "totalShots": 0,
           "shotsOnTarget": 0,
@@ -195679,11 +195535,104 @@
           "goalAssists": 0
         },
         {
-          "id": "365815",
-          "number": "85",
+          "id": "364653",
+          "number": "17",
+          "position": "AM",
+          "name": "João Gonçalves",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 9,
+          "totalShots": 4,
+          "shotsOnTarget": 1,
+          "totalGoals": 1,
+          "goalAssists": 1
+        },
+        {
+          "id": "306663",
+          "number": "6",
+          "position": "LM",
+          "name": "Pedro Ferreira",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 12,
+          "totalShots": 7,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "403567",
+          "number": "8",
+          "position": "RM",
+          "name": "Djé",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 13,
+          "totalShots": 15,
+          "shotsOnTarget": 1,
+          "totalGoals": 1,
+          "goalAssists": 3
+        },
+        {
+          "id": "215726",
+          "number": "9",
+          "position": "F",
+          "name": "Gonçalo Paciência",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 12,
+          "totalShots": 29,
+          "shotsOnTarget": 11,
+          "totalGoals": 5,
+          "goalAssists": 1
+        },
+        {
+          "id": "382869",
+          "number": "99",
+          "position": "AM-L",
+          "name": "Sorriso",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 11,
+          "totalShots": 12,
+          "shotsOnTarget": 3,
+          "totalGoals": 0,
+          "goalAssists": 1
+        },
+        {
+          "id": "338644",
+          "number": "10",
+          "position": "AM-R",
+          "name": "Brenner",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 12,
+          "totalShots": 22,
+          "shotsOnTarget": 6,
+          "totalGoals": 3,
+          "goalAssists": 0
+        },
+        {
+          "id": "374766",
+          "number": "7",
+          "position": "F",
+          "name": "Fernando",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 12,
+          "totalShots": 14,
+          "shotsOnTarget": 5,
+          "totalGoals": 2,
+          "goalAssists": 0
+        },
+        {
+          "id": "5336519",
+          "number": "98",
           "position": "D",
-          "name": "Kamika",
-          "appearances": 2,
+          "name": "Edgar Antunes",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 0,
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
@@ -195694,6 +195643,8 @@
           "number": "19",
           "position": "D",
           "name": "Ythallo",
+          "starter": false,
+          "inMatchSquad": true,
           "appearances": 1,
           "totalShots": 0,
           "shotsOnTarget": 0,
@@ -195705,6 +195656,8 @@
           "number": "25",
           "position": "M",
           "name": "Frederico Silva",
+          "starter": false,
+          "inMatchSquad": true,
           "appearances": 1,
           "totalShots": 0,
           "shotsOnTarget": 0,
@@ -195712,69 +195665,68 @@
           "goalAssists": 0
         },
         {
-          "id": "3105950",
-          "number": "18",
-          "position": "F",
-          "name": "Afonso Duarte",
-          "appearances": 1,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "314863",
-          "number": "32",
+          "id": "365815",
+          "number": "85",
           "position": "D",
-          "name": "MT",
-          "appearances": 0,
+          "name": "Kamika",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 2,
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
           "goalAssists": 0
         },
         {
-          "id": "5334916",
-          "number": "96",
-          "position": "D",
-          "name": "Rodrigo Tomás Dias",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "5336519",
-          "number": "98",
-          "position": "D",
-          "name": "Edgar Antunes",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "3135320",
-          "number": "81",
+          "id": "334366",
+          "number": "20",
           "position": "M",
-          "name": "Doqué Seydou Fofana",
-          "appearances": 0,
+          "name": "Tiago Ribeiro",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 10,
+          "totalShots": 15,
+          "shotsOnTarget": 5,
+          "totalGoals": 2,
+          "goalAssists": 0
+        },
+        {
+          "id": "318190",
+          "number": "41",
+          "position": "M",
+          "name": "Daniel Borges",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 12,
+          "totalShots": 6,
+          "shotsOnTarget": 2,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "380102",
+          "number": "22",
+          "position": "M",
+          "name": "Vitinho",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 5,
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
           "goalAssists": 0
         },
         {
-          "id": "236200",
-          "number": "1",
-          "position": "G",
-          "name": "Lucas França",
-          "appearances": 12,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
+          "id": "357900",
+          "number": "73",
+          "position": "F",
+          "name": "Leo Jacó",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 6,
+          "totalShots": 3,
+          "shotsOnTarget": 2,
+          "totalGoals": 1,
           "goalAssists": 0
         },
         {
@@ -195782,11 +195734,39 @@
           "number": "12",
           "position": "G",
           "name": "Neneca",
+          "starter": false,
+          "inMatchSquad": true,
           "appearances": 2,
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
           "goalAssists": 0
+        },
+        {
+          "id": "298067",
+          "number": "70",
+          "position": "F",
+          "name": "Vinícius Lopes",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 14,
+          "totalShots": 23,
+          "shotsOnTarget": 6,
+          "totalGoals": 2,
+          "goalAssists": 1
+        },
+        {
+          "id": "290439",
+          "number": "11",
+          "position": "F",
+          "name": "Welinton Torrão",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 11,
+          "totalShots": 4,
+          "shotsOnTarget": 1,
+          "totalGoals": 1,
+          "goalAssists": 1
         },
         {
           "id": "367634",
@@ -195797,10 +195777,90 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "141692",
+          "number": "4",
+          "position": "D",
+          "name": "Pedro Pacheco",
+          "appearances": 13,
+          "totalShots": 8,
+          "shotsOnTarget": 3,
+          "totalGoals": 0,
+          "goalAssists": 1,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "271772",
+          "number": "42",
+          "position": "D",
+          "name": "Lucas Soares",
+          "appearances": 10,
+          "totalShots": 6,
+          "shotsOnTarget": 3,
+          "totalGoals": 0,
+          "goalAssists": 1,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "314863",
+          "number": "32",
+          "position": "D",
+          "name": "MT",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "5334916",
+          "number": "96",
+          "position": "D",
+          "name": "Rodrigo Tomás Dias",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "3135320",
+          "number": "81",
+          "position": "M",
+          "name": "Doqué Seydou Fofana",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "3105950",
+          "number": "18",
+          "position": "F",
+          "name": "Afonso Duarte",
+          "appearances": 1,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "13313",
@@ -198649,131 +198709,25 @@
       "stadiumCity": "Guimarães",
       "players": [
         {
-          "id": "351586",
-          "number": "11",
-          "position": "F",
-          "name": "Gustavo da Silva",
-          "appearances": 12,
-          "totalShots": 32,
-          "shotsOnTarget": 10,
-          "totalGoals": 2,
-          "goalAssists": 1
-        },
-        {
-          "id": "252095",
-          "number": "7",
-          "position": "F",
-          "name": "Oumar Camara",
-          "appearances": 14,
-          "totalShots": 28,
-          "shotsOnTarget": 9,
-          "totalGoals": 1,
-          "goalAssists": 0
-        },
-        {
-          "id": "206714",
-          "number": "20",
-          "position": "M",
-          "name": "Samu",
-          "appearances": 14,
-          "totalShots": 27,
-          "shotsOnTarget": 8,
-          "totalGoals": 2,
-          "goalAssists": 1
-        },
-        {
-          "id": "322491",
-          "number": "24",
-          "position": "F",
-          "name": "Alioune Ndoye",
-          "appearances": 12,
-          "totalShots": 31,
-          "shotsOnTarget": 7,
-          "totalGoals": 1,
-          "goalAssists": 0
-        },
-        {
-          "id": "238907",
-          "number": "9",
-          "position": "F",
-          "name": "Arnel Jakupovic",
-          "appearances": 10,
-          "totalShots": 23,
-          "shotsOnTarget": 7,
-          "totalGoals": 2,
-          "goalAssists": 0
-        },
-        {
-          "id": "332686",
-          "number": "13",
-          "position": "D",
-          "name": "João Mendes",
+          "id": "312523",
+          "number": "48",
+          "position": "G",
+          "name": "Oliwier Zych",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 11,
-          "totalShots": 13,
-          "shotsOnTarget": 3,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
           "totalGoals": 0,
           "goalAssists": 0
-        },
-        {
-          "id": "345751",
-          "number": "8",
-          "position": "M",
-          "name": "Gonçalo Nogueira",
-          "appearances": 14,
-          "totalShots": 7,
-          "shotsOnTarget": 3,
-          "totalGoals": 2,
-          "goalAssists": 1
-        },
-        {
-          "id": "275239",
-          "number": "21",
-          "position": "D",
-          "name": "Toni Borevkovic",
-          "appearances": 8,
-          "totalShots": 6,
-          "shotsOnTarget": 3,
-          "totalGoals": 1,
-          "goalAssists": 0
-        },
-        {
-          "id": "266670",
-          "number": "10",
-          "position": "M",
-          "name": "Alan",
-          "appearances": 7,
-          "totalShots": 4,
-          "shotsOnTarget": 3,
-          "totalGoals": 1,
-          "goalAssists": 2
-        },
-        {
-          "id": "362062",
-          "number": "23",
-          "position": "D",
-          "name": "Tony Strata",
-          "appearances": 14,
-          "totalShots": 8,
-          "shotsOnTarget": 2,
-          "totalGoals": 0,
-          "goalAssists": 1
-        },
-        {
-          "id": "361500",
-          "number": "28",
-          "position": "D",
-          "name": "Thiago Balieiro",
-          "appearances": 10,
-          "totalShots": 9,
-          "shotsOnTarget": 1,
-          "totalGoals": 0,
-          "goalAssists": 1
         },
         {
           "id": "327899",
           "number": "5",
-          "position": "D",
+          "position": "CD-L",
           "name": "Ahmed Sidibé",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 8,
           "totalShots": 5,
           "shotsOnTarget": 1,
@@ -198781,65 +198735,25 @@
           "goalAssists": 0
         },
         {
-          "id": "384523",
-          "number": "29",
-          "position": "F",
-          "name": "Patrick Ouotro",
-          "appearances": 5,
-          "totalShots": 3,
-          "shotsOnTarget": 1,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "361427",
-          "number": "15",
-          "position": "D",
-          "name": "Yeimar Mosquera",
-          "appearances": 1,
-          "totalShots": 1,
-          "shotsOnTarget": 1,
-          "totalGoals": 1,
-          "goalAssists": 0
-        },
-        {
-          "id": "409828",
-          "number": "17",
-          "position": "F",
-          "name": "Miguel Nogueira",
-          "appearances": 11,
-          "totalShots": 10,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 3
-        },
-        {
-          "id": "370770",
-          "number": "6",
-          "position": "M",
-          "name": "Matija Mitrovic",
-          "appearances": 5,
+          "id": "275239",
+          "number": "21",
+          "position": "CD-R",
+          "name": "Toni Borevkovic",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 8,
           "totalShots": 6,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "332660",
-          "number": "4",
-          "position": "D",
-          "name": "Óscar Rivas",
-          "appearances": 5,
-          "totalShots": 3,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
+          "shotsOnTarget": 3,
+          "totalGoals": 1,
           "goalAssists": 0
         },
         {
           "id": "3113930",
           "number": "72",
-          "position": "D",
+          "position": "LB",
           "name": "Tomás Ferreira Rodrigues",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 3,
           "totalShots": 3,
           "shotsOnTarget": 0,
@@ -198847,10 +198761,51 @@
           "goalAssists": 0
         },
         {
+          "id": "362062",
+          "number": "23",
+          "position": "RB",
+          "name": "Tony Strata",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 14,
+          "totalShots": 8,
+          "shotsOnTarget": 2,
+          "totalGoals": 0,
+          "goalAssists": 1
+        },
+        {
+          "id": "206714",
+          "number": "20",
+          "position": "AM",
+          "name": "Samu",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 14,
+          "totalShots": 27,
+          "shotsOnTarget": 8,
+          "totalGoals": 2,
+          "goalAssists": 1
+        },
+        {
+          "id": "345751",
+          "number": "8",
+          "position": "LM",
+          "name": "Gonçalo Nogueira",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 14,
+          "totalShots": 7,
+          "shotsOnTarget": 3,
+          "totalGoals": 2,
+          "goalAssists": 1
+        },
+        {
           "id": "333208",
           "number": "44",
-          "position": "M",
+          "position": "RM",
           "name": "Lohann Doucet",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 14,
           "totalShots": 2,
           "shotsOnTarget": 0,
@@ -198858,45 +198813,66 @@
           "goalAssists": 0
         },
         {
-          "id": "304076",
-          "number": "18",
+          "id": "322491",
+          "number": "24",
           "position": "F",
-          "name": "Telmo Arcanjo",
-          "appearances": 5,
-          "totalShots": 2,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "297037",
-          "number": "16",
-          "position": "M",
-          "name": "Beni Mukendi",
+          "name": "Alioune Ndoye",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 12,
-          "totalShots": 1,
+          "totalShots": 31,
+          "shotsOnTarget": 7,
+          "totalGoals": 1,
+          "goalAssists": 0
+        },
+        {
+          "id": "252095",
+          "number": "7",
+          "position": "AM-L",
+          "name": "Oumar Camara",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 14,
+          "totalShots": 28,
+          "shotsOnTarget": 9,
+          "totalGoals": 1,
+          "goalAssists": 0
+        },
+        {
+          "id": "351586",
+          "number": "11",
+          "position": "AM-R",
+          "name": "Gustavo da Silva",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 12,
+          "totalShots": 32,
+          "shotsOnTarget": 10,
+          "totalGoals": 2,
+          "goalAssists": 1
+        },
+        {
+          "id": "341739",
+          "number": "22",
+          "position": "G",
+          "name": "Juan Castillo",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 0,
+          "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
           "goalAssists": 0
         },
         {
-          "id": "324007",
-          "number": "2",
-          "position": "D",
-          "name": "Miguel Maga",
-          "appearances": 4,
-          "totalShots": 1,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "334029",
-          "number": "19",
-          "position": "F",
-          "name": "Victor Andersson",
-          "appearances": 3,
-          "totalShots": 1,
+          "id": "410818",
+          "number": "80",
+          "position": "SUB",
+          "name": "Rica Rocha",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 0,
+          "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
           "goalAssists": 0
@@ -198906,6 +198882,8 @@
           "number": "56",
           "position": "M",
           "name": "Santi Verdi",
+          "starter": false,
+          "inMatchSquad": true,
           "appearances": 1,
           "totalShots": 0,
           "shotsOnTarget": 0,
@@ -198913,45 +198891,118 @@
           "goalAssists": 0
         },
         {
-          "id": "411099",
-          "number": "40",
+          "id": "266670",
+          "number": "10",
+          "position": "M",
+          "name": "Alan",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 7,
+          "totalShots": 4,
+          "shotsOnTarget": 3,
+          "totalGoals": 1,
+          "goalAssists": 2
+        },
+        {
+          "id": "361427",
+          "number": "15",
           "position": "D",
-          "name": "Mohammed Kebdani",
-          "appearances": 0,
-          "totalShots": 0,
+          "name": "Yeimar Mosquera",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 1,
+          "totalShots": 1,
+          "shotsOnTarget": 1,
+          "totalGoals": 1,
+          "goalAssists": 0
+        },
+        {
+          "id": "332660",
+          "number": "4",
+          "position": "D",
+          "name": "Óscar Rivas",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 5,
+          "totalShots": 3,
           "shotsOnTarget": 0,
           "totalGoals": 0,
           "goalAssists": 0
         },
         {
-          "id": "420907",
-          "number": "82",
+          "id": "324007",
+          "number": "2",
           "position": "D",
-          "name": "Francisco Dias",
-          "appearances": 0,
-          "totalShots": 0,
+          "name": "Miguel Maga",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 4,
+          "totalShots": 1,
           "shotsOnTarget": 0,
           "totalGoals": 0,
           "goalAssists": 0
         },
         {
-          "id": "355526",
-          "number": "90",
+          "id": "238907",
+          "number": "9",
           "position": "F",
-          "name": "Macedo",
-          "appearances": 0,
-          "totalShots": 0,
+          "name": "Arnel Jakupovic",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 10,
+          "totalShots": 23,
+          "shotsOnTarget": 7,
+          "totalGoals": 2,
+          "goalAssists": 0
+        },
+        {
+          "id": "409828",
+          "number": "17",
+          "position": "F",
+          "name": "Miguel Nogueira",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 11,
+          "totalShots": 10,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 3
+        },
+        {
+          "id": "361500",
+          "number": "28",
+          "position": "D",
+          "name": "Thiago Balieiro",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 10,
+          "totalShots": 9,
+          "shotsOnTarget": 1,
+          "totalGoals": 0,
+          "goalAssists": 1
+        },
+        {
+          "id": "334029",
+          "number": "19",
+          "position": "F",
+          "name": "Victor Andersson",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 3,
+          "totalShots": 1,
           "shotsOnTarget": 0,
           "totalGoals": 0,
           "goalAssists": 0
         },
         {
-          "id": "312523",
-          "number": "48",
-          "position": "G",
-          "name": "Oliwier Zych",
-          "appearances": 11,
-          "totalShots": 0,
+          "id": "304076",
+          "number": "18",
+          "position": "F",
+          "name": "Telmo Arcanjo",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 5,
+          "totalShots": 2,
           "shotsOnTarget": 0,
           "totalGoals": 0,
           "goalAssists": 0
@@ -198965,18 +199016,9 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "341739",
-          "number": "22",
-          "position": "G",
-          "name": "Juan Castillo",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         },
         {
           "id": "359933",
@@ -198987,10 +199029,103 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "332686",
+          "number": "13",
+          "position": "D",
+          "name": "João Mendes",
+          "appearances": 11,
+          "totalShots": 13,
+          "shotsOnTarget": 3,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "411099",
+          "number": "40",
+          "position": "D",
+          "name": "Mohammed Kebdani",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "420907",
+          "number": "82",
+          "position": "D",
+          "name": "Francisco Dias",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "297037",
+          "number": "16",
+          "position": "M",
+          "name": "Beni Mukendi",
+          "appearances": 12,
+          "totalShots": 1,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "370770",
+          "number": "6",
+          "position": "M",
+          "name": "Matija Mitrovic",
+          "appearances": 5,
+          "totalShots": 6,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "355526",
+          "number": "90",
+          "position": "F",
+          "name": "Macedo",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
+        },
+        {
+          "id": "384523",
+          "number": "29",
+          "position": "F",
+          "name": "Patrick Ouotro",
+          "appearances": 5,
+          "totalShots": 3,
+          "shotsOnTarget": 1,
+          "totalGoals": 0,
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "20795",
@@ -200383,7 +200518,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "370",
@@ -201620,7 +201755,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "357",
@@ -202779,7 +202914,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "367",
@@ -203608,7 +203743,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "93",
@@ -204412,7 +204547,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "3751",
@@ -204833,7 +204968,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "88",
@@ -205701,7 +205836,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "99",
@@ -206135,7 +206270,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "97",
@@ -207385,7 +207520,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "243",
@@ -208687,7 +208822,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "2925",
@@ -209121,7 +209256,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "109",
@@ -209555,7 +209690,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "4057",
@@ -210384,7 +210519,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "112",
@@ -211686,7 +211821,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "115",
@@ -212988,7 +213123,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "118",
@@ -213370,7 +213505,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "17530",
@@ -213804,7 +213939,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "598",
@@ -214212,7 +214347,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "268",
@@ -214646,7 +214781,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "125",
@@ -217476,7 +217611,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "10388",
@@ -220403,7 +220538,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "2502",
@@ -222573,7 +222708,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "2566",
@@ -223363,7 +223498,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "153",
@@ -224600,7 +224735,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "146",
@@ -225403,7 +225538,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "3736",
@@ -225837,7 +225972,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "151",
@@ -228210,7 +228345,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "7879",
@@ -229065,7 +229200,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "22269",
@@ -231384,7 +231519,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "13450",
@@ -233411,7 +233546,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "19267",
@@ -234700,7 +234835,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "996",
@@ -235134,7 +235269,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "789",
@@ -237587,7 +237722,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "132334",
@@ -238021,7 +238156,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "263",
@@ -238429,7 +238564,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "261",
@@ -241182,7 +241317,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "267",
@@ -242333,7 +242468,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "8354",
@@ -243536,7 +243671,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "132429",
@@ -243970,7 +244105,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "21969",
@@ -245133,7 +245268,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "605",
@@ -249688,6 +249823,8 @@
           "number": "1",
           "position": "G",
           "name": "Samuel Radlinger",
+          "starter": true,
+          "inMatchSquad": true,
           "appearances": 16,
           "totalShots": 0,
           "shotsOnTarget": 0,
@@ -249695,10 +249832,246 @@
           "goalAssists": 0
         },
         {
+          "id": "238909",
+          "number": "2",
+          "position": "CD",
+          "name": "Wilhelm Vorsager",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 6,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 1,
+          "goalAssists": 0
+        },
+        {
+          "id": "3106762",
+          "number": "4",
+          "position": "CD-L",
+          "name": "Jonas Feddersen",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 6,
+          "totalShots": 1,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "192532",
+          "number": "26",
+          "position": "CD-R",
+          "name": "Reinhold Ranftl",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 16,
+          "totalShots": 5,
+          "shotsOnTarget": 2,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "334214",
+          "number": "22",
+          "position": "CM-L",
+          "name": "Florian Wustinger",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 9,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 1
+        },
+        {
+          "id": "223166",
+          "number": "5",
+          "position": "CM-R",
+          "name": "Valentino Müller",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 11,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 1,
+          "goalAssists": 0
+        },
+        {
+          "id": "297270",
+          "number": "17",
+          "position": "LM",
+          "name": "Lee Tae-Seok",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 11,
+          "totalShots": 3,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 1
+        },
+        {
+          "id": "3115096",
+          "number": "27",
+          "position": "RM",
+          "name": "Bruno Jerabek",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 1,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "225580",
+          "number": "19",
+          "position": "F",
+          "name": "Johannes Eggestein",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 16,
+          "totalShots": 6,
+          "shotsOnTarget": 2,
+          "totalGoals": 5,
+          "goalAssists": 0
+        },
+        {
+          "id": "413716",
+          "number": "7",
+          "position": "CF-L",
+          "name": "Vasilije Markovic",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 14,
+          "totalShots": 4,
+          "shotsOnTarget": 1,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "274908",
+          "number": "30",
+          "position": "CF-R",
+          "name": "Manfred Fischer",
+          "starter": true,
+          "inMatchSquad": true,
+          "appearances": 16,
+          "totalShots": 4,
+          "shotsOnTarget": 2,
+          "totalGoals": 3,
+          "goalAssists": 1
+        },
+        {
+          "id": "286356",
+          "number": "46",
+          "position": "D",
+          "name": "Johannes Handl",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 11,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "421995",
+          "number": "40",
+          "position": "D",
+          "name": "Daniel Nnodim",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 9,
+          "totalShots": 1,
+          "shotsOnTarget": 1,
+          "totalGoals": 1,
+          "goalAssists": 0
+        },
+        {
+          "id": "365033",
+          "number": "21",
+          "position": "M",
+          "name": "Matteo Schablas",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 5,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "381531",
+          "number": "42",
+          "position": "F",
+          "name": "David Ewemade",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "411881",
+          "number": "70",
+          "position": "M",
+          "name": "Dominik Nisandzic",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "389436",
+          "number": "6",
+          "position": "M",
+          "name": "Philipp Maybach",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 4,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
+          "id": "310576",
+          "number": "20",
+          "position": "F",
+          "name": "Julian Hettwer",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 6,
+          "totalShots": 8,
+          "shotsOnTarget": 2,
+          "totalGoals": 2,
+          "goalAssists": 0
+        },
+        {
+          "id": "302787",
+          "number": "16",
+          "position": "M",
+          "name": "Lee Kang-hee",
+          "starter": false,
+          "inMatchSquad": true,
+          "appearances": 5,
+          "totalShots": 2,
+          "shotsOnTarget": 0,
+          "totalGoals": 1,
+          "goalAssists": 0
+        },
+        {
           "id": "259132",
           "number": "99",
           "position": "G",
           "name": "Mirko Kos",
+          "starter": false,
+          "inMatchSquad": true,
           "appearances": 0,
           "totalShots": 0,
           "shotsOnTarget": 0,
@@ -249714,7 +250087,9 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         },
         {
           "id": "3115095",
@@ -249725,7 +250100,9 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         },
         {
           "id": "142977",
@@ -249736,18 +250113,9 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 1,
-          "goalAssists": 0
-        },
-        {
-          "id": "238909",
-          "number": "2",
-          "position": "D",
-          "name": "Wilhelm Vorsager",
-          "appearances": 6,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 1,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         },
         {
           "id": "258887",
@@ -249758,29 +250126,9 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "286356",
-          "number": "46",
-          "position": "D",
-          "name": "Johannes Handl",
-          "appearances": 11,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "297270",
-          "number": "17",
-          "position": "D",
-          "name": "Lee Tae-Seok",
-          "appearances": 11,
-          "totalShots": 3,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 1
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         },
         {
           "id": "341452",
@@ -249791,29 +250139,9 @@
           "totalShots": 1,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "421995",
-          "number": "40",
-          "position": "D",
-          "name": "Daniel Nnodim",
-          "appearances": 9,
-          "totalShots": 1,
-          "shotsOnTarget": 1,
-          "totalGoals": 1,
-          "goalAssists": 0
-        },
-        {
-          "id": "3106762",
-          "number": "4",
-          "position": "D",
-          "name": "Jonas Feddersen",
-          "appearances": 6,
-          "totalShots": 1,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         },
         {
           "id": "3106763",
@@ -249824,73 +250152,9 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "192532",
-          "number": "26",
-          "position": "M",
-          "name": "Reinhold Ranftl",
-          "appearances": 16,
-          "totalShots": 5,
-          "shotsOnTarget": 2,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "223166",
-          "number": "5",
-          "position": "M",
-          "name": "Valentino Müller",
-          "appearances": 11,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 1,
-          "goalAssists": 0
-        },
-        {
-          "id": "274908",
-          "number": "30",
-          "position": "M",
-          "name": "Manfred Fischer",
-          "appearances": 16,
-          "totalShots": 4,
-          "shotsOnTarget": 2,
-          "totalGoals": 3,
-          "goalAssists": 1
-        },
-        {
-          "id": "302787",
-          "number": "16",
-          "position": "M",
-          "name": "Lee Kang-hee",
-          "appearances": 5,
-          "totalShots": 2,
-          "shotsOnTarget": 0,
-          "totalGoals": 1,
-          "goalAssists": 0
-        },
-        {
-          "id": "334214",
-          "number": "22",
-          "position": "M",
-          "name": "Florian Wustinger",
-          "appearances": 9,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 1
-        },
-        {
-          "id": "365033",
-          "number": "21",
-          "position": "M",
-          "name": "Matteo Schablas",
-          "appearances": 5,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         },
         {
           "id": "384255",
@@ -249901,40 +250165,9 @@
           "totalShots": 1,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "389436",
-          "number": "6",
-          "position": "M",
-          "name": "Philipp Maybach",
-          "appearances": 4,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "411881",
-          "number": "70",
-          "position": "M",
-          "name": "Dominik Nisandzic",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "413716",
-          "number": "7",
-          "position": "M",
-          "name": "Vasilije Markovic",
-          "appearances": 14,
-          "totalShots": 4,
-          "shotsOnTarget": 1,
-          "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         },
         {
           "id": "415456",
@@ -249945,7 +250178,9 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         },
         {
           "id": "419662",
@@ -249956,29 +250191,9 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "3115096",
-          "number": "27",
-          "position": "M",
-          "name": "Bruno Jerabek",
-          "appearances": 1,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "225580",
-          "number": "19",
-          "position": "F",
-          "name": "Johannes Eggestein",
-          "appearances": 16,
-          "totalShots": 6,
-          "shotsOnTarget": 2,
-          "totalGoals": 5,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         },
         {
           "id": "232681",
@@ -249989,7 +250204,9 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         },
         {
           "id": "266313",
@@ -250000,7 +250217,9 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         },
         {
           "id": "297064",
@@ -250011,32 +250230,12 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "303850",
-          "number": "14",
-          "position": "F",
-          "name": "Kelvin Boateng",
-          "appearances": 6,
-          "totalShots": 2,
-          "shotsOnTarget": 1,
-          "totalGoals": 2,
-          "goalAssists": 0
-        },
-        {
-          "id": "310576",
-          "number": "20",
-          "position": "F",
-          "name": "Julian Hettwer",
-          "appearances": 6,
-          "totalShots": 8,
-          "shotsOnTarget": 2,
-          "totalGoals": 2,
-          "goalAssists": 0
+          "goalAssists": 0,
+          "starter": false,
+          "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-18 12:26:25"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "21846",
@@ -250457,7 +250656,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "519",
@@ -252294,7 +252493,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "18794",
@@ -281537,7 +281736,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "11487",
@@ -285133,7 +285332,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "98",
@@ -359104,7 +359303,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "182",
@@ -359499,7 +359698,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "184",
@@ -360303,7 +360502,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "193",
@@ -361041,7 +361240,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "6077",
@@ -361423,7 +361622,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "17362",
@@ -362183,7 +362382,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "17606",
@@ -363307,7 +363506,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "4771",
@@ -363741,7 +363940,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "190",
@@ -364501,7 +364700,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "186",
@@ -365305,7 +365504,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "7318",
@@ -366268,7 +366467,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "6196",
@@ -367147,7 +367346,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-20 19:20:55"
+      "updatedAt": "2026-12-20 19:54:46"
     },
     {
       "teamId": "2927",
