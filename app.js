@@ -635,37 +635,37 @@
     const desc = document.getElementById('hero-desc');
     if (img && eye && title && desc) {
       if (state.selectedLeague === 'group:mls' || state.selectedLeague === 'usa.1') {
-        img.src = './assets/mls_spotlight.jpg?v=6.0';
+        img.src = './assets/mls_spotlight.jpg?v=6.5';
         eye.textContent = 'Major League Soccer · EE.UU.';
         title.textContent = 'MLS · Partidos, Playoffs y Conferencias';
         desc.textContent = 'Seguimiento completo de la MLS: cruces en vivo, calendario de clubes, rematadores al arco, estadios y tablas Este y Oeste.';
       } else if (state.selectedLeague === 'group:uefa' || state.selectedLeague === 'group:nat' || state.selectedLeague === 'fifa.world') {
-        img.src = './assets/tunnel_bench.jpg?v=6.0';
+        img.src = './assets/tunnel_bench.jpg?v=6.5';
         eye.textContent = state.selectedLeague === 'group:uefa' ? 'Competiciones UEFA' : 'Mundial · Eliminatorias · Amistosos';
         title.textContent = state.selectedLeague === 'group:uefa' ? 'UEFA · Champions, Europa y Conference' : 'Selecciones, Eliminatorias y Mundial';
-        desc.textContent = 'Probabilidades 1X2 por Dixon-Coles v6, alineaciones confirmadas, mercados de goles, córners y top rematadores.';
+        desc.textContent = 'Probabilidades 1X2 por Dixon-Coles + Elo v6.5, alineaciones confirmadas, mercados de goles, córners y top rematadores.';
       } else if (state.selectedLeague === 'group:arg' || (state.selectedLeague || '').startsWith('arg.')) {
-        img.src = './assets/hero_aerial.jpg?v=6.0';
+        img.src = './assets/hero_aerial.jpg?v=6.5';
         eye.textContent = 'Fútbol Argentino · LPF y Nacional B';
         title.textContent = 'Liga Profesional, Nacional B, Copa y Amistosos';
         desc.textContent = 'Horarios de Argentina (ART), peso de localía, promedios de remates al arco, tablas y planteles oficiales.';
       } else if (state.selectedLeague === 'group:conmebol' || (state.selectedLeague || '').startsWith('conmebol.')) {
-        img.src = './assets/hero_aerial.jpg?v=6.0';
+        img.src = './assets/hero_aerial.jpg?v=6.5';
         eye.textContent = 'CONMEBOL Sudamérica';
         title.textContent = 'Copa Libertadores, Sudamericana y Recopa';
         desc.textContent = 'Cruces continentales en vivo, tablas de grupos, modelos de goles y rematadores clave.';
       } else if (state.selectedLeague === 'group:euro_dom' || state.selectedLeague === 'por.1') {
-        img.src = './assets/tunnel_bench.jpg?v=6.0';
+        img.src = './assets/tunnel_bench.jpg?v=6.5';
         eye.textContent = 'Europa Completa y Liga Portuguesa';
         title.textContent = 'Portugal, Premier, LaLiga, Serie A, Bundesliga y más';
         desc.textContent = 'Todas las ligas europeas de primera y segunda división con probabilidades 1X2, xG y planteles.';
       } else if (state.selectedLeague === 'group:latam') {
-        img.src = './assets/hero_aerial.jpg?v=6.0';
+        img.src = './assets/hero_aerial.jpg?v=6.5';
         eye.textContent = 'Latinoamérica y Brasileirão';
         title.textContent = 'Brasileirão, México, Colombia, Uruguay, Chile y toda América';
         desc.textContent = 'Toda la actividad latinoamericana con tablas actualizadas, cuotas y rematadores al arco.';
       } else {
-        img.src = './assets/hero_aerial.jpg?v=6.0';
+        img.src = './assets/hero_aerial.jpg?v=6.5';
         eye.textContent = 'Cobertura Global en Vivo';
         title.textContent = 'Fútbol Argentino, Copas y Ligas del Mundo';
         desc.textContent = 'Liga Profesional, Nacional B, Copa Argentina, Libertadores, Sudamericana, Ligas de Europa, Portugal, UEFA, Brasileirão, Latinoamérica, MLS, Eliminatorias y Mundial.';
@@ -1037,9 +1037,16 @@
     if (sToday) sToday.textContent = String(sc.today);
     if (sUp) sUp.textContent = String(sc.upcoming);
     if (sFin) sFin.textContent = String(sc.finished);
-    if (sAcc && state.calibration && state.calibration.accDoubleChance != null) {
-      sAcc.textContent = `${state.calibration.accDoubleChance}%`;
-      if (sAccLbl) sAccLbl.textContent = `Doble Op. (${state.calibration.sampleSize} pj)`;
+    if (sAcc && state.calibration) {
+      const val = state.calibration.recent450 && state.calibration.recent450.accBestPick != null
+        ? state.calibration.recent450.accBestPick
+        : (state.calibration.accBestPick != null ? state.calibration.accBestPick : state.calibration.accDoubleChance);
+      sAcc.textContent = `${val}%`;
+      if (sAccLbl) {
+        sAccLbl.textContent = state.calibration.recent450
+          ? `Mejor Pick (últ. ${state.calibration.recent450.sampleSize} pj)`
+          : `Mejor Pick (${state.calibration.sampleSize} pj)`;
+      }
     }
 
     const statuses = [
@@ -1137,8 +1144,13 @@
       ? `<div class="mr-scorebox${isLive ? ' is-live' : ''}">${escHtml(m.homeScore)}–${escHtml(m.awayScore)}</div>`
       : `<div class="mr-scorebox is-sched">${isPost ? 'POST' : escHtml(m.likelyScore || mk.likelyScore || 'vs')}</div>`;
 
-    const pickShort = m.pickShort || (mk.prob1X >= mk.probX2 ? '1X' : 'X2');
-    const probText = escHtml(m.probability || `${Math.round(Math.max(mk.prob1X, mk.probX2) * 100)}%`);
+    const bp = m.bestPick;
+    const pickShort = bp && bp.code ? bp.code : (m.pickShort || (mk.prob1X >= mk.probX2 ? '1X' : 'X2'));
+    const probText = bp && bp.prob != null
+      ? `${Math.round(bp.prob * 100)}%`
+      : escHtml(m.probability || `${Math.round(Math.max(mk.prob1X, mk.probX2) * 100)}%`);
+    const pickOdds = bp && bp.odds != null ? bp.odds : (m.odds || '-');
+    const effOutcome = bp && bp.outcome ? bp.outcome : m.pickOutcome;
     const tier = m.confidenceTier || 'Media';
     const tierCls = tier === 'Alta' ? 'tier-alta' : (tier === 'Ajustada' ? 'tier-ajustada' : 'tier-media');
 
@@ -1146,9 +1158,9 @@
     const lamA = (m.xgModel && m.xgModel.lambdaAway != null) ? Number(m.xgModel.lambdaAway).toFixed(2) : '-';
 
     let outcomeHtml = '';
-    if (isFin && m.pickOutcome === 'hit') {
+    if (isFin && effOutcome === 'hit') {
       outcomeHtml = '<span class="mr-outcome-hit">✓ Acierto</span>';
-    } else if (isFin && m.pickOutcome === 'miss') {
+    } else if (isFin && effOutcome === 'miss') {
       outcomeHtml = '<span class="mr-outcome-miss">× Fallo</span>';
     } else if (m.oddsEdge && m.oddsEdge.hasValue) {
       outcomeHtml = `<span class="mr-ev">EV +${m.oddsEdge.edgePct}%</span>`;
@@ -1176,11 +1188,11 @@
         </div>
         <div class="mr-pick">
           <div class="mr-pick-main"><span>${escHtml(pickShort)}</span> <span class="mono" style="color:var(--cobalt);">${probText}</span></div>
-          <div class="mr-pick-sub">${outcomeHtml} · c.${escHtml(m.odds || '-')}</div>
+          <div class="mr-pick-sub">${outcomeHtml} · c.${escHtml(pickOdds)}</div>
         </div>
         <div class="mr-xg">
           <span class="mr-xg-val">xG ${lamH}–${lamA}</span>
-          <span class="mr-conf ${tierCls}">${escHtml(tier)}</span>
+          <span class="mr-conf ${tierCls}">${m.elo ? `Elo ${m.elo.diff >= 0 ? '+' : ''}${Math.round(m.elo.diff)}` : escHtml(tier)}</span>
         </div>
         <div class="mr-actions">
           <button class="mr-add-btn${inParlay ? ' in-parlay' : ''}" data-add-leg="${escHtml(m.id)}" type="button" ${canAdd ? '' : 'disabled'} title="${inParlay ? 'Quitar de combinada' : 'Agregar a combinada'}">${inParlay ? '✓' : '+'}</button>
@@ -1437,14 +1449,17 @@
         return sB - sA || (getLeaguePriority(a) - getLeaguePriority(b));
       })
       .slice(0, 4);
-    state.parlayLegs = candidates.map((m) => ({
-      matchId: m.id,
-      matchLabel: `${m.home} vs ${m.away}`,
-      league: m.league,
-      pick: m.prediction,
-      odds: parseFloat(m.odds) || 1.35,
-      prob: Math.max(0.25, Math.min(0.95, (parseFloat(m.probability) || 65) / 100)),
-    }));
+    state.parlayLegs = candidates.map((m) => {
+      const bp = m.bestPick;
+      return {
+        matchId: m.id,
+        matchLabel: `${m.home} vs ${m.away}`,
+        league: m.league,
+        pick: bp ? bp.label : m.prediction,
+        odds: bp && bp.odds ? Number(bp.odds) : (parseFloat(m.odds) || 1.35),
+        prob: bp && bp.prob ? Math.max(0.25, Math.min(0.95, Number(bp.prob))) : Math.max(0.25, Math.min(0.95, (parseFloat(m.probability) || 65) / 100)),
+      };
+    });
     renderAll();
   }
 
@@ -1622,9 +1637,9 @@
     const body = document.getElementById('modal-body');
 
     if (heroImg) {
-      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=6.0';
-      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=6.0';
-      else heroImg.src = './assets/ball_penalty.jpg?v=6.0';
+      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=6.5';
+      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=6.5';
+      else heroImg.src = './assets/ball_penalty.jpg?v=6.5';
     }
     if (title) title.textContent = `${m.home} vs ${m.away}`;
     if (subHeader) {
@@ -1780,10 +1795,10 @@
     const renderResumenTab = () => `
       <div class="panel-card" style="padding:16px;margin-bottom:14px;">
         <div class="pick-row" style="margin-bottom:6px;">
-          <span class="pick-label" style="font-size:0.96rem;">${escHtml(m.prediction)}</span>
-          <span class="pick-odds">Cuota justa ${escHtml(m.odds)} · ${escHtml(m.confidenceTier || 'Media')} (${escHtml(m.confidenceScore || '--')}/100)</span>
+          <span class="pick-label" style="font-size:0.96rem;">${escHtml(m.bestPick ? `Mejor Pick: ${m.bestPick.label} (${Math.round(m.bestPick.prob * 100)}%)` : m.prediction)}</span>
+          <span class="pick-odds">Cuota justa ${escHtml(m.bestPick ? m.bestPick.odds : m.odds)} · ${escHtml(m.confidenceTier || 'Media')} (${escHtml(m.confidenceScore || '--')}/100)</span>
         </div>
-        <div style="font-size:0.82rem;color:var(--muted);line-height:1.45;">${escHtml(m.analysis)}</div>
+        <div style="font-size:0.82rem;color:var(--muted);line-height:1.45;">${escHtml(m.analysis)}${m.elo ? ` · Fuerza Elo: <strong class="mono">${Math.round(m.elo.home)}</strong> vs <strong class="mono">${Math.round(m.elo.away)}</strong> (${m.elo.diff >= 0 ? '+' : ''}${Math.round(m.elo.diff)})` : ''}</div>
       </div>
 
       ${edgeHtml}
@@ -1816,6 +1831,7 @@
           ${probBar('Más de 1.5 Goles', mk.probOver15, 'prob-fill-cobalt')}
           ${probBar('Más de 2.5 Goles', mk.probOver25, 'prob-fill-copper')}
           ${probBar('Más de 3.5 Goles', mk.probOver35 || Math.max(0.08, (mk.probOver25 || 0.4) * 0.56), 'prob-fill-copper')}
+          ${probBar('Menos de 3.5 Goles', mk.probUnder35 || 0.58, 'prob-fill-cobalt')}
           ${probBar('Ambos Anotan (BTTS Sí)', mk.probBtts || 0.48, 'prob-fill-cobalt')}
         </div>
       </div>`;
@@ -1886,8 +1902,8 @@
 
     if (heroImg) {
       heroImg.src = teamObj.leagueSlug === 'usa.1'
-        ? './assets/mls_spotlight.jpg?v=6.0'
-        : './assets/tunnel_bench.jpg?v=6.0';
+        ? './assets/mls_spotlight.jpg?v=6.5'
+        : './assets/tunnel_bench.jpg?v=6.5';
     }
     title.textContent = `${teamObj.teamName} — Plantel Oficial`;
     const stadiumStr = teamObj.stadium
@@ -2147,17 +2163,32 @@
       const lgRows = Array.from(byLg.values()).sort((a, b) => b.total - a.total).slice(0, 10);
       calPanel.innerHTML = cal ? `
         <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-          <h2 style="font-family:var(--font-display);font-size:1.18rem;font-weight:800;">Calibración del Modelo (${escHtml(cal.model || 'Dixon-Coles v6')})</h2>
+          <h2 style="font-family:var(--font-display);font-size:1.18rem;font-weight:800;">Calibración del Modelo (${escHtml(cal.model || 'Dixon-Coles + Elo v6.5')})</h2>
           <span class="mono" style="font-size:0.74rem;color:var(--muted);">${escHtml(cal.methodology || 'Walk-forward cronológico')}</span>
         </div>
         <div class="cal-grid">
+          <div class="strip-stat"><span class="strip-val is-win">${cal.recent450 ? cal.recent450.accBestPick : (cal.accBestPick || cal.accDoubleChance)}%</span><span class="strip-lbl">Mejor Pick (${cal.recent450 ? 'últ. ' + cal.recent450.sampleSize : cal.sampleSize} pj)</span></div>
           <div class="strip-stat"><span class="strip-val is-win">${cal.accDoubleChance}%</span><span class="strip-lbl">Doble Oportunidad</span></div>
           <div class="strip-stat"><span class="strip-val is-cobalt">${cal.acc1x2}%</span><span class="strip-lbl">Acierto 1X2</span></div>
-          <div class="strip-stat"><span class="strip-val">${cal.accOver25}%</span><span class="strip-lbl">Over/Under 2.5</span></div>
           <div class="strip-stat"><span class="strip-val">${cal.accBtts}%</span><span class="strip-lbl">Ambos Anotan</span></div>
-          <div class="strip-stat"><span class="strip-val">${cal.logLoss}</span><span class="strip-lbl">Log-Loss (menor = mejor)</span></div>
-          <div class="strip-stat"><span class="strip-val">${cal.brier1x2}</span><span class="strip-lbl">Brier Score 1X2</span></div>
+          <div class="strip-stat"><span class="strip-val">${cal.logLoss}</span><span class="strip-lbl">Log-Loss (v5.3: 1.1203)</span></div>
+          <div class="strip-stat"><span class="strip-val">${cal.brier1x2}</span><span class="strip-lbl">Brier 1X2 (v5.3: 0.6727)</span></div>
         </div>
+        ${cal.confidenceBuckets ? `
+          <div style="overflow-x:auto;margin-bottom:14px;">
+            <table class="cal-table">
+              <thead><tr><th>Tramo de Confianza (DC)</th><th class="num">Partidos</th><th class="num">Aciertos</th><th class="num">Efectividad Real</th></tr></thead>
+              <tbody>
+                <tr><td>Alta (78%+)</td><td class="num">${cal.confidenceBuckets.alta.total}</td><td class="num">${cal.confidenceBuckets.alta.hits}</td><td class="num" style="color:var(--win);font-weight:700;">${cal.confidenceBuckets.alta.rate}%</td></tr>
+                <tr><td>Media (70–77%)</td><td class="num">${cal.confidenceBuckets.media.total}</td><td class="num">${cal.confidenceBuckets.media.hits}</td><td class="num" style="font-weight:700;">${cal.confidenceBuckets.media.rate}%</td></tr>
+                <tr><td>Ajustada (&lt;70%)</td><td class="num">${cal.confidenceBuckets.ajustada.total}</td><td class="num">${cal.confidenceBuckets.ajustada.hits}</td><td class="num">${cal.confidenceBuckets.ajustada.rate}%</td></tr>
+              </tbody>
+            </table>
+          </div>` : ''}
+        ${cal.baselineComparison ? `
+          <div style="font-size:0.76rem;color:var(--muted);margin-bottom:10px;">
+            Evolución sin fuga de datos: Log-Loss <strong class="mono">${cal.baselineComparison.v53LogLoss}</strong> (v5.3) → <strong class="mono">${cal.baselineComparison.v60LogLoss}</strong> (v6.0) → <strong class="mono" style="color:var(--win);">${cal.baselineComparison.v65LogLoss}</strong> (v6.5) · 1X2 <strong class="mono">${cal.baselineComparison.v60Acc1x2}% → ${cal.acc1x2}%</strong> · DC <strong class="mono">${cal.baselineComparison.v60AccDC}% → ${cal.accDoubleChance}%</strong> · Mejor Pick <strong class="mono">${cal.baselineComparison.v60AccBest}% → ${cal.accBestPick}%</strong>.
+          </div>` : ''}
         <div style="font-size:0.76rem;color:var(--muted);margin-bottom:14px;">
           Evaluado sobre <strong class="mono">${cal.sampleSize}</strong> partidos reales · Media goles local <strong class="mono">${cal.avgHomeGoals}</strong> / visitante <strong class="mono">${cal.avgAwayGoals}</strong>.
         </div>

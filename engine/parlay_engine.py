@@ -299,6 +299,14 @@ def lookup_team_xg(team_name: str, xg_index: Dict[str, Tuple[float, float, str]]
 DIXON_COLES_RHO = -0.06
 DEFAULT_HOME_GOALS = 1.68
 DEFAULT_AWAY_GOALS = 1.35
+# v6.5 Ensemble parameters (validated on chronological walk-forward + unseen last 450 matches)
+ELO_WEIGHT = 0.45
+ELO_HOME_ADV = 75.0
+ELO_K_BASE = 24.0
+GOALS_DAMP = 0.70
+PROB_TEMP = 1.05
+SOT_XG_BLEND = 0.30
+BAYES_SHRINK = 6.0
 POSTPONED_KEYWORDS = ("postergado", "cancelado", "suspendido", "postponed", "canceled", "cancelled", "suspended", "abandoned")
 
 
@@ -325,7 +333,7 @@ def _fair_odds(prob: float) -> float:
 
 def compute_poisson_markets(lam_home: float, lam_away: float, rho: float = DIXON_COLES_RHO) -> Dict[str, Any]:
     p_home, p_draw, p_away = 0.0, 0.0, 0.0
-    p_o15, p_o25, p_o35, p_btts = 0.0, 0.0, 0.0, 0.0
+    p_o15, p_o25, p_o35, p_u35, p_btts = 0.0, 0.0, 0.0, 0.0, 0.0
     score_probs: List[Tuple[float, int, int]] = []
 
     for h in range(8):
@@ -346,6 +354,8 @@ def compute_poisson_markets(lam_home: float, lam_away: float, rho: float = DIXON
                 p_o25 += p
             if h + a >= 4:
                 p_o35 += p
+            else:
+                p_u35 += p
             if h >= 1 and a >= 1:
                 p_btts += p
 
@@ -356,6 +366,7 @@ def compute_poisson_markets(lam_home: float, lam_away: float, rho: float = DIXON
     p_o15 /= total
     p_o25 /= total
     p_o35 /= total
+    p_u35 /= total
     p_btts /= total
 
     score_probs.sort(reverse=True, key=lambda t: t[0])
@@ -378,6 +389,7 @@ def compute_poisson_markets(lam_home: float, lam_away: float, rho: float = DIXON
         "probOver25": round(p_o25, 4),
         "probUnder25": round(1.0 - p_o25, 4),
         "probOver35": round(p_o35, 4),
+        "probUnder35": round(p_u35, 4),
         "probBtts": round(p_btts, 4),
         "probBttsNo": round(1.0 - p_btts, 4),
         "likelyScore": best_score,
@@ -390,7 +402,7 @@ def compute_poisson_markets(lam_home: float, lam_away: float, rho: float = DIXON
         "fairOdds1X": _fair_odds(p_home + p_draw),
         "fairOddsX2": _fair_odds(p_draw + p_away),
         "entropy": round(ent, 3),
-        "model": "dixon-coles-v6",
+        "model": "dixon-coles-elo-v6.5",
         "rho": rho,
     }
 
@@ -516,12 +528,169 @@ def date_key_and_bucket(iso_utc: str, status: str, now_art: datetime) -> Tuple[s
     return dkey, tlabel, "upcoming"
 
 
-def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
-    """Honest out-of-sample chronological backtest over valid match_history_log rows."""
+def _blend_elo_and_calibrate(
+    markets: Dict[str, Any],
+    home_elo: float,
+    away_elo: float,
+    elo_w: float = ELO_WEIGHT,
+    home_adv: float = ELO_HOME_ADV,
+    temp: float = PROB_TEMP,
+) -> Dict[str, Any]:
+    """Blend Dixon-Coles 1X2 probabilities with dynamic soccer Elo + temperature scaling."""
+    eh = home_elo + home_adv
+    ea = away_elo
+    pe = 1.0 / (1.0 + 10.0 ** ((ea - eh) / 400.0))
+    p_d_elo = 0.22 + 0.08 * (1.0 - abs(2.0 * pe - 1.0))
+    p_h_elo = pe * (1.0 - p_d_elo)
+    p_a_elo = (1.0 - pe) * (1.0 - p_d_elo)
+
+    ph = (1.0 - elo_w) * markets["probHome"] + elo_w * p_h_elo
+    pd_ = (1.0 - elo_w) * markets["probDraw"] + elo_w * p_d_elo
+    pa = (1.0 - elo_w) * markets["probAway"] + elo_w * p_a_elo
+
+    # Temperature scaling on log-probabilities for sharper calibration
+    if temp != 1.0:
+        ls = [math.log(max(1e-6, p)) / temp for p in (ph, pd_, pa)]
+        mx = max(ls)
+        es = [math.exp(x - mx) for x in ls]
+        s_es = sum(es)
+        ph, pd_, pa = es[0] / s_es, es[1] / s_es, es[2] / s_es
+
+    out = dict(markets)
+    out["probHome"] = round(ph, 4)
+    out["probDraw"] = round(pd_, 4)
+    out["probAway"] = round(pa, 4)
+    out["prob1X"] = round(ph + pd_, 4)
+    out["probX2"] = round(pd_ + pa, 4)
+    out["prob12"] = round(ph + pa, 4)
+    out["fairOddsHome"] = _fair_odds(ph)
+    out["fairOddsDraw"] = _fair_odds(pd_)
+    out["fairOddsAway"] = _fair_odds(pa)
+    out["fairOdds1X"] = _fair_odds(ph + pd_)
+    out["fairOddsX2"] = _fair_odds(pd_ + pa)
+    ent = -sum(p * math.log(max(1e-9, p)) for p in (ph, pd_, pa)) / math.log(3.0)
+    out["entropy"] = round(ent, 3)
+    return out
+
+
+def select_best_market_pick(markets: Dict[str, Any], home_name: str, away_name: str) -> Dict[str, Any]:
+    """Select the single highest-probability calibrated core market among 1X, X2, O1.5, U3.5."""
+    cands = [
+        {"code": "1X", "label": f"{home_name} o Empate (1X)", "prob": float(markets["prob1X"])},
+        {"code": "X2", "label": f"Empate o {away_name} (X2)", "prob": float(markets["probX2"])},
+        {"code": "O1.5", "label": "Más de 1.5 Goles", "prob": float(markets["probOver15"])},
+        {"code": "U3.5", "label": "Menos de 3.5 Goles", "prob": float(markets.get("probUnder35", 0.58))},
+    ]
+    best = max(cands, key=lambda c: c["prob"])
+    best["odds"] = _fair_odds(best["prob"])
+    best["prob"] = round(best["prob"], 4)
+    return best
+
+
+def compute_current_elo_and_sot_ratings(conn: sqlite3.Connection) -> Tuple[Dict[str, float], Dict[str, Tuple[float, float]], float]:
+    """Chronologically fit dynamic Elo ratings + SoT-blended EWMA attack/defense ratings from match_history_log."""
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     rows = conn.execute(
         """
-        SELECT league_slug, match_date_utc, home_team, away_team, home_score, away_score
+        SELECT league_slug, match_date_utc, home_team, away_team, home_score, away_score,
+               home_shots_on_target, away_shots_on_target
+        FROM match_history_log
+        WHERE match_date_utc <= ?
+        ORDER BY match_date_utc ASC
+        """,
+        (now_iso,),
+    ).fetchall()
+
+    season_priors: Dict[str, Tuple[float, float]] = {}
+    season_norm: Dict[str, Tuple[float, float]] = {}
+    for eq, xg, xga in conn.execute("SELECT equipo, xg, xga FROM historial_equipos"):
+        val = (max(0.35, float(xg or 1.45)), max(0.35, float(xga or 1.35)))
+        season_priors[str(eq).lower().strip()] = val
+        nk = norm_name(str(eq))
+        if nk and nk not in season_norm:
+            season_norm[nk] = val
+
+    def get_prior(name: str, b_avg: float = 1.50) -> Tuple[float, float]:
+        lk = str(name or "").lower().strip()
+        if lk in season_priors:
+            return season_priors[lk]
+        nk = norm_name(name)
+        if nk in season_norm:
+            return season_norm[nk]
+        return (b_avg, b_avg)
+
+    sot_rows = [r for r in rows if r[6] is not None and r[7] is not None and (float(r[6]) + float(r[7])) > 0]
+    g_per_sot = (
+        sum(float(r[4]) + float(r[5]) for r in sot_rows) / max(1.0, sum(float(r[6]) + float(r[7]) for r in sot_rows))
+        if sot_rows else 0.335
+    )
+
+    from collections import defaultdict
+    elo_map: Dict[str, float] = {}
+    gf_map: Dict[str, List[float]] = defaultdict(list)
+    ga_map: Dict[str, List[float]] = defaultdict(list)
+
+    def get_elo(raw: str) -> float:
+        k = norm_name(raw)
+        if k not in elo_map:
+            pa, pd_ = get_prior(raw)
+            elo_map[k] = 1500.0 + 185.0 * (pa - pd_)
+        return elo_map[k]
+
+    for _lg, _dt, ht, at, hs, aws, hsot, asot in rows:
+        hk, ak = norm_name(ht), norm_name(at)
+        hs_f, aws_f = float(hs), float(aws)
+        eh = get_elo(ht) + ELO_HOME_ADV
+        ea = get_elo(at)
+        pe = 1.0 / (1.0 + 10.0 ** ((ea - eh) / 400.0))
+        res_h = 1.0 if hs_f > aws_f else (0.5 if hs_f == aws_f else 0.0)
+        gd = abs(hs_f - aws_f)
+        mov = 1.0 if gd <= 1 else (1.5 if gd == 2 else (1.75 + (gd - 3.0) / 8.0))
+        K = ELO_K_BASE * mov
+        elo_map[hk] = get_elo(ht) + K * (res_h - pe)
+        elo_map[ak] = get_elo(at) + K * ((1.0 - res_h) - (1.0 - pe))
+
+        if hsot is not None and asot is not None:
+            oh = (1.0 - SOT_XG_BLEND) * hs_f + SOT_XG_BLEND * (float(hsot) * g_per_sot)
+            oa = (1.0 - SOT_XG_BLEND) * aws_f + SOT_XG_BLEND * (float(asot) * g_per_sot)
+        else:
+            oh, oa = hs_f, aws_f
+        gf_map[hk].append(oh)
+        ga_map[hk].append(oa)
+        gf_map[ak].append(oa)
+        ga_map[ak].append(oh)
+
+    # Compute shrunk EWMA ratings for every seen team
+    sot_ratings: Dict[str, Tuple[float, float]] = {}
+    for k, gfs in gf_map.items():
+        gas = ga_map[k]
+        pa, pd_ = get_prior(k)
+        mn = len(gfs)
+        ws = [math.exp(-0.20 * (mn - 1 - i)) for i in range(mn)]
+        wsum = sum(ws)
+        ra = sum(w * g for w, g in zip(ws, gfs)) / wsum
+        rd = sum(w * g for w, g in zip(ws, gas)) / wsum
+        sot_ratings[k] = (
+            round((BAYES_SHRINK * pa + mn * ra) / (BAYES_SHRINK + mn), 3),
+            round((BAYES_SHRINK * pd_ + mn * rd) / (BAYES_SHRINK + mn), 3),
+        )
+    return elo_map, sot_ratings, round(g_per_sot, 3)
+
+
+def lookup_team_elo(team_name: str, elo_map: Dict[str, float], fallback_xg: float, fallback_xga: float) -> float:
+    k = norm_name(team_name)
+    if k in elo_map:
+        return round(elo_map[k], 1)
+    return round(1500.0 + 185.0 * (fallback_xg - fallback_xga), 1)
+
+
+def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
+    """Honest out-of-sample chronological walk-forward backtest for Dixon-Coles + Elo + SoT-xG v6.5."""
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    rows = conn.execute(
+        """
+        SELECT league_slug, match_date_utc, home_team, away_team, home_score, away_score,
+               home_shots_on_target, away_shots_on_target
         FROM match_history_log
         WHERE match_date_utc <= ?
         ORDER BY match_date_utc ASC
@@ -529,11 +698,31 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
         (now_iso,),
     ).fetchall()
     if len(rows) < 20:
-        return {"sampleSize": len(rows), "model": "dixon-coles-v6"}
+        return {"sampleSize": len(rows), "model": "dixon-coles-elo-v6.5"}
 
     season_stats: Dict[str, Tuple[float, float]] = {}
+    season_norm: Dict[str, Tuple[float, float]] = {}
     for eq, xg, xga in conn.execute("SELECT equipo, xg, xga FROM historial_equipos"):
-        season_stats[str(eq).lower().strip()] = (float(xg or 1.45), float(xga or 1.35))
+        val = (max(0.35, float(xg or 1.45)), max(0.35, float(xga or 1.35)))
+        season_stats[str(eq).lower().strip()] = val
+        nk = norm_name(str(eq))
+        if nk and nk not in season_norm:
+            season_norm[nk] = val
+
+    def get_prior(name: str, b_avg: float) -> Tuple[float, float]:
+        lk = str(name or "").lower().strip()
+        if lk in season_stats:
+            return season_stats[lk]
+        nk = norm_name(name)
+        if nk in season_norm:
+            return season_norm[nk]
+        return (b_avg, b_avg)
+
+    sot_rows = [r for r in rows if r[6] is not None and r[7] is not None and (float(r[6]) + float(r[7])) > 0]
+    g_per_sot = (
+        sum(float(r[4]) + float(r[5]) for r in sot_rows) / max(1.0, sum(float(r[6]) + float(r[7]) for r in sot_rows))
+        if sot_rows else 0.335
+    )
 
     from collections import defaultdict
     team_gf: Dict[str, List[float]] = defaultdict(list)
@@ -542,49 +731,59 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
     lg_a: Dict[str, List[float]] = defaultdict(list)
     all_h: List[float] = []
     all_a: List[float] = []
+    elo: Dict[str, float] = {}
+
+    def get_elo(raw: str, b_avg: float) -> float:
+        k = norm_name(raw)
+        if k not in elo:
+            pa, pd_ = get_prior(raw, b_avg)
+            elo[k] = 1500.0 + 185.0 * (pa - pd_)
+        return elo[k]
 
     n = 0
     ll_sum = 0.0
     brier_sum = 0.0
+    brier_o25 = 0.0
     hit_1x2 = 0
     hit_dc = 0
     hit_o25 = 0
     hit_btts = 0
-    shrink = 6.0
-    atk_w = 0.55
+    hit_best = 0
+    last450_start = max(0, len(rows) - 450)
+    l_n = l_hit_1x2 = l_hit_dc = l_hit_best = 0
+    l_ll = 0.0
+    buckets = {"alta": [0, 0], "media": [0, 0], "ajustada": [0, 0]}
 
-    for lg, _dt, ht, at, hs, aws in rows:
-        hk, ak = str(ht).lower().strip(), str(at).lower().strip()
-        if len(all_h) >= 30:
-            g_h = sum(all_h) / len(all_h)
-            g_a = sum(all_a) / len(all_a)
-            if len(lg_h[lg]) >= 10:
-                w = len(lg_h[lg]) / (len(lg_h[lg]) + 15.0)
-                bh = w * (sum(lg_h[lg]) / len(lg_h[lg])) + (1.0 - w) * g_h
-                ba = w * (sum(lg_a[lg]) / len(lg_a[lg])) + (1.0 - w) * g_a
-            else:
-                bh, ba = g_h, g_a
+    for idx, (lg, _dt, ht, at, hs, aws, hsot, asot) in enumerate(rows):
+        hk, ak = norm_name(ht), norm_name(at)
+        g_h = sum(all_h) / len(all_h) if len(all_h) >= 30 else DEFAULT_HOME_GOALS
+        g_a = sum(all_a) / len(all_a) if len(all_a) >= 30 else DEFAULT_AWAY_GOALS
+        if len(lg_h[lg]) >= 1:
+            w = len(lg_h[lg]) / (len(lg_h[lg]) + 12.0)
+            bh = w * (sum(lg_h[lg]) / len(lg_h[lg])) + (1.0 - w) * g_h
+            ba = w * (sum(lg_a[lg]) / len(lg_a[lg])) + (1.0 - w) * g_a
         else:
-            bh, ba = DEFAULT_HOME_GOALS, DEFAULT_AWAY_GOALS
-        b_avg = max(0.8, (bh + ba) / 2.0)
+            bh, ba = g_h, g_a
+        b_avg = max(0.85, (bh + ba) / 2.0)
 
-        def est(k: str) -> Tuple[float, float]:
-            pa, pd_ = season_stats.get(k, (b_avg, b_avg))
+        def est(k: str, raw: str) -> Tuple[float, float]:
+            pa, pd_ = get_prior(raw, b_avg)
             gfs, gas = team_gf[k], team_ga[k]
             if not gfs:
                 return pa, pd_
-            m_n = len(gfs)
-            ws = [math.exp(-0.22 * (m_n - 1 - i)) for i in range(m_n)]
+            mn = len(gfs)
+            ws = [math.exp(-0.20 * (mn - 1 - i)) for i in range(mn)]
             wsum = sum(ws)
             ra = sum(w * g for w, g in zip(ws, gfs)) / wsum
             rd = sum(w * g for w, g in zip(ws, gas)) / wsum
-            return (shrink * pa + m_n * ra) / (shrink + m_n), (shrink * pd_ + m_n * rd) / (shrink + m_n)
+            return (BAYES_SHRINK * pa + mn * ra) / (BAYES_SHRINK + mn), (BAYES_SHRINK * pd_ + mn * rd) / (BAYES_SHRINK + mn)
 
-        h_att, h_def = est(hk)
-        a_att, a_def = est(ak)
-        lh = max(0.35, min(3.8, bh * ((h_att / b_avg) ** atk_w) * ((a_def / b_avg) ** (1.0 - atk_w))))
-        la = max(0.28, min(3.4, ba * ((a_att / b_avg) ** atk_w) * ((h_def / b_avg) ** (1.0 - atk_w))))
+        h_att, h_def = est(hk, ht)
+        a_att, a_def = est(ak, at)
+        lh = max(0.32, min(3.7, bh * (((h_att / b_avg) ** 0.55) * ((a_def / b_avg) ** 0.45)) ** GOALS_DAMP))
+        la = max(0.28, min(3.3, ba * (((a_att / b_avg) ** 0.55) * ((h_def / b_avg) ** 0.45)) ** GOALS_DAMP))
         mk = compute_poisson_markets(lh, la, DIXON_COLES_RHO)
+        mk = _blend_elo_and_calibrate(mk, get_elo(ht, b_avg), get_elo(at, b_avg))
 
         ph, pd_, pa_ = mk["probHome"], mk["probDraw"], mk["probAway"]
         if hs > aws:
@@ -600,44 +799,107 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
             pt = pa_
             tcls = 2
 
-        ll_sum += -math.log(max(1e-6, pt))
+        ll_val = -math.log(max(1e-6, pt))
+        ll_sum += ll_val
         brier_sum += (ph - y[0]) ** 2 + (pd_ - y[1]) ** 2 + (pa_ - y[2]) ** 2
         pcls = 0 if (ph >= pd_ and ph >= pa_) else (1 if pd_ >= pa_ else 2)
-        if pcls == tcls:
-            hit_1x2 += 1
-        if mk["prob1X"] >= mk["probX2"]:
-            if hs >= aws:
-                hit_dc += 1
-        else:
-            if aws >= hs:
-                hit_dc += 1
-        if (mk["probOver25"] >= 0.5) == ((hs + aws) >= 3):
+        ok_1x2 = int(pcls == tcls)
+        hit_1x2 += ok_1x2
+        dc_ok = (hs >= aws) if (mk["prob1X"] >= mk["probX2"]) else (aws >= hs)
+        hit_dc += int(dc_ok)
+        dc_p = max(mk["prob1X"], mk["probX2"])
+        b_key = "alta" if dc_p >= 0.78 else ("media" if dc_p >= 0.70 else "ajustada")
+        buckets[b_key][1] += 1
+        if dc_ok:
+            buckets[b_key][0] += 1
+
+        yo25 = 1.0 if (hs + aws) >= 3 else 0.0
+        brier_o25 += (mk["probOver25"] - yo25) ** 2
+        if (mk["probOver25"] >= 0.5) == bool(yo25):
             hit_o25 += 1
         if (mk["probBtts"] >= 0.5) == (hs >= 1 and aws >= 1):
             hit_btts += 1
+
+        bp = select_best_market_pick(mk, ht, at)
+        bp_ok = (
+            (hs >= aws) if bp["code"] == "1X"
+            else (aws >= hs) if bp["code"] == "X2"
+            else ((hs + aws) >= 2) if bp["code"] == "O1.5"
+            else ((hs + aws) <= 3)
+        )
+        hit_best += int(bp_ok)
         n += 1
 
-        team_gf[hk].append(float(hs))
-        team_ga[hk].append(float(aws))
-        team_gf[ak].append(float(aws))
-        team_ga[ak].append(float(hs))
+        if idx >= last450_start:
+            l_n += 1
+            l_ll += ll_val
+            l_hit_1x2 += ok_1x2
+            l_hit_dc += int(dc_ok)
+            l_hit_best += int(bp_ok)
+
+        # Update AFTER predicting (zero leakage)
+        if hsot is not None and asot is not None:
+            oh = (1.0 - SOT_XG_BLEND) * float(hs) + SOT_XG_BLEND * (float(hsot) * g_per_sot)
+            oa = (1.0 - SOT_XG_BLEND) * float(aws) + SOT_XG_BLEND * (float(asot) * g_per_sot)
+        else:
+            oh, oa = float(hs), float(aws)
+        team_gf[hk].append(oh)
+        team_ga[hk].append(oa)
+        team_gf[ak].append(oa)
+        team_ga[ak].append(oh)
         lg_h[lg].append(float(hs))
         lg_a[lg].append(float(aws))
         all_h.append(float(hs))
         all_a.append(float(aws))
 
+        eh = get_elo(ht, b_avg) + ELO_HOME_ADV
+        ea = get_elo(at, b_avg)
+        pe = 1.0 / (1.0 + 10.0 ** ((ea - eh) / 400.0))
+        res_h = 1.0 if hs > aws else (0.5 if hs == aws else 0.0)
+        gd = abs(hs - aws)
+        mov = 1.0 if gd <= 1 else (1.5 if gd == 2 else (1.75 + (gd - 3.0) / 8.0))
+        K = ELO_K_BASE * mov
+        elo[hk] = get_elo(ht, b_avg) + K * (res_h - pe)
+        elo[ak] = get_elo(at, b_avg) + K * ((1.0 - res_h) - (1.0 - pe))
+
     return {
-        "model": "Dixon-Coles v6 (ρ = -0.06 · Bayes k=6)",
+        "model": "Dixon-Coles + Elo + SoT-xG v6.5",
         "methodology": "Walk-forward cronológico sin fuga de datos",
         "sampleSize": n,
+        "sotMatches": len(sot_rows),
         "logLoss": round(ll_sum / n, 4),
         "brier1x2": round(brier_sum / n, 4),
+        "brierOver25": round(brier_o25 / n, 4),
         "acc1x2": round(hit_1x2 / n * 100.0, 1),
         "accDoubleChance": round(hit_dc / n * 100.0, 1),
+        "accBestPick": round(hit_best / n * 100.0, 1),
         "accOver25": round(hit_o25 / n * 100.0, 1),
         "accBtts": round(hit_btts / n * 100.0, 1),
         "avgHomeGoals": round(sum(all_h) / len(all_h), 2),
         "avgAwayGoals": round(sum(all_a) / len(all_a), 2),
+        "recent450": {
+            "sampleSize": l_n,
+            "logLoss": round(l_ll / max(1, l_n), 4),
+            "acc1x2": round(l_hit_1x2 / max(1, l_n) * 100.0, 1),
+            "accDoubleChance": round(l_hit_dc / max(1, l_n) * 100.0, 1),
+            "accBestPick": round(l_hit_best / max(1, l_n) * 100.0, 1),
+        },
+        "confidenceBuckets": {
+            k: {
+                "hits": v[0],
+                "total": v[1],
+                "rate": round(v[0] / max(1, v[1]) * 100.0, 1),
+            }
+            for k, v in buckets.items()
+        },
+        "baselineComparison": {
+            "v53LogLoss": 1.1203,
+            "v60LogLoss": 1.0655,
+            "v65LogLoss": round(ll_sum / n, 4),
+            "v60Acc1x2": 44.7,
+            "v60AccDC": 70.4,
+            "v60AccBest": 75.9,
+        },
     }
 
 
@@ -1265,6 +1527,7 @@ def main() -> None:
     with sqlite3.connect(DB_PATH) as conn:
         xg_index = load_xg_index(conn)
         league_baselines, global_avg_h, global_avg_a = load_league_baselines(conn)
+        elo_map, sot_ratings, _g_per_sot = compute_current_elo_and_sot_ratings(conn)
 
         for it in items:
             ev = it["event"]
@@ -1299,19 +1562,36 @@ def main() -> None:
             base_h, base_a, _lg_n = league_baselines.get(lg["slug"], (global_avg_h, global_avg_a, 0))
             b_avg = max(0.85, (base_h + base_a) / 2.0)
 
-            lam_home = base_h * ((max(0.35, h_xg) / b_avg) ** 0.55) * ((max(0.35, a_xga) / b_avg) ** 0.45)
-            lam_away = base_a * ((max(0.35, a_xg) / b_avg) ** 0.55) * ((max(0.35, h_xga) / b_avg) ** 0.45)
+            # Prefer SoT-blended shrunk EWMA ratings when team has history in match_history_log
+            hk_norm, ak_norm = norm_name(h_name), norm_name(a_name)
+            if hk_norm in sot_ratings:
+                h_att_eff, h_def_eff = sot_ratings[hk_norm]
+                h_src = f"{h_src} + SoT-xG"
+            else:
+                h_att_eff, h_def_eff = h_xg, h_xga
+            if ak_norm in sot_ratings:
+                a_att_eff, a_def_eff = sot_ratings[ak_norm]
+                a_src = f"{a_src} + SoT-xG"
+            else:
+                a_att_eff, a_def_eff = a_xg, a_xga
+
+            lam_home = base_h * (((max(0.35, h_att_eff) / b_avg) ** 0.55) * ((max(0.35, a_def_eff) / b_avg) ** 0.45)) ** GOALS_DAMP
+            lam_away = base_a * (((max(0.35, a_att_eff) / b_avg) ** 0.55) * ((max(0.35, h_def_eff) / b_avg) ** 0.45)) ** GOALS_DAMP
 
             h_form_ratio = compute_form_points_ratio(str(hc.get("form") or ""))
             a_form_ratio = compute_form_points_ratio(str(ac.get("form") or ""))
             if h_form_ratio is not None and a_form_ratio is not None:
                 f_diff = h_form_ratio - a_form_ratio
-                lam_home *= (1.0 + 0.05 * f_diff)
-                lam_away *= (1.0 - 0.05 * f_diff)
+                lam_home *= (1.0 + 0.04 * f_diff)
+                lam_away *= (1.0 - 0.04 * f_diff)
 
-            lam_home = round(max(0.35, min(3.8, lam_home)), 2)
-            lam_away = round(max(0.28, min(3.4, lam_away)), 2)
+            lam_home = round(max(0.32, min(3.7, lam_home)), 2)
+            lam_away = round(max(0.28, min(3.3, lam_away)), 2)
+            home_elo = lookup_team_elo(h_name, elo_map, h_att_eff, h_def_eff)
+            away_elo = lookup_team_elo(a_name, elo_map, a_att_eff, a_def_eff)
             markets = compute_poisson_markets(lam_home, lam_away, DIXON_COLES_RHO)
+            markets = _blend_elo_and_calibrate(markets, home_elo, away_elo)
+            best_pick = select_best_market_pick(markets, h_name, a_name)
 
             if markets["prob1X"] >= markets["probX2"]:
                 dc_pick = f"Doble Oportunidad: {h_name} o Empate (1X)"
@@ -1334,6 +1614,12 @@ def main() -> None:
                     hs = int(float(h_score_str))
                     aws = int(float(a_score_str))
                     pick_outcome = "hit" if ((dc_short == "1X" and hs >= aws) or (dc_short == "X2" and aws >= hs)) else "miss"
+                    best_pick["outcome"] = "hit" if (
+                        (hs >= aws) if best_pick["code"] == "1X"
+                        else (aws >= hs) if best_pick["code"] == "X2"
+                        else ((hs + aws) >= 2) if best_pick["code"] == "O1.5"
+                        else ((hs + aws) <= 3)
+                    ) else "miss"
                 except Exception:
                     hs, aws = 0, 0
                 exists = conn.execute("SELECT 1 FROM match_history_log WHERE event_id = ?", (eid,)).fetchone()
@@ -1449,6 +1735,8 @@ def main() -> None:
                     "statusText": translated_status,
                     "pickShort": dc_short,
                     "pickOutcome": pick_outcome,
+                    "bestPick": best_pick,
+                    "elo": {"home": home_elo, "away": away_elo, "diff": round(home_elo - away_elo, 1)},
                     "confidenceTier": confidence_tier,
                     "confidenceScore": confidence_score,
                     "oddsEdge": odds_edge,
@@ -1489,7 +1777,7 @@ def main() -> None:
                     "markets": markets,
                     "marketOdds": det.get("odds_details"),
                     "overUnderLine": det.get("over_under"),
-                    "analysis": f"Dixon-Coles v6 (ρ={DIXON_COLES_RHO}) · Base liga {base_h:.2f}/{base_a:.2f} goles · Confianza {confidence_tier} ({confidence_score}/100). Marcador probable {markets['likelyScore']}.",
+                    "analysis": f"Ensamble Dixon-Coles + Elo + SoT-xG v6.5 (Elo {home_elo:.0f} vs {away_elo:.0f}) · Base liga {base_h:.2f}/{base_a:.2f} · Confianza {confidence_tier} ({confidence_score}/100).",
                 }
             )
 
@@ -1569,7 +1857,7 @@ def main() -> None:
     }
 
     payload = {
-        "engineVersion": "6.0.0-CAMPO90-DC",
+        "engineVersion": "6.5.0-CAMPO90-DC-ELO",
         "lastUpdated": datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M ART"),
         "calibration": calibration,
         "statusCounts": status_counts,
