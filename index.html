@@ -10,23 +10,23 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Campo 90" />
-  <link rel="manifest" href="./manifest.json?v=5.3" />
-  <link rel="icon" href="./icons/icon-192.png?v=5.3" sizes="192x192" type="image/png" />
-  <link rel="icon" href="./icons/icon-512.png?v=5.3" sizes="512x512" type="image/png" />
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=5.3" />
+  <link rel="manifest" href="./manifest.json?v=6.0" />
+  <link rel="icon" href="./icons/icon-192.png?v=6.0" sizes="192x192" type="image/png" />
+  <link rel="icon" href="./icons/icon-512.png?v=6.0" sizes="512x512" type="image/png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=6.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
-        var BUILD = '5.3.0';
+        var BUILD = '6.0.0';
         if (localStorage.getItem('campo90_build') !== BUILD) {
           localStorage.setItem('campo90_build', BUILD);
           if ('caches' in window) {
             caches.keys().then(function (keys) {
               keys.forEach(function (k) {
-                if (k !== 'campo90-v5.3.0') caches.delete(k);
+                if (k !== 'campo90-v6.0.0') caches.delete(k);
               });
             });
           }
@@ -1388,6 +1388,517 @@
         animation: none !important;
       }
     }
+
+    /* ================= v6.0 TIMELINE & HIGH-DENSITY ORDER ================= */
+    .kpi-strip-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 820px) {
+      .kpi-strip-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-strip-5 .strip-stat:last-child { grid-column: 1 / -1; }
+    }
+    .strip-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .strip-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .strip-val.is-live { color: var(--live); }
+    .strip-val.is-win { color: var(--win); }
+    .strip-val.is-cobalt { color: var(--cobalt); }
+    .strip-lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .timeline-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .timeline-tabs::-webkit-scrollbar { display: none; }
+    .tl-tab {
+      flex: 0 0 auto;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.80rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .tl-tab:hover { background: var(--surface-alt); color: var(--text); }
+    .tl-tab.active {
+      background: var(--carbon);
+      color: #FFFFFF;
+    }
+    html.carbon .tl-tab.active {
+      background: #F5F6FA;
+      color: #0C0D10;
+    }
+    .tl-tab.tl-live.active { background: var(--live); color: #FFFFFF; }
+    .tl-cnt {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      opacity: 0.78;
+    }
+
+    .filter-bar-v6 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search-compact {
+      flex: 1 1 220px;
+      min-width: 180px;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+    }
+    .search-compact:focus { border-color: var(--cobalt); outline: none; }
+    .tool-btn {
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .tool-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .tool-btn.active {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+    .tool-btn.active-win {
+      background: var(--win-soft);
+      border-color: var(--win);
+      color: var(--win);
+    }
+
+    .timeline-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .tl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tl-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 2px 6px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .tl-section-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.015em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tl-section-title.live-head { color: var(--live); }
+    .tl-section-meta {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .day-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .day-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+    .day-block-sub {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .match-row-v6 {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1.55fr) 150px 118px auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .match-row-v6:last-child { border-bottom: none; }
+    .match-row-v6:hover { background: var(--surface-alt); }
+    .match-row-v6.is-live { background: rgba(225, 29, 72, 0.03); }
+    html.carbon .match-row-v6.is-live { background: rgba(251, 113, 133, 0.05); }
+
+    .mr-time {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .mr-clock {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .mr-clock.is-live { color: var(--live); }
+    .mr-clock.is-fin { color: var(--muted); }
+    .mr-league-mini {
+      font-size: 0.68rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mr-matchup {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .mr-team {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .mr-team.home { justify-content: flex-end; text-align: right; }
+    .mr-team.away { justify-content: flex-start; text-align: left; }
+    .mr-team-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mr-crest {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      flex: 0 0 22px;
+      background: var(--crest-disc);
+      border-radius: 50%;
+      padding: 2px;
+    }
+    .mr-scorebox {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.90rem;
+      font-weight: 700;
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .mr-scorebox.is-live {
+      background: var(--live-soft);
+      color: var(--live);
+    }
+    .mr-scorebox.is-sched {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mr-pick {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .mr-pick-main {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .mr-pick-sub {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.70rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mr-outcome-hit { color: var(--win); font-weight: 700; }
+    .mr-outcome-miss { color: var(--live); font-weight: 700; }
+    .mr-ev { color: var(--win); font-weight: 700; }
+
+    .mr-xg {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .mr-xg-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+    .mr-conf {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .mr-conf.tier-alta { color: var(--win); }
+    .mr-conf.tier-media { color: var(--cobalt); }
+    .mr-conf.tier-ajustada { color: var(--copper); }
+
+    .mr-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mr-add-btn {
+      height: 30px;
+      min-width: 30px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mr-add-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .mr-add-btn.in-parlay {
+      background: var(--copper);
+      border-color: var(--copper);
+      color: #FFFFFF;
+    }
+    .mr-add-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 920px) {
+      .match-row-v6 {
+        grid-template-columns: 62px minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        gap: 6px 10px;
+        padding: 10px 12px;
+      }
+      .mr-matchup { grid-column: 2 / 3; }
+      .mr-actions { grid-column: 3 / 4; grid-row: 1 / 2; }
+      .mr-pick { grid-column: 1 / 3; flex-direction: row; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .mr-xg { grid-column: 3 / 4; text-align: right; }
+      .mr-team-name { font-size: 0.80rem; }
+      .mr-crest { width: 19px; height: 19px; flex: 0 0 19px; }
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--live);
+      animation: pulse-live 1.5s infinite ease-in-out;
+    }
+    @keyframes pulse-live {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    /* Compact Hero adjustment */
+    .hero-split {
+      margin-bottom: 14px;
+    }
+
+    /* Modal internal tabs */
+    .modal-tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .modal-tabs::-webkit-scrollbar { display: none; }
+    .modal-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 12px 10px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .modal-tab-btn.active {
+      color: var(--cobalt);
+      border-bottom-color: var(--cobalt);
+    }
+    .score-chips-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .score-chip-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .score-chip-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .score-chip-lbl {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .edge-banner {
+      background: var(--win-soft);
+      border: 1px solid var(--win);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .edge-banner.neutral {
+      background: var(--surface-alt);
+      border-color: var(--border);
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.80rem;
+    }
+    .cal-table th, .cal-table td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-table th {
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .cal-table td.num, .cal-table th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .empty-state-v6 {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
   </style>
 </head>
 <body>
@@ -1398,7 +1909,7 @@
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <a href="#matches" class="brand-link" data-nav="matches">
-          <img src="./icons/icon-192.png?v=5.3" alt="Campo 90" class="brand-mark" referrerpolicy="no-referrer" />
+          <img src="./icons/icon-192.png?v=6.0" alt="Campo 90" class="brand-mark" referrerpolicy="no-referrer" />
           <span class="brand-wordmark">Campo <em>90</em></span>
         </a>
       </div>
@@ -1422,7 +1933,7 @@
   <aside id="nav-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menú principal desplegable">
     <div class="drawer-head">
       <div class="drawer-brand">
-        <img src="./assets/campo90_mark.png?v=5.3" alt="Emblema Campo 90" referrerpolicy="no-referrer" />
+        <img src="./assets/campo90_mark.png?v=6.0" alt="Emblema Campo 90" referrerpolicy="no-referrer" />
         <div>
           <div class="drawer-brand-title">Campo 90</div>
           <div class="drawer-brand-sub" id="drawer-sync-label">Sincronizando jornada</div>
@@ -1513,7 +2024,7 @@
     <section id="tab-matches">
       <div class="hero-split">
         <div class="hero-spotlight">
-          <img id="hero-banner-img" src="./assets/hero_aerial.jpg?v=5.3" alt="Vista aérea de estadio al anochecer" class="hero-photo" referrerpolicy="no-referrer" />
+          <img id="hero-banner-img" src="./assets/hero_aerial.jpg?v=6.0" alt="Vista aérea de estadio al anochecer" class="hero-photo" referrerpolicy="no-referrer" />
           <div class="hero-scrim"></div>
           <div class="hero-spot-body">
             <div class="hero-kicker">
@@ -1536,24 +2047,36 @@
         </aside>
       </div>
 
+      <div id="kpi-strip-matches" class="kpi-strip-5" aria-label="Resumen de jornada y modelo">
+        <div class="strip-stat"><span id="strip-live" class="strip-val is-live">--</span><span class="strip-lbl">En vivo ahora</span></div>
+        <div class="strip-stat"><span id="strip-today" class="strip-val">--</span><span class="strip-lbl">Hoy por jugar</span></div>
+        <div class="strip-stat"><span id="strip-upcoming" class="strip-val">--</span><span class="strip-lbl">Próximos días</span></div>
+        <div class="strip-stat"><span id="strip-finished" class="strip-val">--</span><span class="strip-lbl">Resultados recientes</span></div>
+        <div class="strip-stat"><span id="strip-acc" class="strip-val is-win">--</span><span id="strip-acc-lbl" class="strip-lbl">Precisión DC (walk-forward)</span></div>
+      </div>
+
       <div class="controls-stack">
+        <div id="status-chips" class="timeline-tabs" aria-label="Filtrar por momento temporal"></div>
         <div id="league-chips" class="league-rail" aria-label="Filtrar por liga"></div>
-        <div class="status-toolbar">
-          <div id="status-chips" class="segmented" aria-label="Estado del partido"></div>
-          <div class="summary-meta">
-            <span id="summary-counter">Cargando partidos...</span>
-            <span aria-hidden="true">·</span>
-            <span id="last-updated-tag" class="mono">--</span>
-          </div>
+        <div class="filter-bar-v6">
+          <input id="match-search" class="search-compact" type="search" placeholder="Buscar equipo, liga o estadio (ej: Brighton, Boca, Arsenal, MLS)..." />
+          <button id="group-mode-btn" class="tool-btn active" type="button">Orden: Por Fecha</button>
+          <button id="filter-alta-btn" class="tool-btn" type="button">Solo Confianza Alta</button>
+          <button id="filter-ev-btn" class="tool-btn" type="button">Valor EV+</button>
+        </div>
+        <div class="summary-meta" style="padding:0 2px;">
+          <span id="summary-counter">Cargando partidos...</span>
+          <span aria-hidden="true">·</span>
+          <span id="last-updated-tag" class="mono">--</span>
         </div>
       </div>
 
-      <div id="matches-list" class="cards-grid"></div>
+      <div id="matches-list" class="timeline-sections"></div>
     </section>
 
     <section id="tab-standings" class="hidden">
       <div class="section-banner">
-        <img src="./assets/mls_spotlight.jpg?v=5.3" alt="Estadio MLS al atardecer" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/mls_spotlight.jpg?v=6.0" alt="Estadio MLS al atardecer" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -1570,7 +2093,7 @@
 
     <section id="tab-parlay" class="hidden">
       <div class="section-banner">
-        <img src="./assets/ball_penalty.jpg?v=5.3" alt="Balón en el punto penal" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/ball_penalty.jpg?v=6.0" alt="Balón en el punto penal" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -1593,7 +2116,7 @@
 
     <section id="tab-rosters" class="hidden">
       <div class="section-banner">
-        <img src="./assets/tunnel_bench.jpg?v=5.3" alt="Vestuario y túnel de estadio" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/tunnel_bench.jpg?v=6.0" alt="Vestuario y túnel de estadio" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -1614,7 +2137,7 @@
 
     <section id="tab-history" class="hidden">
       <div class="section-banner">
-        <img src="./assets/hero_aerial.jpg?v=5.3" alt="Estadio iluminado" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/hero_aerial.jpg?v=6.0" alt="Estadio iluminado" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -1625,6 +2148,7 @@
         </div>
       </div>
 
+      <div id="calibration-panel" class="panel-card"></div>
       <div id="db-stats-grid" class="kpi-grid"></div>
 
       <div class="panel-card">
@@ -1665,7 +2189,7 @@
   <div id="match-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-hero">
-        <img id="modal-hero-img" src="./assets/ball_penalty.jpg?v=5.3" alt="Estadio" class="modal-hero-img" referrerpolicy="no-referrer" />
+        <img id="modal-hero-img" src="./assets/ball_penalty.jpg?v=6.0" alt="Estadio" class="modal-hero-img" referrerpolicy="no-referrer" />
         <div class="modal-hero-content">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
             <h2 id="modal-title" style="font-family:var(--font-display);font-size:1.45rem;font-weight:800;">Ficha Técnica</h2>
@@ -1680,6 +2204,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=5.3.0" defer></script>
+  <script src="./app.js?v=6.0.0" defer></script>
 </body>
 </html>

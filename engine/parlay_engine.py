@@ -296,24 +296,44 @@ def lookup_team_xg(team_name: str, xg_index: Dict[str, Tuple[float, float, str]]
     return 1.35, 1.25, "baseline_league_prior"
 
 
+DIXON_COLES_RHO = -0.06
+DEFAULT_HOME_GOALS = 1.68
+DEFAULT_AWAY_GOALS = 1.35
+POSTPONED_KEYWORDS = ("postergado", "cancelado", "suspendido", "postponed", "canceled", "cancelled", "suspended", "abandoned")
+
+
 def poisson_pmf(k: int, lam: float) -> float:
     lam = max(0.05, min(lam, 6.0))
     return (lam ** k * math.exp(-lam)) / math.factorial(k)
 
 
-def compute_poisson_markets(lam_home: float, lam_away: float) -> Dict[str, Any]:
-    p_home, p_draw, p_away = 0.0, 0.0, 0.0
-    p_o15, p_o25, p_btts = 0.0, 0.0, 0.0
-    best_score = (1, 1)
-    best_score_p = -1.0
+def dixon_coles_tau(x: int, y: int, lam_h: float, lam_a: float, rho: float = DIXON_COLES_RHO) -> float:
+    if x == 0 and y == 0:
+        return max(0.05, 1.0 - lam_h * lam_a * rho)
+    if x == 0 and y == 1:
+        return max(0.05, 1.0 + lam_h * rho)
+    if x == 1 and y == 0:
+        return max(0.05, 1.0 + lam_a * rho)
+    if x == 1 and y == 1:
+        return max(0.05, 1.0 - rho)
+    return 1.0
 
-    for h in range(7):
+
+def _fair_odds(prob: float) -> float:
+    return round(max(1.01, min(25.0, 1.0 / max(0.04, prob))), 2)
+
+
+def compute_poisson_markets(lam_home: float, lam_away: float, rho: float = DIXON_COLES_RHO) -> Dict[str, Any]:
+    p_home, p_draw, p_away = 0.0, 0.0, 0.0
+    p_o15, p_o25, p_o35, p_btts = 0.0, 0.0, 0.0, 0.0
+    score_probs: List[Tuple[float, int, int]] = []
+
+    for h in range(8):
         ph = poisson_pmf(h, lam_home)
-        for a in range(7):
-            p = ph * poisson_pmf(a, lam_away)
-            if p > best_score_p:
-                best_score_p = p
-                best_score = (h, a)
+        for a in range(8):
+            tau = dixon_coles_tau(h, a, lam_home, lam_away, rho) if (h <= 1 and a <= 1 and rho != 0.0) else 1.0
+            p = max(0.0, ph * poisson_pmf(a, lam_away) * tau)
+            score_probs.append((p, h, a))
             if h > a:
                 p_home += p
             elif h == a:
@@ -324,6 +344,8 @@ def compute_poisson_markets(lam_home: float, lam_away: float) -> Dict[str, Any]:
                 p_o15 += p
             if h + a >= 3:
                 p_o25 += p
+            if h + a >= 4:
+                p_o35 += p
             if h >= 1 and a >= 1:
                 p_btts += p
 
@@ -333,7 +355,17 @@ def compute_poisson_markets(lam_home: float, lam_away: float) -> Dict[str, Any]:
     p_away /= total
     p_o15 /= total
     p_o25 /= total
+    p_o35 /= total
     p_btts /= total
+
+    score_probs.sort(reverse=True, key=lambda t: t[0])
+    top_scores = [
+        {"score": f"{h}-{a}", "prob": round(sp / total, 4)}
+        for sp, h, a in score_probs[:3]
+    ]
+    best_score = top_scores[0]["score"] if top_scores else "1-1"
+    # Shannon entropy normalized [0..1] for 1X2 clarity
+    ent = -sum(p * math.log(max(1e-9, p)) for p in (p_home, p_draw, p_away)) / math.log(3.0)
 
     return {
         "probHome": round(p_home, 4),
@@ -344,8 +376,268 @@ def compute_poisson_markets(lam_home: float, lam_away: float) -> Dict[str, Any]:
         "prob12": round(p_home + p_away, 4),
         "probOver15": round(p_o15, 4),
         "probOver25": round(p_o25, 4),
+        "probUnder25": round(1.0 - p_o25, 4),
+        "probOver35": round(p_o35, 4),
         "probBtts": round(p_btts, 4),
-        "likelyScore": f"{best_score[0]}-{best_score[1]}",
+        "probBttsNo": round(1.0 - p_btts, 4),
+        "likelyScore": best_score,
+        "topScores": top_scores,
+        "expectedTotalGoals": round(lam_home + lam_away, 2),
+        "goalDiff": round(lam_home - lam_away, 2),
+        "fairOddsHome": _fair_odds(p_home),
+        "fairOddsDraw": _fair_odds(p_draw),
+        "fairOddsAway": _fair_odds(p_away),
+        "fairOdds1X": _fair_odds(p_home + p_draw),
+        "fairOddsX2": _fair_odds(p_draw + p_away),
+        "entropy": round(ent, 3),
+        "model": "dixon-coles-v6",
+        "rho": rho,
+    }
+
+
+def load_league_baselines(conn: sqlite3.Connection) -> Tuple[Dict[str, Tuple[float, float, int]], float, float]:
+    """Compute empirical Bayes league-level home/away goal baselines from real finished matches."""
+    rows = conn.execute(
+        """
+        SELECT league_slug, home_score, away_score
+        FROM match_history_log
+        WHERE match_date_utc <= ?
+        """,
+        (datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),),
+    ).fetchall()
+    if not rows:
+        return {}, DEFAULT_HOME_GOALS, DEFAULT_AWAY_GOALS
+    g_h = sum(float(r[1]) for r in rows) / len(rows)
+    g_a = sum(float(r[2]) for r in rows) / len(rows)
+    g_h = max(1.2, min(2.1, g_h))
+    g_a = max(0.95, min(1.8, g_a))
+    buckets: Dict[str, List[Tuple[float, float]]] = {}
+    for slug, hs, aws in rows:
+        buckets.setdefault(str(slug), []).append((float(hs), float(aws)))
+    out: Dict[str, Tuple[float, float, int]] = {}
+    prior_n = 15.0
+    for slug, vals in buckets.items():
+        n = len(vals)
+        lh = (prior_n * g_h + sum(v[0] for v in vals)) / (prior_n + n)
+        la = (prior_n * g_a + sum(v[1] for v in vals)) / (prior_n + n)
+        out[slug] = (round(lh, 3), round(la, 3), n)
+    return out, round(g_h, 3), round(g_a, 3)
+
+
+def compute_form_points_ratio(form_str: str) -> Optional[float]:
+    cleaned = [c for c in str(form_str or "").upper() if c in ("W", "D", "L")]
+    if not cleaned:
+        return None
+    # Most recent match is usually last in ESPN form string
+    weights = [0.65 + 0.12 * i for i in range(len(cleaned))]
+    pts = [3.0 if c == "W" else (1.0 if c == "D" else 0.0) for c in cleaned]
+    return sum(w * pt for w, pt in zip(weights, pts)) / (3.0 * sum(weights))
+
+
+def parse_market_odds_edge(
+    raw_odds: Optional[str],
+    home_abbr: str,
+    away_abbr: str,
+    home_name: str,
+    away_name: str,
+    markets: Dict[str, Any],
+) -> Optional[Dict[str, Any]]:
+    if not raw_odds:
+        return None
+    s = str(raw_odds).strip()
+    m = re.match(r"^([A-Za-z0-9.]+)\s+([+-]\d+|EVEN|EV)$", s, re.I)
+    if not m:
+        return None
+    fav_code, price_str = m.group(1).upper(), m.group(2).upper()
+    if price_str in ("EVEN", "EV"):
+        implied = 0.5
+        dec_odds = 2.0
+    else:
+        val = int(price_str)
+        if val < 0:
+            implied = (-val) / (-val + 100.0)
+            dec_odds = 1.0 + 100.0 / (-val)
+        else:
+            implied = 100.0 / (val + 100.0)
+            dec_odds = 1.0 + val / 100.0
+    hn = (home_abbr or "").upper()
+    an = (away_abbr or "").upper()
+    if fav_code == hn or (len(fav_code) >= 2 and norm_name(home_name).startswith(fav_code.lower())):
+        side = "home"
+        model_p = markets["probHome"]
+    elif fav_code == an or (len(fav_code) >= 2 and norm_name(away_name).startswith(fav_code.lower())):
+        side = "away"
+        model_p = markets["probAway"]
+    else:
+        return None
+    edge_pct = round((model_p - implied) * 100.0, 1)
+    return {
+        "raw": s,
+        "side": side,
+        "decimalOdds": round(dec_odds, 2),
+        "impliedProb": round(implied, 4),
+        "modelProb": round(model_p, 4),
+        "edgePct": edge_pct,
+        "hasValue": edge_pct >= 3.5,
+    }
+
+
+def classify_confidence(dc_prob: float, markets: Dict[str, Any], sources: List[str]) -> Tuple[str, int]:
+    clarity = 1.0 - float(markets.get("entropy", 0.7))  # higher when 1X2 is decisive
+    db_bonus = 0.08 if all("quant_master.db" in s for s in sources) else (0.04 if any("quant_master.db" in s for s in sources) else 0.0)
+    raw_score = (dc_prob * 68.0) + (clarity * 24.0) + (db_bonus * 100.0)
+    score = int(max(30, min(98, round(raw_score))))
+    if dc_prob >= 0.76 and score >= 74:
+        return "Alta", score
+    if dc_prob >= 0.66 and score >= 62:
+        return "Media", score
+    return "Ajustada", score
+
+
+def date_key_and_bucket(iso_utc: str, status: str, now_art: datetime) -> Tuple[str, str, str]:
+    try:
+        dt_art = datetime.fromisoformat(iso_utc.replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=-3)))
+    except Exception:
+        return "", "", "past" if status == "finished" else "upcoming"
+    dkey = dt_art.strftime("%Y-%m-%d")
+    tlabel = dt_art.strftime("%H:%M")
+    if status == "postponed":
+        return dkey, tlabel, "postponed"
+    if status == "live":
+        return dkey, tlabel, "live"
+    today_d = now_art.date()
+    delta = (dt_art.date() - today_d).days
+    if status == "finished":
+        return dkey, tlabel, "yesterday" if delta == -1 else ("today_finished" if delta == 0 else "past")
+    if delta <= 0:
+        return dkey, tlabel, "today"
+    if delta == 1:
+        return dkey, tlabel, "tomorrow"
+    return dkey, tlabel, "upcoming"
+
+
+def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
+    """Honest out-of-sample chronological backtest over valid match_history_log rows."""
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    rows = conn.execute(
+        """
+        SELECT league_slug, match_date_utc, home_team, away_team, home_score, away_score
+        FROM match_history_log
+        WHERE match_date_utc <= ?
+        ORDER BY match_date_utc ASC
+        """,
+        (now_iso,),
+    ).fetchall()
+    if len(rows) < 20:
+        return {"sampleSize": len(rows), "model": "dixon-coles-v6"}
+
+    season_stats: Dict[str, Tuple[float, float]] = {}
+    for eq, xg, xga in conn.execute("SELECT equipo, xg, xga FROM historial_equipos"):
+        season_stats[str(eq).lower().strip()] = (float(xg or 1.45), float(xga or 1.35))
+
+    from collections import defaultdict
+    team_gf: Dict[str, List[float]] = defaultdict(list)
+    team_ga: Dict[str, List[float]] = defaultdict(list)
+    lg_h: Dict[str, List[float]] = defaultdict(list)
+    lg_a: Dict[str, List[float]] = defaultdict(list)
+    all_h: List[float] = []
+    all_a: List[float] = []
+
+    n = 0
+    ll_sum = 0.0
+    brier_sum = 0.0
+    hit_1x2 = 0
+    hit_dc = 0
+    hit_o25 = 0
+    hit_btts = 0
+    shrink = 6.0
+    atk_w = 0.55
+
+    for lg, _dt, ht, at, hs, aws in rows:
+        hk, ak = str(ht).lower().strip(), str(at).lower().strip()
+        if len(all_h) >= 30:
+            g_h = sum(all_h) / len(all_h)
+            g_a = sum(all_a) / len(all_a)
+            if len(lg_h[lg]) >= 10:
+                w = len(lg_h[lg]) / (len(lg_h[lg]) + 15.0)
+                bh = w * (sum(lg_h[lg]) / len(lg_h[lg])) + (1.0 - w) * g_h
+                ba = w * (sum(lg_a[lg]) / len(lg_a[lg])) + (1.0 - w) * g_a
+            else:
+                bh, ba = g_h, g_a
+        else:
+            bh, ba = DEFAULT_HOME_GOALS, DEFAULT_AWAY_GOALS
+        b_avg = max(0.8, (bh + ba) / 2.0)
+
+        def est(k: str) -> Tuple[float, float]:
+            pa, pd_ = season_stats.get(k, (b_avg, b_avg))
+            gfs, gas = team_gf[k], team_ga[k]
+            if not gfs:
+                return pa, pd_
+            m_n = len(gfs)
+            ws = [math.exp(-0.22 * (m_n - 1 - i)) for i in range(m_n)]
+            wsum = sum(ws)
+            ra = sum(w * g for w, g in zip(ws, gfs)) / wsum
+            rd = sum(w * g for w, g in zip(ws, gas)) / wsum
+            return (shrink * pa + m_n * ra) / (shrink + m_n), (shrink * pd_ + m_n * rd) / (shrink + m_n)
+
+        h_att, h_def = est(hk)
+        a_att, a_def = est(ak)
+        lh = max(0.35, min(3.8, bh * ((h_att / b_avg) ** atk_w) * ((a_def / b_avg) ** (1.0 - atk_w))))
+        la = max(0.28, min(3.4, ba * ((a_att / b_avg) ** atk_w) * ((h_def / b_avg) ** (1.0 - atk_w))))
+        mk = compute_poisson_markets(lh, la, DIXON_COLES_RHO)
+
+        ph, pd_, pa_ = mk["probHome"], mk["probDraw"], mk["probAway"]
+        if hs > aws:
+            y = (1.0, 0.0, 0.0)
+            pt = ph
+            tcls = 0
+        elif hs == aws:
+            y = (0.0, 1.0, 0.0)
+            pt = pd_
+            tcls = 1
+        else:
+            y = (0.0, 0.0, 1.0)
+            pt = pa_
+            tcls = 2
+
+        ll_sum += -math.log(max(1e-6, pt))
+        brier_sum += (ph - y[0]) ** 2 + (pd_ - y[1]) ** 2 + (pa_ - y[2]) ** 2
+        pcls = 0 if (ph >= pd_ and ph >= pa_) else (1 if pd_ >= pa_ else 2)
+        if pcls == tcls:
+            hit_1x2 += 1
+        if mk["prob1X"] >= mk["probX2"]:
+            if hs >= aws:
+                hit_dc += 1
+        else:
+            if aws >= hs:
+                hit_dc += 1
+        if (mk["probOver25"] >= 0.5) == ((hs + aws) >= 3):
+            hit_o25 += 1
+        if (mk["probBtts"] >= 0.5) == (hs >= 1 and aws >= 1):
+            hit_btts += 1
+        n += 1
+
+        team_gf[hk].append(float(hs))
+        team_ga[hk].append(float(aws))
+        team_gf[ak].append(float(aws))
+        team_ga[ak].append(float(hs))
+        lg_h[lg].append(float(hs))
+        lg_a[lg].append(float(aws))
+        all_h.append(float(hs))
+        all_a.append(float(aws))
+
+    return {
+        "model": "Dixon-Coles v6 (ρ = -0.06 · Bayes k=6)",
+        "methodology": "Walk-forward cronológico sin fuga de datos",
+        "sampleSize": n,
+        "logLoss": round(ll_sum / n, 4),
+        "brier1x2": round(brier_sum / n, 4),
+        "acc1x2": round(hit_1x2 / n * 100.0, 1),
+        "accDoubleChance": round(hit_dc / n * 100.0, 1),
+        "accOver25": round(hit_o25 / n * 100.0, 1),
+        "accBtts": round(hit_btts / n * 100.0, 1),
+        "avgHomeGoals": round(sum(all_h) / len(all_h), 2),
+        "avgAwayGoals": round(sum(all_a) / len(all_a), 2),
     }
 
 
@@ -969,8 +1261,10 @@ def main() -> None:
     new_history_rows = 0
     matches_out: List[Dict[str, Any]] = []
 
+    now_art = datetime.now(timezone(timedelta(hours=-3)))
     with sqlite3.connect(DB_PATH) as conn:
         xg_index = load_xg_index(conn)
+        league_baselines, global_avg_h, global_avg_a = load_league_baselines(conn)
 
         for it in items:
             ev = it["event"]
@@ -993,14 +1287,58 @@ def main() -> None:
             a_score_str = _extract_score_str(ac)
             det = details_by_eid.get(eid, {})
 
-            if it["status"] == "finished":
+            raw_status_detail = str((ev.get("status") or comp.get("status") or {}).get("type", {}).get("shortDetail") or "")
+            translated_status = translate_status_text(raw_status_detail, it["status"])
+            ev_date_utc = str(ev.get("date") or "")
+            is_postponed = any(k in translated_status.lower() for k in POSTPONED_KEYWORDS)
+            effective_status = "postponed" if is_postponed else it["status"]
+
+            # Predict STRICTLY BEFORE ingesting finished score into DB (zero data leakage)
+            h_xg, h_xga, h_src = lookup_team_xg(h_name, xg_index)
+            a_xg, a_xga, a_src = lookup_team_xg(a_name, xg_index)
+            base_h, base_a, _lg_n = league_baselines.get(lg["slug"], (global_avg_h, global_avg_a, 0))
+            b_avg = max(0.85, (base_h + base_a) / 2.0)
+
+            lam_home = base_h * ((max(0.35, h_xg) / b_avg) ** 0.55) * ((max(0.35, a_xga) / b_avg) ** 0.45)
+            lam_away = base_a * ((max(0.35, a_xg) / b_avg) ** 0.55) * ((max(0.35, h_xga) / b_avg) ** 0.45)
+
+            h_form_ratio = compute_form_points_ratio(str(hc.get("form") or ""))
+            a_form_ratio = compute_form_points_ratio(str(ac.get("form") or ""))
+            if h_form_ratio is not None and a_form_ratio is not None:
+                f_diff = h_form_ratio - a_form_ratio
+                lam_home *= (1.0 + 0.05 * f_diff)
+                lam_away *= (1.0 - 0.05 * f_diff)
+
+            lam_home = round(max(0.35, min(3.8, lam_home)), 2)
+            lam_away = round(max(0.28, min(3.4, lam_away)), 2)
+            markets = compute_poisson_markets(lam_home, lam_away, DIXON_COLES_RHO)
+
+            if markets["prob1X"] >= markets["probX2"]:
+                dc_pick = f"Doble Oportunidad: {h_name} o Empate (1X)"
+                dc_short = "1X"
+                dc_prob = markets["prob1X"]
+            else:
+                dc_pick = f"Doble Oportunidad: Empate o {a_name} (X2)"
+                dc_short = "X2"
+                dc_prob = markets["probX2"]
+            dc_odds = _fair_odds(dc_prob)
+            confidence_tier, confidence_score = classify_confidence(dc_prob, markets, [h_src, a_src])
+            h_abbr = str(ht.get("abbreviation") or "")
+            a_abbr = str(at.get("abbreviation") or "")
+            odds_edge = parse_market_odds_edge(det.get("odds_details"), h_abbr, a_abbr, h_name, a_name, markets)
+
+            # Determine honest outcome check for valid finished matches
+            pick_outcome = None
+            if effective_status == "finished":
                 try:
                     hs = int(float(h_score_str))
                     aws = int(float(a_score_str))
+                    pick_outcome = "hit" if ((dc_short == "1X" and hs >= aws) or (dc_short == "X2" and aws >= hs)) else "miss"
                 except Exception:
                     hs, aws = 0, 0
                 exists = conn.execute("SELECT 1 FROM match_history_log WHERE event_id = ?", (eid,)).fetchone()
-                if not exists:
+                is_future_date = ev_date_utc > datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+                if not exists and not is_future_date:
                     conn.execute(
                         """
                         INSERT OR IGNORE INTO match_history_log
@@ -1012,7 +1350,7 @@ def main() -> None:
                             eid,
                             lg["slug"],
                             lg["name"],
-                            str(ev.get("date") or ""),
+                            ev_date_utc,
                             h_name,
                             a_name,
                             hs,
@@ -1029,8 +1367,8 @@ def main() -> None:
                     new_history_rows += 1
                     for t_name, gf, ga in [(h_name, hs, aws), (a_name, aws, hs)]:
                         cur_xg, cur_xga, _ = lookup_team_xg(t_name, xg_index)
-                        new_xg = round(0.85 * cur_xg + 0.15 * float(gf), 2)
-                        new_xga = round(0.85 * cur_xga + 0.15 * float(ga), 2)
+                        new_xg = round(0.86 * cur_xg + 0.14 * float(gf), 2)
+                        new_xga = round(0.86 * cur_xga + 0.14 * float(ga), 2)
                         key_db = t_name.lower().strip()
                         conn.execute(
                             """
@@ -1059,20 +1397,6 @@ def main() -> None:
                         """,
                         (tid, tname, lg["slug"], lg["name"], tcrest, json.dumps(tsquad, ensure_ascii=False)),
                     )
-
-            h_xg, h_xga, h_src = lookup_team_xg(h_name, xg_index)
-            a_xg, a_xga, a_src = lookup_team_xg(a_name, xg_index)
-            lam_home = round(max(0.45, min(3.4, (h_xg * 0.58 + a_xga * 0.42) * 1.08)), 2)
-            lam_away = round(max(0.35, min(3.1, (a_xg * 0.58 + h_xga * 0.42) * 0.94)), 2)
-            markets = compute_poisson_markets(lam_home, lam_away)
-
-            if markets["prob1X"] >= markets["probX2"]:
-                dc_pick = f"Doble Oportunidad: {h_name} o Empate (1X)"
-                dc_prob = markets["prob1X"]
-            else:
-                dc_pick = f"Doble Oportunidad: Empate o {a_name} (X2)"
-                dc_prob = markets["probX2"]
-            dc_odds = round(max(1.12, min(3.2, 0.94 / max(0.2, dc_prob))), 2)
 
             expected_corners = round(7.2 + 1.15 * (lam_home + lam_away), 1)
             corners_pick = "Más de 8.5 Córners" if expected_corners >= 9.6 else "Más de 7.5 Córners"
@@ -1116,10 +1440,18 @@ def main() -> None:
                     "leagueSlug": lg["slug"],
                     "league": lg["name"],
                     "leagueGroup": lg.get("group", "other"),
-                    "dateUtc": str(ev.get("date") or ""),
-                    "date": to_arg_time(str(ev.get("date") or "")),
-                    "status": it["status"],
-                    "statusText": translate_status_text(str((ev.get("status") or comp.get("status") or {}).get("type", {}).get("shortDetail") or ""), it["status"]),
+                    "dateUtc": ev_date_utc,
+                    "date": to_arg_time(ev_date_utc),
+                    "dateKey": date_key_and_bucket(ev_date_utc, effective_status, now_art)[0],
+                    "timeLabel": date_key_and_bucket(ev_date_utc, effective_status, now_art)[1],
+                    "timeBucket": date_key_and_bucket(ev_date_utc, effective_status, now_art)[2],
+                    "status": effective_status,
+                    "statusText": translated_status,
+                    "pickShort": dc_short,
+                    "pickOutcome": pick_outcome,
+                    "confidenceTier": confidence_tier,
+                    "confidenceScore": confidence_score,
+                    "oddsEdge": odds_edge,
                     "venue": str((comp.get("venue") or {}).get("fullName") or ""),
                     "home": h_name,
                     "away": a_name,
@@ -1157,11 +1489,14 @@ def main() -> None:
                     "markets": markets,
                     "marketOdds": det.get("odds_details"),
                     "overUnderLine": det.get("over_under"),
-                    "analysis": f"Modelo Poisson + historial ({h_src} / {a_src}). Marcador probable {markets['likelyScore']}.",
+                    "analysis": f"Dixon-Coles v6 (ρ={DIXON_COLES_RHO}) · Base liga {base_h:.2f}/{base_a:.2f} goles · Confianza {confidence_tier} ({confidence_score}/100). Marcador probable {markets['likelyScore']}.",
                 }
             )
 
+        # Clean any accidentally logged future/cancelled match records
+        conn.execute("DELETE FROM match_history_log WHERE match_date_utc > ?", (datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),))
         conn.commit()
+        calibration = run_walk_forward_calibration(conn)
         clubs_synced = sync_all_club_directories(conn, now_utc)
         conn.execute("PRAGMA wal_checkpoint(TRUNCATE);")
         total_cache_teams = conn.execute("SELECT COUNT(*) FROM cache_xg").fetchone()[0]
@@ -1230,11 +1565,13 @@ def main() -> None:
         "live": sum(1 for m in matches_out if m["status"] == "live"),
         "scheduled": sum(1 for m in matches_out if m["status"] == "scheduled"),
         "finished": sum(1 for m in matches_out if m["status"] == "finished"),
+        "postponed": sum(1 for m in matches_out if m["status"] == "postponed"),
     }
 
     payload = {
-        "engineVersion": "5.3.0-CAMPO90",
+        "engineVersion": "6.0.0-CAMPO90-DC",
         "lastUpdated": datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M ART"),
+        "calibration": calibration,
         "statusCounts": status_counts,
         "dbStats": {
             "teamsInXgCache": total_cache_teams,
@@ -1257,6 +1594,7 @@ def main() -> None:
             {
                 "lastUpdated": payload["lastUpdated"],
                 "dbStats": payload["dbStats"],
+                "calibration": calibration,
                 "recentLoggedMatches": hist_sample,
                 "rosters": roster_export,
             },

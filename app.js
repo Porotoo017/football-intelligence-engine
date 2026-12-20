@@ -217,13 +217,18 @@
   const state = {
     activeTab: 'matches',
     selectedLeague: 'all',
-    selectedStatus: 'all',
+    selectedStatus: 'all', // 'all' | 'live' | 'today' | 'upcoming' | 'finished' | 'postponed'
+    groupMode: 'date', // 'date' | 'league'
+    searchQuery: '',
+    onlyAlta: false,
+    onlyEv: false,
     selectedRosterLeague: 'all',
     selectedStandingsLeague: 'arg.1',
     rosterShowAll: false,
     matches: [],
     rosters: [],
     historyLog: [],
+    calibration: null,
     standingsCache: {},
     standingsLoading: false,
     standingsError: '',
@@ -486,14 +491,101 @@
     if (dEl) dEl.textContent = msg;
   }
 
+  function getTodayArtKey() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Argentina/Buenos_Aires',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(new Date());
+      return parts; // YYYY-MM-DD
+    } catch {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  function dateKeyFromUtc(iso) {
+    if (!iso) return '';
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Argentina/Buenos_Aires',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(new Date(iso));
+    } catch {
+      return '';
+    }
+  }
+
+  function timeLabelFromUtc(iso) {
+    if (!iso) return '--:--';
+    try {
+      return new Intl.DateTimeFormat('es-AR', {
+        timeZone: 'America/Argentina/Buenos_Aires',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(new Date(iso));
+    } catch {
+      return '--:--';
+    }
+  }
+
+  function formatDayHeader(dateKey) {
+    if (!dateKey || dateKey.length < 10) return 'Sin fecha';
+    const todayKey = getTodayArtKey();
+    const tDate = new Date(todayKey + 'T12:00:00Z');
+    const mDate = new Date(dateKey + 'T12:00:00Z');
+    const diffDays = Math.round((mDate.getTime() - tDate.getTime()) / 86400000);
+    const labelDate = mDate.toLocaleDateString('es-AR', {
+      timeZone: 'UTC',
+      weekday: 'short',
+      day: '2-digit',
+      month: '2-digit',
+    }).replace('.', '');
+    const cap = labelDate.charAt(0).toUpperCase() + labelDate.slice(1);
+    if (diffDays === 0) return `Hoy · ${cap}`;
+    if (diffDays === 1) return `Mañana · ${cap}`;
+    if (diffDays === -1) return `Ayer · ${cap}`;
+    return cap;
+  }
+
+  function isPostponedStatusText(txt) {
+    const low = String(txt || '').toLowerCase();
+    return /(postergad|cancelad|suspendid|postponed|canceled|cancelled|suspended|abandoned)/.test(low);
+  }
+
+  function getMatchTimeGroup(m) {
+    if (m.status === 'postponed' || isPostponedStatusText(m.statusText)) return 'postponed';
+    if (m.status === 'live') return 'live';
+    if (m.status === 'finished') return 'finished';
+    const todayKey = getTodayArtKey();
+    const dkey = m.dateKey || dateKeyFromUtc(m.dateUtc);
+    if (dkey && dkey > todayKey) return 'upcoming';
+    return 'today';
+  }
+
   function getStatusCounts(list) {
-    let live = 0, scheduled = 0, finished = 0;
+    let live = 0, today = 0, upcoming = 0, finished = 0, postponed = 0;
     (list || []).forEach((m) => {
-      if (m.status === 'live') live++;
-      else if (m.status === 'scheduled') scheduled++;
+      const g = getMatchTimeGroup(m);
+      if (g === 'live') live++;
+      else if (g === 'today') today++;
+      else if (g === 'upcoming') upcoming++;
+      else if (g === 'postponed') postponed++;
       else finished++;
     });
-    return { live, scheduled, finished, total: live + scheduled + finished };
+    return {
+      live,
+      today,
+      upcoming,
+      scheduled: today + upcoming,
+      finished,
+      postponed,
+      total: live + today + upcoming + finished + postponed,
+    };
   }
 
   function matchesLeagueFilter(m, filterKey) {
@@ -543,37 +635,37 @@
     const desc = document.getElementById('hero-desc');
     if (img && eye && title && desc) {
       if (state.selectedLeague === 'group:mls' || state.selectedLeague === 'usa.1') {
-        img.src = './assets/mls_spotlight.jpg?v=5.3';
+        img.src = './assets/mls_spotlight.jpg?v=6.0';
         eye.textContent = 'Major League Soccer · EE.UU.';
         title.textContent = 'MLS · Partidos, Playoffs y Conferencias';
         desc.textContent = 'Seguimiento completo de la MLS: cruces en vivo, calendario de clubes, rematadores al arco, estadios y tablas Este y Oeste.';
       } else if (state.selectedLeague === 'group:uefa' || state.selectedLeague === 'group:nat' || state.selectedLeague === 'fifa.world') {
-        img.src = './assets/tunnel_bench.jpg?v=5.3';
+        img.src = './assets/tunnel_bench.jpg?v=6.0';
         eye.textContent = state.selectedLeague === 'group:uefa' ? 'Competiciones UEFA' : 'Mundial · Eliminatorias · Amistosos';
         title.textContent = state.selectedLeague === 'group:uefa' ? 'UEFA · Champions, Europa y Conference' : 'Selecciones, Eliminatorias y Mundial';
-        desc.textContent = 'Probabilidades 1X2 por Poisson, alineaciones confirmadas, mercados de goles, córners y top rematadores.';
+        desc.textContent = 'Probabilidades 1X2 por Dixon-Coles v6, alineaciones confirmadas, mercados de goles, córners y top rematadores.';
       } else if (state.selectedLeague === 'group:arg' || (state.selectedLeague || '').startsWith('arg.')) {
-        img.src = './assets/hero_aerial.jpg?v=5.3';
+        img.src = './assets/hero_aerial.jpg?v=6.0';
         eye.textContent = 'Fútbol Argentino · LPF y Nacional B';
         title.textContent = 'Liga Profesional, Nacional B, Copa y Amistosos';
         desc.textContent = 'Horarios de Argentina (ART), peso de localía, promedios de remates al arco, tablas y planteles oficiales.';
       } else if (state.selectedLeague === 'group:conmebol' || (state.selectedLeague || '').startsWith('conmebol.')) {
-        img.src = './assets/hero_aerial.jpg?v=5.3';
+        img.src = './assets/hero_aerial.jpg?v=6.0';
         eye.textContent = 'CONMEBOL Sudamérica';
         title.textContent = 'Copa Libertadores, Sudamericana y Recopa';
         desc.textContent = 'Cruces continentales en vivo, tablas de grupos, modelos de goles y rematadores clave.';
       } else if (state.selectedLeague === 'group:euro_dom' || state.selectedLeague === 'por.1') {
-        img.src = './assets/tunnel_bench.jpg?v=5.3';
+        img.src = './assets/tunnel_bench.jpg?v=6.0';
         eye.textContent = 'Europa Completa y Liga Portuguesa';
         title.textContent = 'Portugal, Premier, LaLiga, Serie A, Bundesliga y más';
         desc.textContent = 'Todas las ligas europeas de primera y segunda división con probabilidades 1X2, xG y planteles.';
       } else if (state.selectedLeague === 'group:latam') {
-        img.src = './assets/hero_aerial.jpg?v=5.3';
+        img.src = './assets/hero_aerial.jpg?v=6.0';
         eye.textContent = 'Latinoamérica y Brasileirão';
         title.textContent = 'Brasileirão, México, Colombia, Uruguay, Chile y toda América';
         desc.textContent = 'Toda la actividad latinoamericana con tablas actualizadas, cuotas y rematadores al arco.';
       } else {
-        img.src = './assets/hero_aerial.jpg?v=5.3';
+        img.src = './assets/hero_aerial.jpg?v=6.0';
         eye.textContent = 'Cobertura Global en Vivo';
         title.textContent = 'Fútbol Argentino, Copas y Ligas del Mundo';
         desc.textContent = 'Liga Profesional, Nacional B, Copa Argentina, Libertadores, Sudamericana, Ligas de Europa, Portugal, UEFA, Brasileirão, Latinoamérica, MLS, Eliminatorias y Mundial.';
@@ -676,7 +768,11 @@
     const stType = ((ev.status && ev.status.type) || (comp.status && comp.status.type) || {});
     const rawState = String(stType.state || 'pre').toLowerCase();
     const completed = Boolean(stType.completed);
-    const status = rawState === 'post' || completed ? 'finished' : rawState === 'in' ? 'live' : 'scheduled';
+    const translatedSt = translateStatusText(stType.shortDetail || stType.detail || (prev && prev.statusText) || '', rawState === 'post' || completed ? 'finished' : rawState === 'in' ? 'live' : 'scheduled');
+    const status = isPostponedStatusText(translatedSt) ? 'postponed' : (rawState === 'post' || completed ? 'finished' : rawState === 'in' ? 'live' : 'scheduled');
+    const dUtc = ev.date || (prev && prev.dateUtc) || '';
+    const dKey = dateKeyFromUtc(dUtc) || (prev && prev.dateKey) || '';
+    const tLabel = timeLabelFromUtc(dUtc) || (prev && prev.timeLabel) || '';
 
     const hScore = hc.score != null ? (typeof hc.score === 'object' ? (hc.score.displayValue || hc.score.value || '0') : hc.score) : (prev ? prev.homeScore : '0');
     const aScore = ac.score != null ? (typeof ac.score === 'object' ? (ac.score.displayValue || ac.score.value || '0') : ac.score) : (prev ? prev.awayScore : '0');
@@ -687,11 +783,17 @@
         league: lg.name,
         leagueGroup: lg.group,
         status,
-        statusText: translateStatusText(stType.shortDetail || stType.detail || prev.statusText || '', status),
+        statusText: translatedSt,
+        dateKey: dKey,
+        timeLabel: tLabel,
+        pickOutcome: status === 'finished' && prev.pickShort ? (
+          (prev.pickShort === '1X' && Number(hScore) >= Number(aScore)) || (prev.pickShort === 'X2' && Number(aScore) >= Number(hScore))
+            ? 'hit' : 'miss'
+        ) : (status === 'finished' ? prev.pickOutcome : null),
         homeScore: String(hScore != null ? hScore : '0'),
         awayScore: String(aScore != null ? aScore : '0'),
         venue: (comp.venue && comp.venue.fullName) || prev.venue || '',
-        dateUtc: ev.date || prev.dateUtc || '',
+        dateUtc: dUtc,
         date: ev.date ? formatArgDate(ev.date) : prev.date,
       });
     }
@@ -750,6 +852,7 @@
         if (Array.isArray(hist.rosters)) state.rosters = hist.rosters;
         if (Array.isArray(hist.recentLoggedMatches)) state.historyLog = hist.recentLoggedMatches;
         if (hist.dbStats) state.dbStats = hist.dbStats;
+        if (hist.calibration && !state.calibration) state.calibration = hist.calibration;
       }
       if (outRes.ok) {
         const out = await outRes.json();
@@ -759,6 +862,7 @@
           })));
         }
         if (out.dbStats) state.dbStats = out.dbStats;
+        if (out.calibration) state.calibration = out.calibration;
         if (out.lastUpdated) state.lastUpdated = out.lastUpdated;
       }
       updateAccurateStatusHeader();
@@ -923,17 +1027,37 @@
 
     const byLeagueList = state.matches.filter((m) => matchesLeagueFilter(m, state.selectedLeague));
     const sc = getStatusCounts(byLeagueList);
+    const sLive = document.getElementById('strip-live');
+    const sToday = document.getElementById('strip-today');
+    const sUp = document.getElementById('strip-upcoming');
+    const sFin = document.getElementById('strip-finished');
+    const sAcc = document.getElementById('strip-acc');
+    const sAccLbl = document.getElementById('strip-acc-lbl');
+    if (sLive) sLive.textContent = String(sc.live);
+    if (sToday) sToday.textContent = String(sc.today);
+    if (sUp) sUp.textContent = String(sc.upcoming);
+    if (sFin) sFin.textContent = String(sc.finished);
+    if (sAcc && state.calibration && state.calibration.accDoubleChance != null) {
+      sAcc.textContent = `${state.calibration.accDoubleChance}%`;
+      if (sAccLbl) sAccLbl.textContent = `Doble Op. (${state.calibration.sampleSize} pj)`;
+    }
+
     const statuses = [
-      { id: 'all', label: `Todos (${sc.total})` },
-      { id: 'live', label: `En Vivo (${sc.live})` },
-      { id: 'scheduled', label: `Próximos (${sc.scheduled})` },
-      { id: 'finished', label: `Finalizados (${sc.finished})` },
+      { id: 'all', label: 'Todo ordenado', count: sc.total, live: false },
+      { id: 'live', label: 'En vivo', count: sc.live, live: true },
+      { id: 'today', label: 'Hoy', count: sc.today, live: false },
+      { id: 'upcoming', label: 'Próximos días', count: sc.upcoming, live: false },
+      { id: 'finished', label: 'Resultados', count: sc.finished, live: false },
     ];
+    if (sc.postponed > 0) {
+      statuses.push({ id: 'postponed', label: 'Postergados', count: sc.postponed, live: false });
+    }
     const sBox = document.getElementById('status-chips');
     if (sBox) {
       sBox.innerHTML = statuses.map((st) => {
-        const cls = st.id === state.selectedStatus ? 'seg-btn active' : 'seg-btn';
-        return `<button class="${cls}" data-status="${escHtml(st.id)}" type="button">${escHtml(st.label)}</button>`;
+        const cls = `tl-tab${st.live ? ' tl-live' : ''}${st.id === state.selectedStatus ? ' active' : ''}`;
+        const dot = st.live && st.count > 0 ? '<span class="live-dot" aria-hidden="true"></span>' : '';
+        return `<button class="${cls}" data-status="${escHtml(st.id)}" type="button">${dot}<span>${escHtml(st.label)}</span><span class="tl-cnt">${st.count}</span></button>`;
       }).join('');
       sBox.querySelectorAll('button').forEach((b) => {
         b.onclick = () => {
@@ -985,121 +1109,243 @@
       </div>`;
   }
 
+  function matchPassesV6Filters(m) {
+    if (!matchesLeagueFilter(m, state.selectedLeague)) return false;
+    const grp = getMatchTimeGroup(m);
+    if (state.selectedStatus !== 'all' && grp !== state.selectedStatus) return false;
+    if (state.onlyAlta && m.confidenceTier !== 'Alta') return false;
+    if (state.onlyEv && !(m.oddsEdge && m.oddsEdge.hasValue)) return false;
+    const q = String(state.searchQuery || '').trim().toLowerCase();
+    if (q) {
+      const hay = `${m.home} ${m.away} ${m.league} ${m.venue || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }
+
+  function renderMatchRowHtml(m) {
+    const mk = getMatchMarkets(m);
+    const inParlay = state.parlayLegs.some((l) => l.matchId === m.id);
+    const isLive = m.status === 'live';
+    const isFin = m.status === 'finished';
+    const isPost = m.status === 'postponed' || isPostponedStatusText(m.statusText);
+    const tLabel = m.timeLabel || timeLabelFromUtc(m.dateUtc) || '--:--';
+    const clockText = isLive ? (m.statusText || 'EN VIVO') : (isPost ? (m.statusText || 'Post.') : (isFin ? 'FIN' : tLabel));
+    const clockCls = isLive ? 'mr-clock is-live' : (isFin || isPost ? 'mr-clock is-fin' : 'mr-clock');
+
+    const scoreHtml = (isLive || isFin)
+      ? `<div class="mr-scorebox${isLive ? ' is-live' : ''}">${escHtml(m.homeScore)}–${escHtml(m.awayScore)}</div>`
+      : `<div class="mr-scorebox is-sched">${isPost ? 'POST' : escHtml(m.likelyScore || mk.likelyScore || 'vs')}</div>`;
+
+    const pickShort = m.pickShort || (mk.prob1X >= mk.probX2 ? '1X' : 'X2');
+    const probText = escHtml(m.probability || `${Math.round(Math.max(mk.prob1X, mk.probX2) * 100)}%`);
+    const tier = m.confidenceTier || 'Media';
+    const tierCls = tier === 'Alta' ? 'tier-alta' : (tier === 'Ajustada' ? 'tier-ajustada' : 'tier-media');
+
+    const lamH = (m.xgModel && m.xgModel.lambdaHome != null) ? Number(m.xgModel.lambdaHome).toFixed(2) : '-';
+    const lamA = (m.xgModel && m.xgModel.lambdaAway != null) ? Number(m.xgModel.lambdaAway).toFixed(2) : '-';
+
+    let outcomeHtml = '';
+    if (isFin && m.pickOutcome === 'hit') {
+      outcomeHtml = '<span class="mr-outcome-hit">✓ Acierto</span>';
+    } else if (isFin && m.pickOutcome === 'miss') {
+      outcomeHtml = '<span class="mr-outcome-miss">× Fallo</span>';
+    } else if (m.oddsEdge && m.oddsEdge.hasValue) {
+      outcomeHtml = `<span class="mr-ev">EV +${m.oddsEdge.edgePct}%</span>`;
+    } else {
+      outcomeHtml = `<span>Est. ${escHtml(m.likelyScore || mk.likelyScore || '-')}</span>`;
+    }
+
+    const canAdd = !isFin && !isPost;
+    return `
+      <div class="match-row-v6${isLive ? ' is-live' : ''}" data-open-match="${escHtml(m.id)}" role="button" tabindex="0">
+        <div class="mr-time">
+          <span class="${clockCls}">${escHtml(clockText)}</span>
+          <span class="mr-league-mini" title="${escHtml(m.league)}">${escHtml(m.league)}</span>
+        </div>
+        <div class="mr-matchup">
+          <div class="mr-team home">
+            <span class="mr-team-name" title="${escHtml(m.home)}">${escHtml(m.home)}</span>
+            ${crestImgTag(m.homeCrest, m.home, 'mr-crest')}
+          </div>
+          ${scoreHtml}
+          <div class="mr-team away">
+            ${crestImgTag(m.awayCrest, m.away, 'mr-crest')}
+            <span class="mr-team-name" title="${escHtml(m.away)}">${escHtml(m.away)}</span>
+          </div>
+        </div>
+        <div class="mr-pick">
+          <div class="mr-pick-main"><span>${escHtml(pickShort)}</span> <span class="mono" style="color:var(--cobalt);">${probText}</span></div>
+          <div class="mr-pick-sub">${outcomeHtml} · c.${escHtml(m.odds || '-')}</div>
+        </div>
+        <div class="mr-xg">
+          <span class="mr-xg-val">xG ${lamH}–${lamA}</span>
+          <span class="mr-conf ${tierCls}">${escHtml(tier)}</span>
+        </div>
+        <div class="mr-actions">
+          <button class="mr-add-btn${inParlay ? ' in-parlay' : ''}" data-add-leg="${escHtml(m.id)}" type="button" ${canAdd ? '' : 'disabled'} title="${inParlay ? 'Quitar de combinada' : 'Agregar a combinada'}">${inParlay ? '✓' : '+'}</button>
+        </div>
+      </div>`;
+  }
+
+  function renderGroupedBlocks(items, mode, dateSortDir) {
+    if (!items.length) return '';
+    if (mode === 'league') {
+      const map = new Map();
+      items.forEach((m) => {
+        const key = m.leagueSlug || m.league || 'other';
+        if (!map.has(key)) map.set(key, { title: m.league || key, prio: getLeaguePriority(m), rows: [] });
+        map.get(key).rows.push(m);
+      });
+      const groups = Array.from(map.values()).sort((a, b) => a.prio - b.prio || a.title.localeCompare(b.title));
+      return groups.map((g) => {
+        const sorted = g.rows.slice().sort((a, b) => {
+          const ta = a.dateUtc || '';
+          const tb = b.dateUtc || '';
+          return dateSortDir === 'desc' ? tb.localeCompare(ta) : ta.localeCompare(tb);
+        });
+        const hits = sorted.filter((x) => x.pickOutcome === 'hit').length;
+        const evalN = sorted.filter((x) => x.pickOutcome === 'hit' || x.pickOutcome === 'miss').length;
+        const meta = evalN > 0 ? `${sorted.length} pj · ${hits}/${evalN} aciertos` : `${sorted.length} pj`;
+        return `
+          <div class="day-block">
+            <div class="day-block-head">
+              <span>${escHtml(g.title)}</span>
+              <span class="day-block-sub">${meta}</span>
+            </div>
+            ${sorted.map(renderMatchRowHtml).join('')}
+          </div>`;
+      }).join('');
+    }
+
+    // Group by ART dateKey
+    const map = new Map();
+    items.forEach((m) => {
+      const dk = m.dateKey || dateKeyFromUtc(m.dateUtc) || 'sin-fecha';
+      if (!map.has(dk)) map.set(dk, []);
+      map.get(dk).push(m);
+    });
+    const keys = Array.from(map.keys()).sort((a, b) => dateSortDir === 'desc' ? b.localeCompare(a) : a.localeCompare(b));
+    return keys.map((dk) => {
+      const rows = map.get(dk).slice().sort((a, b) => {
+        const ta = a.dateUtc || '';
+        const tb = b.dateUtc || '';
+        if (ta !== tb) return dateSortDir === 'desc' ? tb.localeCompare(ta) : ta.localeCompare(tb);
+        return getLeaguePriority(a) - getLeaguePriority(b);
+      });
+      const hits = rows.filter((x) => x.pickOutcome === 'hit').length;
+      const evalN = rows.filter((x) => x.pickOutcome === 'hit' || x.pickOutcome === 'miss').length;
+      const meta = evalN > 0 ? `${rows.length} partidos · ${hits}/${evalN} aciertos (${Math.round(hits / evalN * 100)}%)` : `${rows.length} partidos`;
+      return `
+        <div class="day-block">
+          <div class="day-block-head">
+            <span>${escHtml(formatDayHeader(dk))}</span>
+            <span class="day-block-sub">${meta}</span>
+          </div>
+          ${rows.map(renderMatchRowHtml).join('')}
+        </div>`;
+    }).join('');
+  }
+
   function renderMatches() {
     updateHeroForContext();
     const list = document.getElementById('matches-list');
     const counter = document.getElementById('summary-counter');
-    const updatedTag = document.getElementById('last-updated-tag');
+    const updTag = document.getElementById('last-updated-tag');
+    if (updTag) updTag.textContent = state.lastUpdated;
+
+    const filtered = state.matches.filter(matchPassesV6Filters);
+    if (counter) {
+      const modeLbl = state.groupMode === 'date' ? 'por fecha' : 'por liga';
+      counter.textContent = `${filtered.length} partidos mostrados (${modeLbl})`;
+    }
     if (!list) return;
 
-    const filtered = sortMatchesByPriority(
-      state.matches.filter((m) => {
-        if (!matchesLeagueFilter(m, state.selectedLeague)) return false;
-        if (state.selectedStatus !== 'all' && m.status !== state.selectedStatus) return false;
-        return true;
-      })
-    );
-
-    const fc = getStatusCounts(filtered);
-    if (counter) {
-      counter.textContent = `${filtered.length} partidos (${fc.live} en vivo · ${fc.scheduled} próximos · ${fc.finished} fin.)`;
-    }
-    if (updatedTag) updatedTag.textContent = state.lastUpdated;
-
     if (filtered.length === 0) {
-      list.innerHTML = `
-        <div class="panel-card" style="grid-column:1/-1;text-align:center;padding:34px 20px;">
-          <p style="color:var(--muted);font-size:0.94rem;margin-bottom:14px;">No hay partidos ${state.selectedStatus === 'live' ? 'en vivo en este instante ' : ''}para este filtro.</p>
-          <button id="empty-reset-btn" class="btn btn-primary" type="button">Mostrar todos los partidos</button>
-        </div>`;
-      const rb = document.getElementById('empty-reset-btn');
-      if (rb) rb.onclick = () => {
-        state.selectedLeague = 'all';
-        state.selectedStatus = 'all';
-        renderChips();
-        renderMatches();
-      };
+      list.innerHTML = `<div class="empty-state-v6">No hay partidos que coincidan con el filtro actual. Probá cambiar el momento temporal, la liga o limpiar la búsqueda.</div>`;
       return;
     }
 
-    list.innerHTML = filtered.map((m) => {
-      const stCls = m.status === 'live' ? 'is-live' : m.status === 'scheduled' ? 'is-scheduled' : '';
-      const liveDot = m.status === 'live' ? '<span class="live-dot" aria-hidden="true"></span>' : '';
-      const inParlay = state.parlayLegs.some((l) => l.matchId === m.id);
-      const mk = getMatchMarkets(m);
-      const split = getNormalized1X2(mk);
+    const liveItems = filtered.filter((m) => getMatchTimeGroup(m) === 'live');
+    const todayItems = filtered.filter((m) => getMatchTimeGroup(m) === 'today');
+    const upcomingItems = filtered.filter((m) => getMatchTimeGroup(m) === 'upcoming');
+    const finishedItems = filtered.filter((m) => getMatchTimeGroup(m) === 'finished');
+    const postponedItems = filtered.filter((m) => getMatchTimeGroup(m) === 'postponed');
 
-      return `
-        <article class="match-card">
-          <div class="match-meta-row">
-            <span class="match-league">${escHtml(m.league)} · ${escHtml(m.date)}</span>
-            <span class="match-state ${stCls}">${liveDot}${escHtml(translateStatusText(m.statusText, m.status))}</span>
+    const finHits = finishedItems.filter((x) => x.pickOutcome === 'hit').length;
+    const finEval = finishedItems.filter((x) => x.pickOutcome === 'hit' || x.pickOutcome === 'miss').length;
+
+    const sections = [];
+    if (liveItems.length > 0) {
+      sections.push(`
+        <section class="tl-group" aria-label="Partidos en vivo">
+          <div class="tl-section-head">
+            <h2 class="tl-section-title live-head"><span class="live-dot" aria-hidden="true"></span>En vivo ahora</h2>
+            <span class="tl-section-meta">${liveItems.length} en juego</span>
           </div>
-
-          <div class="matchup-row">
-            <div class="club-col">
-              <div class="crest-disc">${crestImgTag(m.homeCrest, m.home)}</div>
-              <span class="club-name">${escHtml(m.home)}</span>
-              ${renderFormStrip(m.homeForm)}
-            </div>
-
-            <div class="score-mid">
-              <div class="score-num">${m.status === 'scheduled' ? 'VS' : `${escHtml(m.homeScore)} - ${escHtml(m.awayScore)}`}</div>
-              <div class="score-proj mono">Est. ${escHtml(m.likelyScore || mk.likelyScore || '-')}</div>
-            </div>
-
-            <div class="club-col away">
-              <div class="crest-disc">${crestImgTag(m.awayCrest, m.away)}</div>
-              <span class="club-name">${escHtml(m.away)}</span>
-              ${renderFormStrip(m.awayForm)}
-            </div>
+          ${renderGroupedBlocks(liveItems, state.groupMode, 'asc')}
+        </section>`);
+    }
+    if (todayItems.length > 0) {
+      sections.push(`
+        <section class="tl-group" aria-label="Partidos por jugar hoy">
+          <div class="tl-section-head">
+            <h2 class="tl-section-title">Por jugar hoy</h2>
+            <span class="tl-section-meta">${todayItems.length} ordenados por hora ART</span>
           </div>
-
-          <div class="hairline"></div>
-
-          <div class="split-1x2">
-            <div class="split-bar" aria-hidden="true">
-              <div class="split-h" style="width:${split.pctH}%;"></div>
-              <div class="split-d" style="width:${split.pctD}%;"></div>
-              <div class="split-a" style="width:${split.pctA}%;"></div>
-            </div>
-            <div class="split-labels mono">
-              <span>1 Local ${split.pctH}%</span>
-              <span>X ${split.pctD}%</span>
-              <span>2 Visita ${split.pctA}%</span>
-            </div>
+          ${renderGroupedBlocks(todayItems, state.groupMode, 'asc')}
+        </section>`);
+    }
+    if (upcomingItems.length > 0) {
+      sections.push(`
+        <section class="tl-group" aria-label="Próximos días">
+          <div class="tl-section-head">
+            <h2 class="tl-section-title">Próximos días</h2>
+            <span class="tl-section-meta">${upcomingItems.length} programados</span>
           </div>
-
-          <div class="pick-row">
-            <span class="pick-label">${escHtml(m.prediction)}</span>
-            <span class="pick-odds">${escHtml(m.probability)} · ${escHtml(m.odds)}</span>
+          ${renderGroupedBlocks(upcomingItems, state.groupMode, 'asc')}
+        </section>`);
+    }
+    if (finishedItems.length > 0) {
+      const finMeta = finEval > 0
+        ? `${finishedItems.length} jugados · ${finHits}/${finEval} aciertos (${Math.round(finHits / finEval * 100)}%)`
+        : `${finishedItems.length} jugados`;
+      sections.push(`
+        <section class="tl-group" aria-label="Resultados recientes">
+          <div class="tl-section-head">
+            <h2 class="tl-section-title">Resultados recientes</h2>
+            <span class="tl-section-meta">${finMeta}</span>
           </div>
-
-          <div class="stat-grid-4">
-            <div class="stat-pair"><span>Goles</span><strong>${escHtml(m.goals)}</strong></div>
-            <div class="stat-pair"><span>Córners</span><strong>${escHtml(m.corners)}</strong></div>
-            <div class="stat-pair"><span>Tarjetas</span><strong>${escHtml(m.cards || '3.5+')}</strong></div>
-            <div class="stat-pair"><span>Remates</span><strong>${escHtml(m.shots)}</strong></div>
+          ${renderGroupedBlocks(finishedItems, state.groupMode, 'desc')}
+        </section>`);
+    }
+    if (postponedItems.length > 0) {
+      sections.push(`
+        <section class="tl-group" aria-label="Postergados y cancelados">
+          <div class="tl-section-head">
+            <h2 class="tl-section-title" style="color:var(--muted);">Postergados / Cancelados</h2>
+            <span class="tl-section-meta">${postponedItems.length} excluidos del análisis</span>
           </div>
+          ${renderGroupedBlocks(postponedItems, state.groupMode, 'desc')}
+        </section>`);
+    }
 
-          <div class="hairline"></div>
-
-          ${renderShootersCardHtml(m)}
-
-          <p class="note-text">${escHtml(m.analysis)}</p>
-
-          <div class="card-actions">
-            <button class="btn" data-detail="${escHtml(m.id)}" type="button">Ficha y XI</button>
-            <button class="btn ${inParlay ? 'btn-copper' : 'btn-primary'}" data-add-leg="${escHtml(m.id)}" type="button">${inParlay ? 'En Boleto' : '+ Combinada'}</button>
-          </div>
-        </article>`;
-    }).join('');
+    list.innerHTML = sections.join('');
 
     list.querySelectorAll('[data-add-leg]').forEach((btn) => {
-      btn.onclick = () => toggleParlayLeg(btn.getAttribute('data-add-leg'));
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        toggleParlayLeg(btn.getAttribute('data-add-leg'));
+      };
     });
-    list.querySelectorAll('[data-detail]').forEach((btn) => {
-      btn.onclick = () => void openMatchDetail(btn.getAttribute('data-detail'));
+    list.querySelectorAll('[data-open-match]').forEach((row) => {
+      row.onclick = () => void openMatchDetail(row.getAttribute('data-open-match'));
+      row.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          void openMatchDetail(row.getAttribute('data-open-match'));
+        }
+      };
     });
   }
 
@@ -1179,11 +1425,17 @@
   }
 
   function autoBuildParlay() {
-    const candidates = sortMatchesByPriority(
-      state.matches.filter((m) => m.status === 'scheduled' || m.status === 'live')
-    )
+    const candidates = state.matches
+      .filter((m) => (m.status === 'scheduled' || m.status === 'live') && !isPostponedStatusText(m.statusText))
       .slice()
-      .sort((a, b) => (parseFloat(b.probability) || 0) - (parseFloat(a.probability) || 0) || (getLeaguePriority(a) - getLeaguePriority(b)))
+      .sort((a, b) => {
+        const evA = a.oddsEdge && a.oddsEdge.hasValue ? 1 : 0;
+        const evB = b.oddsEdge && b.oddsEdge.hasValue ? 1 : 0;
+        if (evB !== evA) return evB - evA;
+        const sA = a.confidenceScore || (parseFloat(a.probability) || 0);
+        const sB = b.confidenceScore || (parseFloat(b.probability) || 0);
+        return sB - sA || (getLeaguePriority(a) - getLeaguePriority(b));
+      })
       .slice(0, 4);
     state.parlayLegs = candidates.map((m) => ({
       matchId: m.id,
@@ -1370,9 +1622,9 @@
     const body = document.getElementById('modal-body');
 
     if (heroImg) {
-      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=5.3';
-      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=5.3';
-      else heroImg.src = './assets/ball_penalty.jpg?v=5.3';
+      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=6.0';
+      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=6.0';
+      else heroImg.src = './assets/ball_penalty.jpg?v=6.0';
     }
     if (title) title.textContent = `${m.home} vs ${m.away}`;
     if (subHeader) {
@@ -1506,20 +1758,50 @@
             <span class="mono" style="color:var(--muted);font-size:0.74rem;">${escHtml(p.position)}${p.totalShots > 0 ? ` · ${p.totalShots} rem` : ''}</span>
           </div>`).join('');
 
+    const topScoresArr = Array.isArray(mk.topScores) && mk.topScores.length
+      ? mk.topScores
+      : [{ score: m.likelyScore || mk.likelyScore || '1-1', prob: 0.12 }];
+    const edgeObj = m.oddsEdge;
+    const edgeHtml = edgeObj ? `
+      <div class="edge-banner${edgeObj.hasValue ? '' : ' neutral'}">
+        <div>
+          <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:${edgeObj.hasValue ? 'var(--win)' : 'var(--muted)'};">
+            ${edgeObj.hasValue ? 'Ventaja matemática detectada (EV+)' : 'Comparación cuota mercado vs modelo'}
+          </div>
+          <div style="font-size:0.84rem;color:var(--text);">
+            Mercado: <strong class="mono">${escHtml(edgeObj.raw)}</strong> (${Math.round(edgeObj.impliedProb * 100)}% impl.) · Modelo: <strong class="mono">${Math.round(edgeObj.modelProb * 100)}%</strong>
+          </div>
+        </div>
+        <div class="mono" style="font-size:1.1rem;font-weight:800;color:${edgeObj.edgePct >= 0 ? 'var(--win)' : 'var(--live)'};">
+          ${edgeObj.edgePct >= 0 ? '+' : ''}${edgeObj.edgePct}% edge
+        </div>
+      </div>` : '';
+
     const renderResumenTab = () => `
-      <div class="panel-card" style="padding:16px;margin-bottom:16px;">
+      <div class="panel-card" style="padding:16px;margin-bottom:14px;">
         <div class="pick-row" style="margin-bottom:6px;">
           <span class="pick-label" style="font-size:0.96rem;">${escHtml(m.prediction)}</span>
-          <span class="pick-odds">Cuota ${escHtml(m.odds)}</span>
+          <span class="pick-odds">Cuota justa ${escHtml(m.odds)} · ${escHtml(m.confidenceTier || 'Media')} (${escHtml(m.confidenceScore || '--')}/100)</span>
         </div>
         <div style="font-size:0.82rem;color:var(--muted);line-height:1.45;">${escHtml(m.analysis)}</div>
       </div>
 
-      <div class="stat-grid-4" style="margin-bottom:16px;padding:14px 16px;background:var(--surface-alt);border-radius:12px;border:1px solid var(--border);">
-        <div class="stat-pair"><span>Goles</span><strong>${escHtml(m.goals)}</strong></div>
+      ${edgeHtml}
+
+      <div style="font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Top 3 Marcadores Exactos (Dixon-Coles)</div>
+      <div class="score-chips-3">
+        ${topScoresArr.slice(0, 3).map((s) => `
+          <div class="score-chip-box">
+            <div class="score-chip-val">${escHtml(s.score)}</div>
+            <div class="score-chip-lbl">${(Number(s.prob || 0) * 100).toFixed(1)}%</div>
+          </div>`).join('')}
+      </div>
+
+      <div class="stat-grid-4" style="margin-bottom:14px;padding:12px 14px;background:var(--surface-alt);border-radius:12px;border:1px solid var(--border);">
+        <div class="stat-pair"><span>Goles esp. (xG)</span><strong>${mk.expectedTotalGoals || ((m.xgModel ? (m.xgModel.lambdaHome + m.xgModel.lambdaAway).toFixed(2) : '-'))}</strong></div>
         <div class="stat-pair"><span>Córners</span><strong>${escHtml(m.corners)}</strong></div>
         <div class="stat-pair"><span>Tarjetas</span><strong>${escHtml(m.cards || '3.5+')}</strong></div>
-        <div class="stat-pair"><span>Marcador est.</span><strong>${escHtml(m.likelyScore || mk.likelyScore)}</strong></div>
+        <div class="stat-pair"><span>Cuota justa 1/X/2</span><strong class="mono">${mk.fairOddsHome || '-'} / ${mk.fairOddsDraw || '-'} / ${mk.fairOddsAway || '-'}</strong></div>
       </div>
 
       <div class="roster-cols" style="margin-top:0;">
@@ -1533,7 +1815,8 @@
           <div style="font-size:0.74rem;font-weight:700;color:var(--copper);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:12px;">Mercados de Goles</div>
           ${probBar('Más de 1.5 Goles', mk.probOver15, 'prob-fill-cobalt')}
           ${probBar('Más de 2.5 Goles', mk.probOver25, 'prob-fill-copper')}
-          ${probBar('Ambos Anotan (BTTS)', mk.probBtts || 0.48, 'prob-fill-copper')}
+          ${probBar('Más de 3.5 Goles', mk.probOver35 || Math.max(0.08, (mk.probOver25 || 0.4) * 0.56), 'prob-fill-copper')}
+          ${probBar('Ambos Anotan (BTTS Sí)', mk.probBtts || 0.48, 'prob-fill-cobalt')}
         </div>
       </div>`;
 
@@ -1603,8 +1886,8 @@
 
     if (heroImg) {
       heroImg.src = teamObj.leagueSlug === 'usa.1'
-        ? './assets/mls_spotlight.jpg?v=5.3'
-        : './assets/tunnel_bench.jpg?v=5.3';
+        ? './assets/mls_spotlight.jpg?v=6.0'
+        : './assets/tunnel_bench.jpg?v=6.0';
     }
     title.textContent = `${teamObj.teamName} — Plantel Oficial`;
     const stadiumStr = teamObj.stadium
@@ -1850,6 +2133,44 @@
   }
 
   function renderHistory() {
+    const calPanel = document.getElementById('calibration-panel');
+    if (calPanel) {
+      const cal = state.calibration;
+      const byLg = new Map();
+      state.matches.filter((m) => m.status === 'finished' && (m.pickOutcome === 'hit' || m.pickOutcome === 'miss')).forEach((m) => {
+        const k = m.league || m.leagueSlug || 'Otras';
+        if (!byLg.has(k)) byLg.set(k, { league: k, hits: 0, total: 0 });
+        const row = byLg.get(k);
+        row.total++;
+        if (m.pickOutcome === 'hit') row.hits++;
+      });
+      const lgRows = Array.from(byLg.values()).sort((a, b) => b.total - a.total).slice(0, 10);
+      calPanel.innerHTML = cal ? `
+        <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <h2 style="font-family:var(--font-display);font-size:1.18rem;font-weight:800;">Calibración del Modelo (${escHtml(cal.model || 'Dixon-Coles v6')})</h2>
+          <span class="mono" style="font-size:0.74rem;color:var(--muted);">${escHtml(cal.methodology || 'Walk-forward cronológico')}</span>
+        </div>
+        <div class="cal-grid">
+          <div class="strip-stat"><span class="strip-val is-win">${cal.accDoubleChance}%</span><span class="strip-lbl">Doble Oportunidad</span></div>
+          <div class="strip-stat"><span class="strip-val is-cobalt">${cal.acc1x2}%</span><span class="strip-lbl">Acierto 1X2</span></div>
+          <div class="strip-stat"><span class="strip-val">${cal.accOver25}%</span><span class="strip-lbl">Over/Under 2.5</span></div>
+          <div class="strip-stat"><span class="strip-val">${cal.accBtts}%</span><span class="strip-lbl">Ambos Anotan</span></div>
+          <div class="strip-stat"><span class="strip-val">${cal.logLoss}</span><span class="strip-lbl">Log-Loss (menor = mejor)</span></div>
+          <div class="strip-stat"><span class="strip-val">${cal.brier1x2}</span><span class="strip-lbl">Brier Score 1X2</span></div>
+        </div>
+        <div style="font-size:0.76rem;color:var(--muted);margin-bottom:14px;">
+          Evaluado sobre <strong class="mono">${cal.sampleSize}</strong> partidos reales · Media goles local <strong class="mono">${cal.avgHomeGoals}</strong> / visitante <strong class="mono">${cal.avgAwayGoals}</strong>.
+        </div>
+        ${lgRows.length ? `
+          <div style="overflow-x:auto;">
+            <table class="cal-table">
+              <thead><tr><th>Liga (Jornada reciente)</th><th class="num">Partidos</th><th class="num">Aciertos</th><th class="num">Efectividad</th></tr></thead>
+              <tbody>
+                ${lgRows.map((r) => `<tr><td>${escHtml(r.league)}</td><td class="num">${r.total}</td><td class="num">${r.hits}</td><td class="num" style="color:${r.hits / r.total >= 0.7 ? 'var(--win)' : 'var(--text)'};font-weight:700;">${Math.round(r.hits / r.total * 100)}%</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>` : ''}` : `<p style="font-size:0.86rem;color:var(--muted);">La calibración walk-forward aparecerá en la próxima sincronización del motor.</p>`;
+    }
     const statsBox = document.getElementById('db-stats-grid');
     const histList = document.getElementById('history-matches-list');
     const s = state.dbStats || { teamsInXgCache: 885, seasonHistoryRows: 1672, liveMatchesLogged: 0, teamRostersCached: 532 };
@@ -1974,6 +2295,39 @@
 
     const rSearch = document.getElementById('roster-search');
     if (rSearch) rSearch.oninput = renderRosters;
+
+    const mSearch = document.getElementById('match-search');
+    if (mSearch) {
+      mSearch.oninput = () => {
+        state.searchQuery = mSearch.value || '';
+        renderMatches();
+      };
+    }
+    const grpBtn = document.getElementById('group-mode-btn');
+    if (grpBtn) {
+      grpBtn.onclick = () => {
+        state.groupMode = state.groupMode === 'date' ? 'league' : 'date';
+        grpBtn.textContent = state.groupMode === 'date' ? 'Orden: Por Fecha' : 'Orden: Por Liga';
+        grpBtn.classList.toggle('active', true);
+        renderMatches();
+      };
+    }
+    const altaBtn = document.getElementById('filter-alta-btn');
+    if (altaBtn) {
+      altaBtn.onclick = () => {
+        state.onlyAlta = !state.onlyAlta;
+        altaBtn.classList.toggle('active', state.onlyAlta);
+        renderMatches();
+      };
+    }
+    const evBtn = document.getElementById('filter-ev-btn');
+    if (evBtn) {
+      evBtn.onclick = () => {
+        state.onlyEv = !state.onlyEv;
+        evBtn.classList.toggle('active-win', state.onlyEv);
+        renderMatches();
+      };
+    }
 
     const saveTokensBtn = document.getElementById('save-tokens-btn');
     const bzzEl = document.getElementById('token-bzzoiro');

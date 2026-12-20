@@ -370569,5 +370569,18 @@
       ],
       "updatedAt": "2026-12-18 23:30:35"
     }
-  ]
+  ],
+  "calibration": {
+    "model": "Dixon-Coles v6 (ρ = -0.06 · Bayes k=6)",
+    "methodology": "Walk-forward cronológico sin fuga de datos",
+    "sampleSize": 902,
+    "logLoss": 1.0639,
+    "brier1x2": 0.6419,
+    "acc1x2": 46.2,
+    "accDoubleChance": 71.8,
+    "accOver25": 51.2,
+    "accBtts": 53.7,
+    "avgHomeGoals": 1.7,
+    "avgAwayGoals": 1.36
+  }
 }
