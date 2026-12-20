@@ -303,10 +303,10 @@ DEFAULT_AWAY_GOALS = 1.35
 ELO_WEIGHT = 0.45
 ELO_HOME_ADV = 75.0
 ELO_K_BASE = 24.0
-GOALS_DAMP = 0.70
+GOALS_DAMP = 0.85
 PROB_TEMP = 1.05
 SOT_XG_BLEND = 0.30
-BAYES_SHRINK = 6.0
+BAYES_SHRINK = 5.0
 POSTPONED_KEYWORDS = ("postergado", "cancelado", "suspendido", "postponed", "canceled", "cancelled", "suspended", "abandoned")
 
 
@@ -339,9 +339,10 @@ def compute_poisson_markets(lam_home: float, lam_away: float, rho: float = DIXON
     for h in range(8):
         ph = poisson_pmf(h, lam_home)
         for a in range(8):
+            p_raw = max(0.0, ph * poisson_pmf(a, lam_away))
             tau = dixon_coles_tau(h, a, lam_home, lam_away, rho) if (h <= 1 and a <= 1 and rho != 0.0) else 1.0
-            p = max(0.0, ph * poisson_pmf(a, lam_away) * tau)
-            score_probs.append((p, h, a))
+            p = max(0.0, p_raw * tau)
+            score_probs.append((p_raw, h, a))
             if h > a:
                 p_home += p
             elif h == a:
@@ -369,12 +370,13 @@ def compute_poisson_markets(lam_home: float, lam_away: float, rho: float = DIXON
     p_u35 /= total
     p_btts /= total
 
+    raw_total = max(1e-9, sum(sp for sp, _h, _a in score_probs))
     score_probs.sort(reverse=True, key=lambda t: t[0])
     top_scores = [
-        {"score": f"{h}-{a}", "prob": round(sp / total, 4)}
+        {"score": f"{h}-{a}", "prob": round(sp / raw_total, 4)}
         for sp, h, a in score_probs[:3]
     ]
-    best_score = top_scores[0]["score"] if top_scores else "1-1"
+    best_score = smart_projected_score(lam_home, lam_away)
     # Shannon entropy normalized [0..1] for 1X2 clarity
     ent = -sum(p * math.log(max(1e-9, p)) for p in (p_home, p_draw, p_away)) / math.log(3.0)
 
@@ -402,7 +404,7 @@ def compute_poisson_markets(lam_home: float, lam_away: float, rho: float = DIXON
         "fairOdds1X": _fair_odds(p_home + p_draw),
         "fairOddsX2": _fair_odds(p_draw + p_away),
         "entropy": round(ent, 3),
-        "model": "dixon-coles-elo-v6.5",
+        "model": "dixon-coles-elo-v6.6",
         "rho": rho,
     }
 
@@ -601,22 +603,22 @@ def compute_current_elo_and_sot_ratings(conn: sqlite3.Connection) -> Tuple[Dict[
         (now_iso,),
     ).fetchall()
 
-    season_priors: Dict[str, Tuple[float, float]] = {}
-    season_norm: Dict[str, Tuple[float, float]] = {}
-    for eq, xg, xga in conn.execute("SELECT equipo, xg, xga FROM historial_equipos"):
-        val = (max(0.35, float(xg or 1.45)), max(0.35, float(xga or 1.35)))
-        season_priors[str(eq).lower().strip()] = val
-        nk = norm_name(str(eq))
-        if nk and nk not in season_norm:
-            season_norm[nk] = val
+    dom_priors = load_clean_domestic_priors(conn)
+    cache_fb: Dict[str, Tuple[float, float]] = {}
+    for eq, xg, xga in conn.execute("SELECT equipo, xg, xga FROM cache_xg"):
+        xf, xaf = float(xg or 0.0), float(xga or 0.0)
+        if xf == 0.8 and xaf == 0.8:
+            continue
+        ck = clean_wiki_key(str(eq))
+        if ck and ck not in dom_priors:
+            cache_fb[ck] = (max(0.45, xf), max(0.45, xaf))
 
     def get_prior(name: str, b_avg: float = 1.50) -> Tuple[float, float]:
-        lk = str(name or "").lower().strip()
-        if lk in season_priors:
-            return season_priors[lk]
-        nk = norm_name(name)
-        if nk in season_norm:
-            return season_norm[nk]
+        ck = clean_wiki_key(name)
+        if ck in dom_priors:
+            return dom_priors[ck]
+        if ck in cache_fb:
+            return cache_fb[ck]
         return (b_avg, b_avg)
 
     sot_rows = [r for r in rows if r[6] is not None and r[7] is not None and (float(r[6]) + float(r[7])) > 0]
@@ -631,14 +633,14 @@ def compute_current_elo_and_sot_ratings(conn: sqlite3.Connection) -> Tuple[Dict[
     ga_map: Dict[str, List[float]] = defaultdict(list)
 
     def get_elo(raw: str) -> float:
-        k = norm_name(raw)
+        k = clean_wiki_key(raw)
         if k not in elo_map:
             pa, pd_ = get_prior(raw)
             elo_map[k] = 1500.0 + 185.0 * (pa - pd_)
         return elo_map[k]
 
     for _lg, _dt, ht, at, hs, aws, hsot, asot in rows:
-        hk, ak = norm_name(ht), norm_name(at)
+        hk, ak = clean_wiki_key(ht), clean_wiki_key(at)
         hs_f, aws_f = float(hs), float(aws)
         eh = get_elo(ht) + ELO_HOME_ADV
         ea = get_elo(at)
@@ -678,14 +680,97 @@ def compute_current_elo_and_sot_ratings(conn: sqlite3.Connection) -> Tuple[Dict[
 
 
 def lookup_team_elo(team_name: str, elo_map: Dict[str, float], fallback_xg: float, fallback_xga: float) -> float:
-    k = norm_name(team_name)
+    k = clean_wiki_key(team_name)
     if k in elo_map:
         return round(elo_map[k], 1)
     return round(1500.0 + 185.0 * (fallback_xg - fallback_xga), 1)
 
 
+CUP_LEAGUE_NAMES = {
+    "Champions-League", "Europa-League", "Conference-League",
+    "Copa-Sudamericana", "Copa-Libertadores",
+}
+_WIKI_PREFIXES = {"f", "c", "fc", "cf", "sc", "ac", "fk", "club", "rcd", "rc", "sd", "ud", "cd"}
+_WIKI_SUFFIXES = {"c", "d", "r", "o", "w", "q", "p", "f", "fc", "cf", "sc", "ac"}
+
+
+def clean_wiki_key(s: str) -> str:
+    """Strip Wikipedia champion/relegated/club flags (e.g. 'f c barcelona c' -> 'barcelona')."""
+    raw = unicodedata.normalize("NFKD", str(s or "").lower())
+    raw = "".join(ch for ch in raw if not unicodedata.combining(ch))
+    toks = [t for t in re.sub(r"[^a-z0-9]+", " ", raw).strip().split() if t]
+    while toks and toks[0] in _WIKI_PREFIXES:
+        toks = toks[1:]
+    while toks and toks[-1] in _WIKI_SUFFIXES:
+        toks = toks[:-1]
+    return " ".join(toks)
+
+
+def load_clean_domestic_priors(conn: sqlite3.Connection) -> Dict[str, Tuple[float, float]]:
+    """Build clean domestic-only season priors (excludes poisoned 0.8/0.8 cup rows and rescues short-season leagues)."""
+    from collections import defaultdict
+    he_rows = conn.execute(
+        "SELECT equipo, liga, temporada, gf, gc, xg, xga FROM historial_equipos"
+    ).fetchall()
+    lg_gf: Dict[str, List[Tuple[float, float]]] = defaultdict(list)
+    for _eq, lg, _temp, gf, gc, _xg, _xga in he_rows:
+        if lg in CUP_LEAGUE_NAMES:
+            continue
+        if gf is not None and gc is not None and (float(gf) + float(gc)) > 0:
+            lg_gf[str(lg)].append((float(gf), float(gc)))
+    lg_means = {
+        lg: (sum(v[0] for v in vs) / len(vs), sum(v[1] for v in vs) / len(vs))
+        for lg, vs in lg_gf.items()
+    }
+    by_team: Dict[str, List[Tuple[int, float, float]]] = defaultdict(list)
+    for eq, lg, temp, gf, gc, xg, xga in he_rows:
+        if lg in CUP_LEAGUE_NAMES:
+            continue
+        ck = clean_wiki_key(str(eq))
+        if not ck:
+            continue
+        yr = int(str(temp)[:4]) if str(temp)[:4].isdigit() else 2020
+        xf, xaf = float(xg or 0.0), float(xga or 0.0)
+        if xf == 0.8 and xaf == 0.8 and gf is not None and gc is not None and str(lg) in lg_means:
+            mgf, mgc = lg_means[str(lg)]
+            scale = 1.18 if str(lg) == "Primera-Division" else 1.32
+            xf = max(0.55, min(2.6, scale * (float(gf) / max(1.0, mgf))))
+            xaf = max(0.55, min(2.4, scale * (float(gc) / max(1.0, mgc))))
+        elif xf <= 0.8 and xaf <= 0.8:
+            continue
+        by_team[ck].append((yr, xf, xaf))
+    priors: Dict[str, Tuple[float, float]] = {}
+    for ck, vs in by_team.items():
+        vs.sort(reverse=True, key=lambda x: x[0])
+        top = vs[:3]
+        ws = [0.55, 0.30, 0.15][:len(top)]
+        wsum = sum(ws)
+        priors[ck] = (
+            round(sum(w * v[1] for w, v in zip(ws, top)) / wsum, 3),
+            round(sum(w * v[2] for w, v in zip(ws, top)) / wsum, 3),
+        )
+    return priors
+
+
+def smart_projected_score(lam_home: float, lam_away: float) -> str:
+    """Realistic rounded xG projection without the artificial Poisson 1-1 mode bias."""
+    rh, ra = round(lam_home), round(lam_away)
+    if rh == ra and abs(lam_home - lam_away) >= 0.40:
+        if lam_home > lam_away:
+            if (lam_home - rh) >= (ra - lam_away):
+                rh += 1
+            else:
+                ra = max(0, ra - 1)
+        else:
+            if (lam_away - ra) >= (rh - lam_home):
+                ra += 1
+            else:
+                rh = max(0, rh - 1)
+    return f"{rh}-{ra}"
+
+
 def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
-    """Honest out-of-sample chronological walk-forward backtest for Dixon-Coles + Elo + SoT-xG v6.5."""
+    """Honest out-of-sample chronological walk-forward backtest for Dixon-Coles + Elo + SoT-xG v6.6 (sin cup-bias)."""
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     rows = conn.execute(
         """
@@ -698,24 +783,14 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
         (now_iso,),
     ).fetchall()
     if len(rows) < 20:
-        return {"sampleSize": len(rows), "model": "dixon-coles-elo-v6.5"}
+        return {"sampleSize": len(rows), "model": "dixon-coles-elo-v6.6"}
 
-    season_stats: Dict[str, Tuple[float, float]] = {}
-    season_norm: Dict[str, Tuple[float, float]] = {}
-    for eq, xg, xga in conn.execute("SELECT equipo, xg, xga FROM historial_equipos"):
-        val = (max(0.35, float(xg or 1.45)), max(0.35, float(xga or 1.35)))
-        season_stats[str(eq).lower().strip()] = val
-        nk = norm_name(str(eq))
-        if nk and nk not in season_norm:
-            season_norm[nk] = val
+    dom_priors = load_clean_domestic_priors(conn)
 
     def get_prior(name: str, b_avg: float) -> Tuple[float, float]:
-        lk = str(name or "").lower().strip()
-        if lk in season_stats:
-            return season_stats[lk]
-        nk = norm_name(name)
-        if nk in season_norm:
-            return season_norm[nk]
+        ck = clean_wiki_key(name)
+        if ck in dom_priors:
+            return dom_priors[ck]
         return (b_avg, b_avg)
 
     sot_rows = [r for r in rows if r[6] is not None and r[7] is not None and (float(r[6]) + float(r[7])) > 0]
@@ -734,7 +809,7 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
     elo: Dict[str, float] = {}
 
     def get_elo(raw: str, b_avg: float) -> float:
-        k = norm_name(raw)
+        k = clean_wiki_key(raw)
         if k not in elo:
             pa, pd_ = get_prior(raw, b_avg)
             elo[k] = 1500.0 + 185.0 * (pa - pd_)
@@ -755,7 +830,7 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
     buckets = {"alta": [0, 0], "media": [0, 0], "ajustada": [0, 0]}
 
     for idx, (lg, _dt, ht, at, hs, aws, hsot, asot) in enumerate(rows):
-        hk, ak = norm_name(ht), norm_name(at)
+        hk, ak = clean_wiki_key(ht), clean_wiki_key(at)
         g_h = sum(all_h) / len(all_h) if len(all_h) >= 30 else DEFAULT_HOME_GOALS
         g_a = sum(all_a) / len(all_a) if len(all_a) >= 30 else DEFAULT_AWAY_GOALS
         if len(lg_h[lg]) >= 1:
@@ -863,7 +938,7 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
         elo[ak] = get_elo(at, b_avg) + K * ((1.0 - res_h) - (1.0 - pe))
 
     return {
-        "model": "Dixon-Coles + Elo + SoT-xG v6.5",
+        "model": "Dixon-Coles + Elo + SoT-xG v6.6 (sin cup-bias)",
         "methodology": "Walk-forward cronológico sin fuga de datos",
         "sampleSize": n,
         "sotMatches": len(sot_rows),
@@ -1563,7 +1638,7 @@ def main() -> None:
             b_avg = max(0.85, (base_h + base_a) / 2.0)
 
             # Prefer SoT-blended shrunk EWMA ratings when team has history in match_history_log
-            hk_norm, ak_norm = norm_name(h_name), norm_name(a_name)
+            hk_norm, ak_norm = clean_wiki_key(h_name), clean_wiki_key(a_name)
             if hk_norm in sot_ratings:
                 h_att_eff, h_def_eff = sot_ratings[hk_norm]
                 h_src = f"{h_src} + SoT-xG"
@@ -1774,10 +1849,11 @@ def main() -> None:
                     "shots": f"Remates al arco esp.: {round(3.1 * (lam_home + lam_away), 1)}",
                     "topShooter": top_shooter_text,
                     "likelyScore": markets["likelyScore"],
+                    "expectedScore": markets["likelyScore"],
                     "markets": markets,
                     "marketOdds": det.get("odds_details"),
                     "overUnderLine": det.get("over_under"),
-                    "analysis": f"Ensamble Dixon-Coles + Elo + SoT-xG v6.5 (Elo {home_elo:.0f} vs {away_elo:.0f}) · Base liga {base_h:.2f}/{base_a:.2f} · Confianza {confidence_tier} ({confidence_score}/100).",
+                    "analysis": f"Ensamble Dixon-Coles + Elo + SoT-xG v6.6 (sin cup-bias) (Elo {home_elo:.0f} vs {away_elo:.0f}) · Base liga {base_h:.2f}/{base_a:.2f} · Confianza {confidence_tier} ({confidence_score}/100).",
                 }
             )
 
@@ -1857,7 +1933,7 @@ def main() -> None:
     }
 
     payload = {
-        "engineVersion": "6.5.0-CAMPO90-DC-ELO",
+        "engineVersion": "6.6.0-CAMPO90-CLEAN",
         "lastUpdated": datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M ART"),
         "calibration": calibration,
         "statusCounts": status_counts,

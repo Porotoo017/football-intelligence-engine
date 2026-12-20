@@ -8,48 +8,48 @@
     "teamRostersCached": 1762
   },
   "calibration": {
-    "model": "Dixon-Coles + Elo + SoT-xG v6.5",
+    "model": "Dixon-Coles + Elo + SoT-xG v6.6 (sin cup-bias)",
     "methodology": "Walk-forward cronológico sin fuga de datos",
     "sampleSize": 934,
     "sotMatches": 202,
-    "logLoss": 1.0615,
-    "brier1x2": 0.6405,
-    "brierOver25": 0.254,
-    "acc1x2": 47.0,
-    "accDoubleChance": 72.7,
-    "accBestPick": 77.4,
-    "accOver25": 51.7,
-    "accBtts": 53.9,
+    "logLoss": 1.0466,
+    "brier1x2": 0.6295,
+    "brierOver25": 0.2443,
+    "acc1x2": 47.4,
+    "accDoubleChance": 73.1,
+    "accBestPick": 79.8,
+    "accOver25": 57.0,
+    "accBtts": 55.4,
     "avgHomeGoals": 1.71,
     "avgAwayGoals": 1.36,
     "recent450": {
       "sampleSize": 450,
-      "logLoss": 1.0683,
-      "acc1x2": 45.6,
-      "accDoubleChance": 72.9,
-      "accBestPick": 79.3
+      "logLoss": 1.0533,
+      "acc1x2": 44.9,
+      "accDoubleChance": 72.2,
+      "accBestPick": 80.4
     },
     "confidenceBuckets": {
       "alta": {
-        "hits": 40,
-        "total": 49,
-        "rate": 81.6
+        "hits": 74,
+        "total": 88,
+        "rate": 84.1
       },
       "media": {
-        "hits": 386,
-        "total": 537,
-        "rate": 71.9
+        "hits": 374,
+        "total": 505,
+        "rate": 74.1
       },
       "ajustada": {
-        "hits": 253,
-        "total": 348,
-        "rate": 72.7
+        "hits": 235,
+        "total": 341,
+        "rate": 68.9
       }
     },
     "baselineComparison": {
       "v53LogLoss": 1.1203,
       "v60LogLoss": 1.0655,
-      "v65LogLoss": 1.0615,
+      "v65LogLoss": 1.0466,
       "v60Acc1x2": 44.7,
       "v60AccDC": 70.4,
       "v60AccBest": 75.9

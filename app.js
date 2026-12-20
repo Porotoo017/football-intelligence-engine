@@ -635,37 +635,37 @@
     const desc = document.getElementById('hero-desc');
     if (img && eye && title && desc) {
       if (state.selectedLeague === 'group:mls' || state.selectedLeague === 'usa.1') {
-        img.src = './assets/mls_spotlight.jpg?v=6.5';
+        img.src = './assets/mls_spotlight.jpg?v=6.6';
         eye.textContent = 'Major League Soccer · EE.UU.';
         title.textContent = 'MLS · Partidos, Playoffs y Conferencias';
         desc.textContent = 'Seguimiento completo de la MLS: cruces en vivo, calendario de clubes, rematadores al arco, estadios y tablas Este y Oeste.';
       } else if (state.selectedLeague === 'group:uefa' || state.selectedLeague === 'group:nat' || state.selectedLeague === 'fifa.world') {
-        img.src = './assets/tunnel_bench.jpg?v=6.5';
+        img.src = './assets/tunnel_bench.jpg?v=6.6';
         eye.textContent = state.selectedLeague === 'group:uefa' ? 'Competiciones UEFA' : 'Mundial · Eliminatorias · Amistosos';
         title.textContent = state.selectedLeague === 'group:uefa' ? 'UEFA · Champions, Europa y Conference' : 'Selecciones, Eliminatorias y Mundial';
-        desc.textContent = 'Probabilidades 1X2 por Dixon-Coles + Elo v6.5, alineaciones confirmadas, mercados de goles, córners y top rematadores.';
+        desc.textContent = 'Probabilidades 1X2 por Dixon-Coles + Elo v6.6, alineaciones confirmadas, mercados de goles, córners y top rematadores.';
       } else if (state.selectedLeague === 'group:arg' || (state.selectedLeague || '').startsWith('arg.')) {
-        img.src = './assets/hero_aerial.jpg?v=6.5';
+        img.src = './assets/hero_aerial.jpg?v=6.6';
         eye.textContent = 'Fútbol Argentino · LPF y Nacional B';
         title.textContent = 'Liga Profesional, Nacional B, Copa y Amistosos';
         desc.textContent = 'Horarios de Argentina (ART), peso de localía, promedios de remates al arco, tablas y planteles oficiales.';
       } else if (state.selectedLeague === 'group:conmebol' || (state.selectedLeague || '').startsWith('conmebol.')) {
-        img.src = './assets/hero_aerial.jpg?v=6.5';
+        img.src = './assets/hero_aerial.jpg?v=6.6';
         eye.textContent = 'CONMEBOL Sudamérica';
         title.textContent = 'Copa Libertadores, Sudamericana y Recopa';
         desc.textContent = 'Cruces continentales en vivo, tablas de grupos, modelos de goles y rematadores clave.';
       } else if (state.selectedLeague === 'group:euro_dom' || state.selectedLeague === 'por.1') {
-        img.src = './assets/tunnel_bench.jpg?v=6.5';
+        img.src = './assets/tunnel_bench.jpg?v=6.6';
         eye.textContent = 'Europa Completa y Liga Portuguesa';
         title.textContent = 'Portugal, Premier, LaLiga, Serie A, Bundesliga y más';
         desc.textContent = 'Todas las ligas europeas de primera y segunda división con probabilidades 1X2, xG y planteles.';
       } else if (state.selectedLeague === 'group:latam') {
-        img.src = './assets/hero_aerial.jpg?v=6.5';
+        img.src = './assets/hero_aerial.jpg?v=6.6';
         eye.textContent = 'Latinoamérica y Brasileirão';
         title.textContent = 'Brasileirão, México, Colombia, Uruguay, Chile y toda América';
         desc.textContent = 'Toda la actividad latinoamericana con tablas actualizadas, cuotas y rematadores al arco.';
       } else {
-        img.src = './assets/hero_aerial.jpg?v=6.5';
+        img.src = './assets/hero_aerial.jpg?v=6.6';
         eye.textContent = 'Cobertura Global en Vivo';
         title.textContent = 'Fútbol Argentino, Copas y Ligas del Mundo';
         desc.textContent = 'Liga Profesional, Nacional B, Copa Argentina, Libertadores, Sudamericana, Ligas de Europa, Portugal, UEFA, Brasileirão, Latinoamérica, MLS, Eliminatorias y Mundial.';
@@ -1165,7 +1165,7 @@
     } else if (m.oddsEdge && m.oddsEdge.hasValue) {
       outcomeHtml = `<span class="mr-ev">EV +${m.oddsEdge.edgePct}%</span>`;
     } else {
-      outcomeHtml = `<span>Est. ${escHtml(m.likelyScore || mk.likelyScore || '-')}</span>`;
+      outcomeHtml = `<span>Proy. ${escHtml(m.expectedScore || m.likelyScore || mk.likelyScore || '-')}</span>`;
     }
 
     const canAdd = !isFin && !isPost;
@@ -1637,9 +1637,9 @@
     const body = document.getElementById('modal-body');
 
     if (heroImg) {
-      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=6.5';
-      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=6.5';
-      else heroImg.src = './assets/ball_penalty.jpg?v=6.5';
+      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=6.6';
+      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=6.6';
+      else heroImg.src = './assets/ball_penalty.jpg?v=6.6';
     }
     if (title) title.textContent = `${m.home} vs ${m.away}`;
     if (subHeader) {
@@ -1803,7 +1803,7 @@
 
       ${edgeHtml}
 
-      <div style="font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Top 3 Marcadores Exactos (Dixon-Coles)</div>
+      <div style="font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Top 3 Marcadores Exactos (probabilidad real Poisson, sin sesgo 1-1)</div>
       <div class="score-chips-3">
         ${topScoresArr.slice(0, 3).map((s) => `
           <div class="score-chip-box">
@@ -1902,8 +1902,8 @@
 
     if (heroImg) {
       heroImg.src = teamObj.leagueSlug === 'usa.1'
-        ? './assets/mls_spotlight.jpg?v=6.5'
-        : './assets/tunnel_bench.jpg?v=6.5';
+        ? './assets/mls_spotlight.jpg?v=6.6'
+        : './assets/tunnel_bench.jpg?v=6.6';
     }
     title.textContent = `${teamObj.teamName} — Plantel Oficial`;
     const stadiumStr = teamObj.stadium
@@ -2163,7 +2163,7 @@
       const lgRows = Array.from(byLg.values()).sort((a, b) => b.total - a.total).slice(0, 10);
       calPanel.innerHTML = cal ? `
         <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-          <h2 style="font-family:var(--font-display);font-size:1.18rem;font-weight:800;">Calibración del Modelo (${escHtml(cal.model || 'Dixon-Coles + Elo v6.5')})</h2>
+          <h2 style="font-family:var(--font-display);font-size:1.18rem;font-weight:800;">Calibración del Modelo (${escHtml(cal.model || 'Dixon-Coles + Elo v6.6')})</h2>
           <span class="mono" style="font-size:0.74rem;color:var(--muted);">${escHtml(cal.methodology || 'Walk-forward cronológico')}</span>
         </div>
         <div class="cal-grid">
@@ -2187,7 +2187,7 @@
           </div>` : ''}
         ${cal.baselineComparison ? `
           <div style="font-size:0.76rem;color:var(--muted);margin-bottom:10px;">
-            Evolución sin fuga de datos: Log-Loss <strong class="mono">${cal.baselineComparison.v53LogLoss}</strong> (v5.3) → <strong class="mono">${cal.baselineComparison.v60LogLoss}</strong> (v6.0) → <strong class="mono" style="color:var(--win);">${cal.baselineComparison.v65LogLoss}</strong> (v6.5) · 1X2 <strong class="mono">${cal.baselineComparison.v60Acc1x2}% → ${cal.acc1x2}%</strong> · DC <strong class="mono">${cal.baselineComparison.v60AccDC}% → ${cal.accDoubleChance}%</strong> · Mejor Pick <strong class="mono">${cal.baselineComparison.v60AccBest}% → ${cal.accBestPick}%</strong>.
+            Evolución sin fuga de datos: Log-Loss <strong class="mono">${cal.baselineComparison.v53LogLoss}</strong> (v5.3) → <strong class="mono">${cal.baselineComparison.v60LogLoss}</strong> (v6.0) → <strong class="mono" style="color:var(--win);">${cal.baselineComparison.v65LogLoss}</strong> (v6.6) · 1X2 <strong class="mono">${cal.baselineComparison.v60Acc1x2}% → ${cal.acc1x2}%</strong> · DC <strong class="mono">${cal.baselineComparison.v60AccDC}% → ${cal.accDoubleChance}%</strong> · Mejor Pick <strong class="mono">${cal.baselineComparison.v60AccBest}% → ${cal.accBestPick}%</strong>.
           </div>` : ''}
         <div style="font-size:0.76rem;color:var(--muted);margin-bottom:14px;">
           Evaluado sobre <strong class="mono">${cal.sampleSize}</strong> partidos reales · Media goles local <strong class="mono">${cal.avgHomeGoals}</strong> / visitante <strong class="mono">${cal.avgAwayGoals}</strong>.
