@@ -1,15 +1,21 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 21/12/2026 02:08 ART
-- **En vivo ahora:** 0 | **Próximos:** 2 | **Recién finalizados:** 127
+- **Última ejecución:** 21/12/2026 11:51 ART
+- **En vivo ahora:** 0 | **Próximos:** 8 | **Recién finalizados:** 106
 - **Equipos en BD histórica (`quant_master.db`):** 1167
 - **Partidos reales acumulados:** 947 (+0 nuevos en esta ejecución)
-- **Planteles actualizados en caché:** 1762
+- **Planteles actualizados en caché:** 1763
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
-| Super League (Grecia) | 23/12/2026 15:00 ART | Olympiacos (0) vs (0) AEK Athens | Próximo | Doble Oportunidad: Olympiacos o Empate (1X) | 69% | Jota Silva (Olympiacos, 2.23 rem/pj · 55% prob. 1+ arco) / Zini (AEK Athens, 2.45 rem/pj · 68% prob. 1+ arco) |
-| Amistosos de Clubes | 20/12/2026 18:00 ART | Brasiliense (0) vs (0) Anápolis | Próximo | Doble Oportunidad: Brasiliense o Empate (1X) | 74% | Marcelo Cirino (Brasiliense, F · 11% prob. 1+ arco) / Gustavo De Oliveira Campos Filho (Anápolis, F · 8% prob. 1+ arco) |
+| Liga Portugal (Primeira Liga) | 21/12/2026 15:45 ART | Rio Ave (0) vs (0) Benfica | Próximo | Doble Oportunidad: Empate o Benfica (X2) | 65% | Jalen Blesa (Rio Ave, 1.0 rem/pj · 60% prob. 1+ arco) / Vangelis Pavlidis (Benfica, 3.43 rem/pj · 86% prob. 1+ arco) |
+| Liga Portugal (Primeira Liga) | 21/12/2026 17:45 ART | FC Famalicao (0) vs (0) FC Porto | Próximo | Doble Oportunidad: FC Famalicao o Empate (1X) | 66% | Georgios Koutsias (FC Famalicao, 1.43 rem/pj · 62% prob. 1+ arco) / Gabri Veiga (FC Porto, 2.5 rem/pj · 66% prob. 1+ arco) |
+| Premier League (Inglaterra) | 21/12/2026 17:00 ART | Chelsea (0) vs (0) Aston Villa | Próximo | Doble Oportunidad: Chelsea o Empate (1X) | 73% | João Pedro (Chelsea, 2.67 rem/pj · 74% prob. 1+ arco) / Nicolas Jackson (Aston Villa, 2.64 rem/pj · 65% prob. 1+ arco) |
+| LaLiga (España) | 21/12/2026 17:00 ART | Athletic Club (0) vs (0) Real Betis | Próximo | Doble Oportunidad: Athletic Club o Empate (1X) | 66% | Iñaki Williams (Athletic, 2.19 rem/pj · 59% prob. 1+ arco) / Antony (Betis, 2.93 rem/pj · 70% prob. 1+ arco) |
+| Süper Lig (Turquía) | 21/12/2026 14:00 ART | Trabzonspor (0) vs (0) Kocaelispor | Próximo | Doble Oportunidad: Trabzonspor o Empate (1X) | 72% | Mohamed Salah (Trabzonspor, 2.53 rem/pj · 79% prob. 1+ arco) / Berkan Kutlu (Kocaelispor, 2.2 rem/pj · 52% prob. 1+ arco) |
+| Super League (Grecia) | 23/12/2026 15:00 ART | Olympiacos (0) vs (0) AEK Athens | Próximo | Doble Oportunidad: Olympiacos o Empate (1X) | 69% | Jota Silva (Olympiacos, 2.23 rem/pj · 55% prob. 1+ arco) / Luka Jovic (AEK Athens, 2.5 rem/pj · 60% prob. 1+ arco) |
+| LaLiga 2 (España) | 21/12/2026 16:30 ART | RC Celta Fortuna (0) vs (0) Eldense | Próximo | Doble Oportunidad: RC Celta Fortuna o Empate (1X) | 75% | Alvaro Marin (Celta Fortuna, 2.22 rem/pj · 60% prob. 1+ arco) / Roberto López (Eldense, 3.0 rem/pj · 60% prob. 1+ arco) |
+| Amistosos Fútbol Argentino | 22/12/2026 11:00 ART | Tigres UANL (0) vs (0) FC Juárez | Próximo | Doble Oportunidad: Tigres UANL o Empate (1X) | 74% | Rodrigo Aguirre (Tigres, F · 10% prob. 1+ arco) / Óscar Estupiñán (Juárez, F · 8% prob. 1+ arco) |
 | Liga Profesional Argentina | 12/12/2026 19:00 ART | Rosario Central (0) vs (0) River Plate | Final (Pen.) | Doble Oportunidad: Rosario Central o Empate (1X) | 68% | Vicente Pizarro (Rosario Central, 1.75 rem/pj · 29% prob. 1+ arco) / Ángel Correa (River Plate, 4.5 rem/pj · 60% prob. 1+ arco) |
 | Primera Nacional (Argentina) | 19/12/2026 17:30 ART | Deportivo Madryn (3) vs (2) Colón (Santa Fe) | Finalizado | Doble Oportunidad: Deportivo Madryn o Empate (1X) | 75% | Luis Silba (Dep. Madryn, CF-R · 8% prob. 1+ arco) / Alan Bonansea (Colón SF, CF-R · 8% prob. 1+ arco) |
 | Amistosos Internacionales | 27/12/2026 12:00 ART | Saudi Arabia (0) vs (0) Qatar | Cancelado | Doble Oportunidad: Saudi Arabia o Empate (1X) | 75% | Yusuf Abdurisag (Qatar, 0.75 rem/pj · 14% prob. 1+ arco) |
@@ -37,9 +43,3 @@
 | UEFA Champions Femenina | 16/12/2026 17:00 ART | Manchester City (3) vs (0) Austria Vienna | Finalizado | Doble Oportunidad: Manchester City o Empate (1X) | 90% | Khadija Shaw (Man City, 4.6 rem/pj · 85% prob. 1+ arco) / Modesta Uka (Vienna, 3.25 rem/pj · 42% prob. 1+ arco) |
 | UEFA Champions Femenina | 16/12/2026 17:00 ART | OL Lyonnes (2) vs (0) BK Häcken | Finalizado | Doble Oportunidad: OL Lyonnes o Empate (1X) | 85% | Marie-Antoinette Katoto (Lyonnes, 2.5 rem/pj · 74% prob. 1+ arco) / Anna Anvegard (BK Häcken, 3.0 rem/pj · 37% prob. 1+ arco) |
 | UEFA Champions Femenina | 16/12/2026 17:00 ART | OH Leuven (0) vs (4) Chelsea | Finalizado | Doble Oportunidad: Empate o Chelsea (X2) | 77% | Jada Conijnenberg (OH Leuven, 3.0 rem/pj · 60% prob. 1+ arco) / Alyssa Thompson (Chelsea , 2.0 rem/pj · 58% prob. 1+ arco) |
-| UEFA Champions Femenina | 16/12/2026 17:00 ART | Paris Saint-Germain (1) vs (0) Juventus | Finalizado | Doble Oportunidad: Paris Saint-Germain o Empate (1X) | 67% | Merveille Kanjinga (PSG, 3.5 rem/pj · 38% prob. 1+ arco) / Alba Redondo (Juventus, 3.33 rem/pj · 62% prob. 1+ arco) |
-| UEFA Champions Femenina | 16/12/2026 17:00 ART | Roma (1) vs (6) Real Madrid | Finalizado | Doble Oportunidad: Empate o Real Madrid (X2) | 76% | Kayleigh Van Dooren (Roma, 2.0 rem/pj · 51% prob. 1+ arco) / Linda Caicedo (Real Madrid, 3.67 rem/pj · 81% prob. 1+ arco) |
-| UEFA Champions Femenina | 16/12/2026 17:00 ART | Servette (0) vs (1) Paris FC | Finalizado | Doble Oportunidad: Empate o Paris FC (X2) | 77% | Magdalena Sobal (Servette, 1.67 rem/pj · 40% prob. 1+ arco) / Evelyne Viens (Paris FC, 3.5 rem/pj · 75% prob. 1+ arco) |
-| Liga Portugal (Primeira Liga) | 20/12/2026 12:30 ART | C.D. Nacional (1) vs (1) Moreirense | Finalizado | Doble Oportunidad: C.D. Nacional o Empate (1X) | 66% | Njoya Kader (Nacional, 0.71 rem/pj · 29% prob. 1+ arco) / Leonardo Vonic (Moreirense, 1.89 rem/pj · 48% prob. 1+ arco) |
-| Liga Portugal (Primeira Liga) | 20/12/2026 15:00 ART | Estrela (1) vs (1) Maritimo | Finalizado | Doble Oportunidad: Estrela o Empate (1X) | 72% | Leandro Antonetti (Estrela, 2.29 rem/pj · 53% prob. 1+ arco) / Martín Tejón (Maritimo, 2.85 rem/pj · 45% prob. 1+ arco) |
-| Liga Portugal (Primeira Liga) | 20/12/2026 17:30 ART | Santa Clara (1) vs (1) Vitória de Guimaraes | Finalizado | Doble Oportunidad: Santa Clara o Empate (1X) | 65% | Gonçalo Paciência (Santa Clara, 2.42 rem/pj · 55% prob. 1+ arco) / Gustavo da Silva (Vitória , 2.67 rem/pj · 51% prob. 1+ arco) |
