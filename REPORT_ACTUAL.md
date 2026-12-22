@@ -1,13 +1,15 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 22/12/2026 03:25 ART
-- **En vivo ahora:** 0 | **Próximos:** 3 | **Recién finalizados:** 110
+- **Última ejecución:** 22/12/2026 12:43 ART
+- **En vivo ahora:** 0 | **Próximos:** 5 | **Recién finalizados:** 108
 - **Equipos en BD histórica (`quant_master.db`):** 1167
 - **Partidos reales acumulados:** 953 (+0 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 1763
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
+| Liga Portugal (Primeira Liga) | 22/12/2026 15:45 ART | Braga (0) vs (0) Académico de Viseu | Próximo | Doble Oportunidad: Braga o Empate (1X) | 77% | Pau Víctor (Braga, 1.86 rem/pj · 67% prob. 1+ arco) / André Clóvis (Académico, 2.79 rem/pj · 70% prob. 1+ arco) |
+| Liga Portugal (Primeira Liga) | 22/12/2026 17:45 ART | Sporting CP (0) vs (0) Estoril | Próximo | Doble Oportunidad: Sporting CP o Empate (1X) | 74% | Luis Suárez (Sporting, 2.79 rem/pj · 58% prob. 1+ arco) / Yanis Begraoui (Estoril, 2.7 rem/pj · 52% prob. 1+ arco) |
 | Super League (Grecia) | 23/12/2026 15:00 ART | Olympiacos (0) vs (0) AEK Athens | Próximo | Doble Oportunidad: Olympiacos o Empate (1X) | 69% | Jota Silva (Olympiacos, 2.23 rem/pj · 55% prob. 1+ arco) / Luka Jovic (AEK Athens, 2.5 rem/pj · 61% prob. 1+ arco) |
 | Primera División (Costa Rica) | 23/12/2026 23:00 ART | Alajuelense (0) vs (0) Cartaginés | Próximo | Doble Oportunidad: Alajuelense o Empate (1X) | 67% | Jeison Lucumi (Alajuelense, F · 8% prob. 1+ arco) / Manuel Morán (Cartaginés, F · 8% prob. 1+ arco) |
 | Amistosos Fútbol Argentino | 22/12/2026 11:00 ART | Tigres UANL (0) vs (0) FC Juárez | Próximo | Doble Oportunidad: Tigres UANL o Empate (1X) | 74% | Rodrigo Aguirre (Tigres, F · 10% prob. 1+ arco) / Óscar Estupiñán (Juárez, F · 8% prob. 1+ arco) |
@@ -41,5 +43,3 @@
 | UEFA Champions Femenina | 16/12/2026 17:00 ART | Paris Saint-Germain (1) vs (0) Juventus | Finalizado | Doble Oportunidad: Paris Saint-Germain o Empate (1X) | 67% | Merveille Kanjinga (PSG, 3.5 rem/pj · 38% prob. 1+ arco) / Alba Redondo (Juventus, 3.33 rem/pj · 63% prob. 1+ arco) |
 | UEFA Champions Femenina | 16/12/2026 17:00 ART | Roma (1) vs (6) Real Madrid | Finalizado | Doble Oportunidad: Empate o Real Madrid (X2) | 76% | Kayleigh Van Dooren (Roma, 2.0 rem/pj · 51% prob. 1+ arco) / Linda Caicedo (Real Madrid, 3.67 rem/pj · 81% prob. 1+ arco) |
 | UEFA Champions Femenina | 16/12/2026 17:00 ART | Servette (0) vs (1) Paris FC | Finalizado | Doble Oportunidad: Empate o Paris FC (X2) | 77% | Magdalena Sobal (Servette, 1.67 rem/pj · 40% prob. 1+ arco) / Evelyne Viens (Paris FC, 3.5 rem/pj · 75% prob. 1+ arco) |
-| Liga Portugal (Primeira Liga) | 21/12/2026 15:45 ART | Rio Ave (2) vs (5) Benfica | Finalizado | Doble Oportunidad: Empate o Benfica (X2) | 75% | Diogo Bezerra (Rio Ave, 1.5 rem/pj · 49% prob. 1+ arco) / Vangelis Pavlidis (Benfica, 3.43 rem/pj · 86% prob. 1+ arco) |
-| Liga Portugal (Primeira Liga) | 21/12/2026 17:45 ART | FC Famalicao (3) vs (4) FC Porto | Finalizado | Doble Oportunidad: Empate o FC Porto (X2) | 67% | Georgios Koutsias (FC Famalicao, 1.43 rem/pj · 67% prob. 1+ arco) / Gabri Veiga (FC Porto, 2.5 rem/pj · 72% prob. 1+ arco) |
