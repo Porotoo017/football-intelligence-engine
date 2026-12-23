@@ -1,19 +1,19 @@
-const CACHE_NAME = 'campo90-v7.0.2';
+const CACHE_NAME = 'campo90-v7.0.3';
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './index.html?v=7.0.2',
-  './app.js?v=7.0.2',
-  './manifest.json?v=7.0.2',
-  './icons/icon-192.png?v=7.0.2',
-  './icons/icon-512.png?v=7.0.2',
-  './icons/icon-maskable-512.png?v=7.0.2',
-  './icons/apple-touch-icon.png?v=7.0.2',
-  './assets/campo90_mark.png?v=7.0.2',
-  './assets/hero_aerial.jpg?v=7.0.2',
-  './assets/mls_spotlight.jpg?v=7.0.2',
-  './assets/tunnel_bench.jpg?v=7.0.2',
-  './assets/ball_penalty.jpg?v=7.0.2'
+  './index.html?v=7.0.3',
+  './app.js?v=7.0.3',
+  './manifest.json?v=7.0.3',
+  './icons/icon-192.png?v=7.0.3',
+  './icons/icon-512.png?v=7.0.3',
+  './icons/icon-maskable-512.png?v=7.0.3',
+  './icons/apple-touch-icon.png?v=7.0.3',
+  './assets/campo90_mark.png?v=7.0.3',
+  './assets/hero_aerial.jpg?v=7.0.3',
+  './assets/mls_spotlight.jpg?v=7.0.3',
+  './assets/tunnel_bench.jpg?v=7.0.3',
+  './assets/ball_penalty.jpg?v=7.0.3'
 ];
 
 self.addEventListener('install', (event) => {
@@ -36,9 +36,10 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = event.request.url;
 
-  if (url.includes('espn.com') || url.includes('.json') || url.includes('.html') || url.includes('.js')) {
+  const isNav = event.request.mode === 'navigate' || url.endsWith('/') || url.includes('.html');
+  if (isNav || url.includes('espn.com') || url.includes('.json') || url.includes('.js')) {
     event.respondWith(
-      fetch(event.request, { cache: 'no-cache' })
+      fetch(event.request, { cache: 'no-store' })
         .then((res) => {
           if (res && res.status === 200 && url.startsWith(self.location.origin)) {
             const clone = res.clone();
