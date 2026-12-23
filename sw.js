@@ -3,7 +3,7 @@ const SHELL_ASSETS = [
   './',
   './index.html',
   './index.html?v=7.0.1',
-  './app.js?v=7.0.1.1',
+  './app.js?v=7.0.1',
   './manifest.json?v=7.0.1',
   './icons/icon-192.png?v=7.0.1',
   './icons/icon-512.png?v=7.0.1',
