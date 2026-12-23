@@ -669,37 +669,37 @@
     const desc = document.getElementById('hero-desc');
     if (img && eye && title && desc) {
       if (state.selectedLeague === 'group:mls' || state.selectedLeague === 'usa.1') {
-        img.src = './assets/mls_spotlight.jpg?v=7.0.3';
+        img.src = './assets/mls_spotlight.jpg?v=7.5.0';
         eye.textContent = 'Major League Soccer · EE.UU.';
         title.textContent = 'MLS · Partidos, Playoffs y Conferencias';
         desc.textContent = 'Seguimiento completo de la MLS: cruces en vivo, calendario de clubes, rematadores al arco, estadios y tablas Este y Oeste.';
       } else if (state.selectedLeague === 'group:uefa' || state.selectedLeague === 'group:nat' || state.selectedLeague === 'fifa.world') {
-        img.src = './assets/tunnel_bench.jpg?v=7.0.3';
+        img.src = './assets/tunnel_bench.jpg?v=7.5.0';
         eye.textContent = state.selectedLeague === 'group:uefa' ? 'Competiciones UEFA' : 'Mundial · Eliminatorias · Amistosos';
         title.textContent = state.selectedLeague === 'group:uefa' ? 'UEFA · Champions, Europa y Conference' : 'Selecciones, Eliminatorias y Mundial';
-        desc.textContent = 'Probabilidades 1X2 por Dixon-Coles + Elo v6.6, alineaciones confirmadas, mercados de goles, córners y top rematadores.';
+        desc.textContent = 'Probabilidades 1X2 por Dixon-Coles + Elo + SGD v7.5, alineaciones confirmadas, mercados de goles, córners y top rematadores.';
       } else if (state.selectedLeague === 'group:arg' || (state.selectedLeague || '').startsWith('arg.')) {
-        img.src = './assets/hero_aerial.jpg?v=7.0.3';
+        img.src = './assets/hero_aerial.jpg?v=7.5.0';
         eye.textContent = 'Fútbol Argentino · LPF y Nacional B';
         title.textContent = 'Liga Profesional, Nacional B, Copa y Amistosos';
         desc.textContent = 'Horarios de Argentina (ART), peso de localía, promedios de remates al arco, tablas y planteles oficiales.';
       } else if (state.selectedLeague === 'group:conmebol' || (state.selectedLeague || '').startsWith('conmebol.')) {
-        img.src = './assets/hero_aerial.jpg?v=7.0.3';
+        img.src = './assets/hero_aerial.jpg?v=7.5.0';
         eye.textContent = 'CONMEBOL Sudamérica';
         title.textContent = 'Copa Libertadores, Sudamericana y Recopa';
         desc.textContent = 'Cruces continentales en vivo, tablas de grupos, modelos de goles y rematadores clave.';
       } else if (state.selectedLeague === 'group:euro_dom' || state.selectedLeague === 'por.1') {
-        img.src = './assets/tunnel_bench.jpg?v=7.0.3';
+        img.src = './assets/tunnel_bench.jpg?v=7.5.0';
         eye.textContent = 'Europa Completa y Liga Portuguesa';
         title.textContent = 'Portugal, Premier, LaLiga, Serie A, Bundesliga y más';
         desc.textContent = 'Todas las ligas europeas de primera y segunda división con probabilidades 1X2, xG y planteles.';
       } else if (state.selectedLeague === 'group:latam') {
-        img.src = './assets/hero_aerial.jpg?v=7.0.3';
+        img.src = './assets/hero_aerial.jpg?v=7.5.0';
         eye.textContent = 'Latinoamérica y Brasileirão';
         title.textContent = 'Brasileirão, México, Colombia, Uruguay, Chile y toda América';
         desc.textContent = 'Toda la actividad latinoamericana con tablas actualizadas, cuotas y rematadores al arco.';
       } else {
-        img.src = './assets/hero_aerial.jpg?v=7.0.3';
+        img.src = './assets/hero_aerial.jpg?v=7.5.0';
         eye.textContent = 'Cobertura Global en Vivo';
         title.textContent = 'Fútbol Argentino, Copas y Ligas del Mundo';
         desc.textContent = 'Liga Profesional, Nacional B, Copa Argentina, Libertadores, Sudamericana, Ligas de Europa, Portugal, UEFA, Brasileirão, Latinoamérica, MLS, Eliminatorias y Mundial.';
@@ -1395,23 +1395,90 @@
     });
   }
 
-  function toggleParlayLeg(matchId) {
+  function getMatchComboMarkets(m) {
+    if (m && Array.isArray(m.comboMarkets) && m.comboMarkets.length) return m.comboMarkets;
+    const mk = getMatchMarkets(m);
+    const out = [
+      { code: '1', category: '1X2', label: `Gana ${m.home} (1)`, shortLabel: 'Local (1)', prob: mk.probHome, odds: mk.fairOddsHome || 2.0 },
+      { code: 'X', category: '1X2', label: 'Empate (X)', shortLabel: 'Empate (X)', prob: mk.probDraw, odds: mk.fairOddsDraw || 3.2 },
+      { code: '2', category: '1X2', label: `Gana ${m.away} (2)`, shortLabel: 'Visit. (2)', prob: mk.probAway, odds: mk.fairOddsAway || 3.4 },
+      { code: '1X', category: 'Doble Op.', label: `${m.home} o Empate (1X)`, shortLabel: '1X', prob: mk.prob1X, odds: mk.fairOdds1X || 1.35 },
+      { code: 'X2', category: 'Doble Op.', label: `Empate o ${m.away} (X2)`, shortLabel: 'X2', prob: mk.probX2, odds: mk.fairOddsX2 || 1.6 },
+      { code: '12', category: 'Doble Op.', label: `${m.home} o ${m.away} (12)`, shortLabel: '12', prob: mk.prob12 || 0.74, odds: mk.fairOdds12 || 1.35 },
+      { code: 'O1.5', category: 'Goles', label: 'Más de 1.5 Goles', shortLabel: 'Más 1.5', prob: mk.probOver15 || 0.75, odds: mk.fairOddsOver15 || 1.33 },
+      { code: 'O2.5', category: 'Goles', label: 'Más de 2.5 Goles', shortLabel: 'Más 2.5', prob: mk.probOver25 || 0.50, odds: mk.fairOddsOver25 || 2.0 },
+      { code: 'U3.5', category: 'Goles', label: 'Menos de 3.5 Goles', shortLabel: 'Menos 3.5', prob: mk.probUnder35 || 0.70, odds: mk.fairOddsUnder35 || 1.43 },
+      { code: 'BTTS_Y', category: 'BTTS', label: 'Ambos Anotan: Sí', shortLabel: 'BTTS Sí', prob: mk.probBtts || 0.50, odds: mk.fairOddsBtts || 2.0 },
+    ];
+    return out;
+  }
+
+  function makeLegFromOption(m, opt) {
+    const prob = Math.max(0.05, Math.min(0.95, Number(opt.prob) || 0.65));
+    const odds = Number(opt.odds) || Number((1 / prob).toFixed(2));
+    return {
+      matchId: m.id,
+      code: opt.code || 'BEST',
+      category: opt.category || 'Principal',
+      matchLabel: `${m.home} vs ${m.away}`,
+      league: m.league,
+      pick: opt.label,
+      odds,
+      prob,
+    };
+  }
+
+  function toggleParlayLeg(matchId, optCode) {
+    const m = state.matches.find((x) => x.id === matchId);
+    if (optCode) {
+      const idx = state.parlayLegs.findIndex((l) => l.matchId === matchId && l.code === optCode);
+      if (idx >= 0) {
+        state.parlayLegs.splice(idx, 1);
+      } else if (m) {
+        const opt = getMatchComboMarkets(m).find((o) => o.code === optCode);
+        if (opt) state.parlayLegs.push(makeLegFromOption(m, opt));
+      }
+      renderAll();
+      return;
+    }
     const idx = state.parlayLegs.findIndex((l) => l.matchId === matchId);
     if (idx >= 0) {
       state.parlayLegs.splice(idx, 1);
-    } else {
-      const m = state.matches.find((x) => x.id === matchId);
-      if (!m) return;
-      state.parlayLegs.push({
+    } else if (m) {
+      const bp = m.bestPick;
+      const allOpts = getMatchComboMarkets(m);
+      const found = bp && allOpts.find((o) => o.code === bp.code);
+      if (found) state.parlayLegs.push(makeLegFromOption(m, found));
+      else state.parlayLegs.push({
         matchId: m.id,
+        code: bp ? bp.code : 'DC',
+        category: 'Mejor Pick',
         matchLabel: `${m.home} vs ${m.away}`,
         league: m.league,
-        pick: m.prediction,
-        odds: parseFloat(m.odds) || 1.35,
-        prob: Math.max(0.25, Math.min(0.95, (parseFloat(m.probability) || 65) / 100)),
+        pick: bp ? bp.label : m.prediction,
+        odds: bp && bp.odds ? Number(bp.odds) : (parseFloat(m.odds) || 1.35),
+        prob: bp && bp.prob ? Math.max(0.25, Math.min(0.95, Number(bp.prob))) : Math.max(0.25, Math.min(0.95, (parseFloat(m.probability) || 65) / 100)),
       });
     }
     renderAll();
+  }
+
+  function replaceParlayLegMarket(legIndex, newCode) {
+    const leg = state.parlayLegs[legIndex];
+    if (!leg) return;
+    const m = state.matches.find((x) => x.id === leg.matchId);
+    if (!m) return;
+    const opt = getMatchComboMarkets(m).find((o) => o.code === newCode);
+    if (!opt) return;
+    state.parlayLegs[legIndex] = makeLegFromOption(m, opt);
+    renderAll();
+  }
+
+  function removeParlayLegByIndex(legIndex) {
+    if (legIndex >= 0 && legIndex < state.parlayLegs.length) {
+      state.parlayLegs.splice(legIndex, 1);
+      renderAll();
+    }
   }
 
   function renderParlay() {
@@ -1420,80 +1487,103 @@
       const el = document.getElementById(id);
       if (el) el.textContent = cnt;
     });
-
     const sumBox = document.getElementById('parlay-summary');
     const listBox = document.getElementById('parlay-legs-list');
+    const corrWarn = document.getElementById('parlay-corr-warn');
     const bankrollEl = document.getElementById('bankroll-input');
     const bankroll = Math.max(100, parseFloat(bankrollEl ? bankrollEl.value : '10000') || 10000);
     let totalOdds = 1.0;
     let jointProb = 1.0;
+    const seenMatches = {};
+    let hasSameMatch = false;
     state.parlayLegs.forEach((l) => {
       totalOdds *= l.odds;
       jointProb *= l.prob;
+      seenMatches[l.matchId] = (seenMatches[l.matchId] || 0) + 1;
+      if (seenMatches[l.matchId] > 1) hasSameMatch = true;
     });
+    if (corrWarn) corrWarn.classList.toggle('hidden', !hasSameMatch);
     const b = Math.max(0.01, totalOdds - 1);
     const fullKelly = state.parlayLegs.length > 0 ? Math.max(0, (b * jointProb - (1 - jointProb)) / b) : 0;
-    const quarterKellyPct = Math.min(0.12, fullKelly * 0.25);
+    const quarterKellyPct = Math.min(0.10, fullKelly * 0.25);
     const stake = Math.round(bankroll * quarterKellyPct);
-
+    const potentialWin = Math.round(stake * totalOdds);
     if (sumBox) {
       sumBox.innerHTML = `
         <div class="kpi-card"><div class="kpi-val">${state.parlayLegs.length ? totalOdds.toFixed(2) : '0.00'}</div><div class="kpi-lbl">Cuota Combinada</div></div>
-        <div class="kpi-card"><div class="kpi-val">${state.parlayLegs.length ? Math.round(jointProb * 100) + '%' : '0%'}</div><div class="kpi-lbl">Probabilidad Conjunta</div></div>
-        <div class="kpi-card"><div class="kpi-val">${(quarterKellyPct * 100).toFixed(1)}%</div><div class="kpi-lbl">Fracción Kelly (0.25x)</div></div>
-        <div class="kpi-card"><div class="kpi-val" style="color:var(--win);">$${stake.toLocaleString('es-AR')}</div><div class="kpi-lbl">Stake Sugerido</div></div>`;
+        <div class="kpi-card"><div class="kpi-val">${state.parlayLegs.length ? Math.round(jointProb * 100) + '%' : '0%'}</div><div class="kpi-lbl">Prob. Conjunta</div></div>
+        <div class="kpi-card"><div class="kpi-val">${(quarterKellyPct * 100).toFixed(1)}%</div><div class="kpi-lbl">Kelly (0.25x)</div></div>
+        <div class="kpi-card"><div class="kpi-val" style="color:var(--win);">$${stake.toLocaleString('es-AR')}</div><div class="kpi-lbl">${stake > 0 ? `Pago est. $${potentialWin.toLocaleString('es-AR')}` : 'Stake Sugerido'}</div></div>`;
     }
-
     if (listBox) {
       if (state.parlayLegs.length === 0) {
         listBox.innerHTML = `
           <div class="panel-card" style="grid-column:1/-1;">
-            <p style="font-size:0.9rem;color:var(--muted);">No hay selecciones en tu boleto todavía. Tocá <strong>+ Combinada</strong> en cualquier partido o usá <strong>Auto-Armar Óptima</strong>.</p>
+            <p style="font-size:0.9rem;color:var(--muted);">No hay selecciones en tu boleto todavía. Tocá <strong>+</strong> en cualquier partido, abrí un encuentro para elegir <strong>1X2, Goles, BTTS, Córners, Tarjetas o Rematadores</strong>, o usá los botones rápidos de arriba.</p>
           </div>`;
       } else {
-        listBox.innerHTML = state.parlayLegs.map((l) => `
-          <div class="match-card">
-            <div class="match-meta-row">
-              <span class="match-league">${escHtml(l.league)}</span>
-              <button class="btn" data-rm-leg="${escHtml(l.matchId)}" type="button">Quitar</button>
-            </div>
-            <div style="font-size:1rem;font-weight:700;">${escHtml(l.matchLabel)}</div>
-            <div class="pick-row">
-              <span class="pick-label">${escHtml(l.pick)}</span>
-              <span class="pick-odds">Cuota ${l.odds.toFixed(2)}</span>
-            </div>
-          </div>`).join('');
-        listBox.querySelectorAll('[data-rm-leg]').forEach((b) => {
-          b.onclick = () => toggleParlayLeg(b.getAttribute('data-rm-leg'));
+        listBox.innerHTML = state.parlayLegs.map((l, idx) => {
+          const m = state.matches.find((x) => x.id === l.matchId);
+          const opts = m ? getMatchComboMarkets(m) : [];
+          const sameTag = (seenMatches[l.matchId] || 0) > 1 ? ' · Mismo partido' : '';
+          const selectHtml = opts.length ? `
+            <select class="leg-select" data-swap-leg="${idx}" aria-label="Cambiar mercado">
+              ${opts.map((o) => `<option value="${escHtml(o.code)}" ${o.code === l.code ? 'selected' : ''}>[${escHtml(o.category)}] ${escHtml(o.label)} · ${Math.round(o.prob * 100)}% (c.${Number(o.odds).toFixed(2)})</option>`).join('')}
+            </select>` : '';
+          return `
+            <div class="match-card">
+              <div class="match-meta-row">
+                <span class="match-league">${escHtml(l.league)} · ${escHtml(l.category || 'Principal')}${sameTag}</span>
+                <button class="btn" data-rm-idx="${idx}" type="button">Quitar</button>
+              </div>
+              <div style="font-size:0.98rem;font-weight:700;">${escHtml(l.matchLabel)}</div>
+              <div class="pick-row">
+                <span class="pick-label">${escHtml(l.pick)} (${Math.round(l.prob * 100)}%)</span>
+                <span class="pick-odds">Cuota ${Number(l.odds).toFixed(2)}</span>
+              </div>
+              ${selectHtml}
+            </div>`;
+        }).join('');
+        listBox.querySelectorAll('[data-rm-idx]').forEach((btn) => {
+          btn.onclick = () => removeParlayLegByIndex(Number(btn.getAttribute('data-rm-idx')));
+        });
+        listBox.querySelectorAll('[data-swap-leg]').forEach((sel) => {
+          sel.onchange = () => replaceParlayLegMarket(Number(sel.getAttribute('data-swap-leg')), sel.value);
         });
       }
     }
   }
 
-  function autoBuildParlay() {
-    const candidates = state.matches
-      .filter((m) => (m.status === 'scheduled' || m.status === 'live') && !isPostponedStatusText(m.statusText))
-      .slice()
-      .sort((a, b) => {
-        const evA = a.oddsEdge && a.oddsEdge.hasValue ? 1 : 0;
-        const evB = b.oddsEdge && b.oddsEdge.hasValue ? 1 : 0;
-        if (evB !== evA) return evB - evA;
-        const sA = a.confidenceScore || (parseFloat(a.probability) || 0);
-        const sB = b.confidenceScore || (parseFloat(b.probability) || 0);
-        return sB - sA || (getLeaguePriority(a) - getLeaguePriority(b));
-      })
-      .slice(0, 4);
-    state.parlayLegs = candidates.map((m) => {
-      const bp = m.bestPick;
-      return {
-        matchId: m.id,
-        matchLabel: `${m.home} vs ${m.away}`,
-        league: m.league,
-        pick: bp ? bp.label : m.prediction,
-        odds: bp && bp.odds ? Number(bp.odds) : (parseFloat(m.odds) || 1.35),
-        prob: bp && bp.prob ? Math.max(0.25, Math.min(0.95, Number(bp.prob))) : Math.max(0.25, Math.min(0.95, (parseFloat(m.probability) || 65) / 100)),
-      };
+  function autoBuildParlay(mode = 'safe') {
+    const active = state.matches.filter((m) => (m.status === 'scheduled' || m.status === 'live') && !isPostponedStatusText(m.statusText));
+    const scored = [];
+    active.forEach((m) => {
+      const opts = getMatchComboMarkets(m);
+      let pick = null;
+      if (mode === 'goals') {
+        const gOpts = opts.filter((o) => o.category === 'Goles' || o.category === 'BTTS').filter((o) => o.prob >= 0.56 && o.odds >= 1.24);
+        gOpts.sort((a, b) => b.prob - a.prob);
+        pick = gOpts[0];
+      } else if (mode === 'props') {
+        const pOpts = opts.filter((o) => o.category === 'Córners' || o.category === 'Tarjetas').filter((o) => o.prob >= 0.65 && o.odds >= 1.22);
+        pOpts.sort((a, b) => b.prob - a.prob);
+        pick = pOpts[0];
+      } else if (mode === 'balanced') {
+        const bOpts = opts.filter((o) => (o.category === '1X2' || o.category === 'Doble Op.' || o.category === 'Goles' || o.category === 'BTTS') && o.odds >= 1.38 && o.odds <= 1.95 && o.prob >= 0.52);
+        bOpts.sort((a, b) => b.prob - a.prob);
+        pick = bOpts[0];
+      } else {
+        const sOpts = opts.filter((o) => (o.category === 'Doble Op.' || o.code === 'O1.5' || o.code === 'U3.5') && o.prob >= 0.72);
+        sOpts.sort((a, b) => b.prob - a.prob);
+        pick = sOpts[0] || m.bestPick;
+      }
+      if (pick) {
+        const prioBonus = getLeaguePriority(m) <= 20 ? 0.015 : 0;
+        scored.push({ m, opt: pick, score: Number(pick.prob) + prioBonus });
+      }
     });
+    scored.sort((a, b) => b.score - a.score);
+    state.parlayLegs = scored.slice(0, mode === 'balanced' ? 3 : 3).map((x) => makeLegFromOption(x.m, x.opt));
     renderAll();
   }
 
@@ -1671,9 +1761,9 @@
     const body = document.getElementById('modal-body');
 
     if (heroImg) {
-      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=7.0.3';
-      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=7.0.3';
-      else heroImg.src = './assets/ball_penalty.jpg?v=7.0.3';
+      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=7.5.0';
+      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=7.5.0';
+      else heroImg.src = './assets/ball_penalty.jpg?v=7.5.0';
     }
     if (title) title.textContent = `${m.home} vs ${m.away}`;
     if (subHeader) {
@@ -1868,6 +1958,46 @@
           ${probBar('Menos de 3.5 Goles', mk.probUnder35 || 0.58, 'prob-fill-cobalt')}
           ${probBar('Ambos Anotan (BTTS Sí)', mk.probBtts || 0.48, 'prob-fill-cobalt')}
         </div>
+      </div>
+      ${(m.cornersData || m.cardsData || m.shotsData) ? `
+      <div class="roster-cols" style="margin-top:12px;">
+        ${m.cornersData ? `
+        <div class="panel-card" style="margin-bottom:0;padding:16px;">
+          <div style="font-size:0.74rem;font-weight:700;color:var(--cobalt);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:10px;">Córners (Empirical Bayes · esp. ${escHtml(m.cornersData.expected)})</div>
+          ${probBar('Más de 7.5 Córners', m.cornersData.probOver75, 'prob-fill-cobalt')}
+          ${probBar('Más de 8.5 Córners', m.cornersData.probOver85, 'prob-fill-cobalt')}
+          ${probBar('Menos de 11.5 Córners', m.cornersData.probUnder115, 'prob-fill-copper')}
+          <div class="prop-mini-note">Reparto esp. ${escHtml(m.cornersData.homeExp)} – ${escHtml(m.cornersData.awayExp)} · Media liga ${escHtml(m.cornersData.leagueAvg)} (${escHtml(m.cornersData.teamSamples)} pj con caja).</div>
+        </div>` : ''}
+        ${m.cardsData ? `
+        <div class="panel-card" style="margin-bottom:0;padding:16px;">
+          <div style="font-size:0.74rem;font-weight:700;color:var(--copper);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:10px;">Tarjetas (Empirical Bayes · esp. ${escHtml(m.cardsData.expected)})</div>
+          ${probBar('Más de 2.5 Tarjetas', m.cardsData.probOver25, 'prob-fill-copper')}
+          ${probBar('Más de 3.5 Tarjetas', m.cardsData.probOver35, 'prob-fill-copper')}
+          ${probBar('Menos de 5.5 Tarjetas', m.cardsData.probUnder55, 'prob-fill-cobalt')}
+          <div class="prop-mini-note">Reparto esp. ${escHtml(m.cardsData.homeExp)} – ${escHtml(m.cardsData.awayExp)} · Media liga ${escHtml(m.cardsData.leagueAvg)} · Paridad ${Math.round((m.cardsData.closeness || 0) * 100)}%.</div>
+        </div>` : ''}
+      </div>` : ''}
+      <div class="panel-card" style="margin-top:12px;margin-bottom:0;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">
+          <div style="font-size:0.78rem;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:0.04em;">Agregar Opción Real a tu Combinada</div>
+          <span style="font-size:0.72rem;color:var(--muted);">Tocá cualquier mercado para sumar o quitar</span>
+        </div>
+        ${['1X2', 'Doble Op.', 'Goles', 'BTTS', 'Córners', 'Tarjetas', 'Remates', 'Jugador'].map((cat) => {
+          const items = getMatchComboMarkets(m).filter((o) => o.category === cat);
+          if (!items.length) return '';
+          return `
+            <div class="combo-cat-title">${escHtml(cat)}</div>
+            <div class="combo-market-grid">
+              ${items.map((o) => {
+                const isSel = state.parlayLegs.some((l) => l.matchId === m.id && l.code === o.code);
+                return `<button type="button" class="combo-opt-btn${isSel ? ' active' : ''}" data-pick-match="${escHtml(m.id)}" data-pick-code="${escHtml(o.code)}">
+                  <span class="combo-opt-name">${isSel ? '✓ ' : ''}${escHtml(o.shortLabel || o.label)}</span>
+                  <span class="combo-opt-meta"><span>${Math.round(o.prob * 100)}%</span><span>c.${Number(o.odds).toFixed(2)}</span></span>
+                </button>`;
+              }).join('')}
+            </div>`;
+        }).join('')}
       </div>`;
 
     const renderShootersTab = () => `
@@ -1911,6 +2041,19 @@
         <div id="modal-tab-panel">${renderResumenTab()}</div>`;
 
       const panel = document.getElementById('modal-tab-panel');
+      const bindComboButtons = () => {
+        if (!panel) return;
+        panel.querySelectorAll('[data-pick-code]').forEach((btn) => {
+          btn.onclick = () => {
+            const mid = btn.getAttribute('data-pick-match');
+            const code = btn.getAttribute('data-pick-code');
+            toggleParlayLeg(mid, code);
+            panel.innerHTML = renderResumenTab();
+            bindComboButtons();
+          };
+        });
+      };
+      bindComboButtons();
       body.querySelectorAll('[data-mtab]').forEach((tabBtn) => {
         tabBtn.onclick = () => {
           activeModalTab = tabBtn.getAttribute('data-mtab');
@@ -1918,8 +2061,10 @@
             b.classList.toggle('active', b.getAttribute('data-mtab') === activeModalTab);
           });
           if (!panel) return;
-          if (activeModalTab === 'resumen') panel.innerHTML = renderResumenTab();
-          else if (activeModalTab === 'rematadores') panel.innerHTML = renderShootersTab();
+          if (activeModalTab === 'resumen') {
+            panel.innerHTML = renderResumenTab();
+            bindComboButtons();
+          } else if (activeModalTab === 'rematadores') panel.innerHTML = renderShootersTab();
           else panel.innerHTML = renderLineupsTab();
         };
       });
@@ -1936,8 +2081,8 @@
 
     if (heroImg) {
       heroImg.src = teamObj.leagueSlug === 'usa.1'
-        ? './assets/mls_spotlight.jpg?v=7.0.3'
-        : './assets/tunnel_bench.jpg?v=7.0.3';
+        ? './assets/mls_spotlight.jpg?v=7.5.0'
+        : './assets/tunnel_bench.jpg?v=7.5.0';
     }
     title.textContent = `${teamObj.teamName} — Plantel Oficial`;
     const stadiumStr = teamObj.stadium
@@ -2197,7 +2342,7 @@
       const lgRows = Array.from(byLg.values()).sort((a, b) => b.total - a.total).slice(0, 10);
       calPanel.innerHTML = cal ? `
         <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-          <h2 style="font-family:var(--font-display);font-size:1.18rem;font-weight:800;">Calibración del Modelo (${escHtml(cal.model || 'Dixon-Coles + Elo v6.6')})</h2>
+          <h2 style="font-family:var(--font-display);font-size:1.18rem;font-weight:800;">Calibración del Modelo (${escHtml(cal.model || 'Dixon-Coles + Elo + SGD v7.5')})</h2>
           <span class="mono" style="font-size:0.74rem;color:var(--muted);">${escHtml(cal.methodology || 'Walk-forward cronológico')}</span>
         </div>
         <div class="cal-grid">
@@ -2219,9 +2364,20 @@
               </tbody>
             </table>
           </div>` : ''}
+        ${cal.propCalibration ? `
+          <div style="overflow-x:auto;margin-bottom:14px;">
+            <table class="cal-table">
+              <thead><tr><th>Mercado Prop (EB vs v7.0)</th><th class="num">Partidos</th><th class="num">Error v7.0</th><th class="num">Error v7.5</th><th class="num">Mejora</th></tr></thead>
+              <tbody>
+                <tr><td>Córners (MAE)</td><td class="num">${cal.propCalibration.corners.sampleSize}</td><td class="num">${cal.propCalibration.corners.oldMae}</td><td class="num" style="color:var(--win);font-weight:700;">${cal.propCalibration.corners.newMae}</td><td class="num" style="color:var(--win);font-weight:700;">−${cal.propCalibration.corners.maeGainPct}%</td></tr>
+                <tr><td>Tarjetas (MAE)</td><td class="num">${cal.propCalibration.cards.sampleSize}</td><td class="num">${cal.propCalibration.cards.oldMae}</td><td class="num" style="color:var(--win);font-weight:700;">${cal.propCalibration.cards.newMae}</td><td class="num" style="color:var(--win);font-weight:700;">−${cal.propCalibration.cards.maeGainPct}%</td></tr>
+                <tr><td>Remates al Arco (MAE)</td><td class="num">${cal.propCalibration.sot.sampleSize}</td><td class="num">${cal.propCalibration.sot.oldMae}</td><td class="num" style="color:var(--win);font-weight:700;">${cal.propCalibration.sot.newMae}</td><td class="num" style="color:var(--win);font-weight:700;">−${cal.propCalibration.sot.maeGainPct}%</td></tr>
+              </tbody>
+            </table>
+          </div>` : ''}
         ${cal.baselineComparison ? `
           <div style="font-size:0.76rem;color:var(--muted);margin-bottom:10px;">
-            Evolución sin fuga de datos: Log-Loss <strong class="mono">${cal.baselineComparison.v53LogLoss}</strong> (v5.3) → <strong class="mono">${cal.baselineComparison.v60LogLoss}</strong> (v6.0) → <strong class="mono" style="color:var(--win);">${cal.baselineComparison.v65LogLoss}</strong> (v6.6) · 1X2 <strong class="mono">${cal.baselineComparison.v60Acc1x2}% → ${cal.acc1x2}%</strong> · DC <strong class="mono">${cal.baselineComparison.v60AccDC}% → ${cal.accDoubleChance}%</strong> · Mejor Pick <strong class="mono">${cal.baselineComparison.v60AccBest}% → ${cal.accBestPick}%</strong>.
+            Evolución sin fuga de datos: Log-Loss <strong class="mono">${cal.baselineComparison.v53LogLoss}</strong> (v5.3) → <strong class="mono">${cal.baselineComparison.v60LogLoss}</strong> (v6.0) → <strong class="mono" style="color:var(--win);">${cal.baselineComparison.v65LogLoss}</strong> (v6.5) · v7.5: <strong class="mono" style="color:var(--win);">${cal.baselineComparison.v75LogLoss || cal.logLoss}</strong> · 1X2 <strong class="mono">${cal.baselineComparison.v60Acc1x2}% → ${cal.acc1x2}%</strong> · DC <strong class="mono">${cal.baselineComparison.v60AccDC}% → ${cal.accDoubleChance}%</strong> · Mejor Pick <strong class="mono">${cal.baselineComparison.v60AccBest}% → ${cal.accBestPick}%</strong>.
           </div>` : ''}
         <div style="font-size:0.76rem;color:var(--muted);margin-bottom:14px;">
           Evaluado sobre <strong class="mono">${cal.sampleSize}</strong> partidos reales · Media goles local <strong class="mono">${cal.avgHomeGoals}</strong> / visitante <strong class="mono">${cal.avgAwayGoals}</strong>.
@@ -2359,8 +2515,24 @@
       void refreshFromEspnLive();
     };
 
+    const setPresetActive = (activeId) => {
+      ['preset-safe-btn', 'preset-balanced-btn', 'preset-goals-btn', 'preset-props-btn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', id === activeId);
+      });
+    };
     const autoBtn = document.getElementById('auto-parlay-btn');
-    if (autoBtn) autoBtn.onclick = autoBuildParlay;
+    if (autoBtn) autoBtn.onclick = () => { setPresetActive('preset-safe-btn'); autoBuildParlay('safe'); };
+    const pSafe = document.getElementById('preset-safe-btn');
+    if (pSafe) pSafe.onclick = () => { setPresetActive('preset-safe-btn'); autoBuildParlay('safe'); };
+    const pBal = document.getElementById('preset-balanced-btn');
+    if (pBal) pBal.onclick = () => { setPresetActive('preset-balanced-btn'); autoBuildParlay('balanced'); };
+    const pGoals = document.getElementById('preset-goals-btn');
+    if (pGoals) pGoals.onclick = () => { setPresetActive('preset-goals-btn'); autoBuildParlay('goals'); };
+    const pProps = document.getElementById('preset-props-btn');
+    if (pProps) pProps.onclick = () => { setPresetActive('preset-props-btn'); autoBuildParlay('props'); };
+    const pClr = document.getElementById('clear-parlay-btn');
+    if (pClr) pClr.onclick = () => { state.parlayLegs = []; renderAll(); };
 
     const bankEl = document.getElementById('bankroll-input');
     if (bankEl) bankEl.oninput = renderParlay;

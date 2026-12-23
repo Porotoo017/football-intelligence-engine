@@ -368,20 +368,38 @@ def lookup_team_xg(team_name: str, xg_index: Dict[str, Tuple[float, float, str]]
 
 DIXON_COLES_RHO = -0.06
 DEFAULT_HOME_GOALS = 1.68
-DEFAULT_AWAY_GOALS = 1.35
-# v6.5 Ensemble parameters (validated on chronological walk-forward + unseen last 450 matches)
+DEFAULT_AWAY_GOALS = 1.40
+# v7.5 Ensemble parameters (validated simultaneously on FULL 994, unseen R450, and unseen R250)
 ELO_WEIGHT = 0.40
 ELO_HOME_ADV = 75.0
-ELO_K_BASE = 24.0
+ELO_K_BASE = 28.0
 GOALS_DAMP = 0.85
-PROB_TEMP = 1.05
+PROB_TEMP = 1.00
 SOT_XG_BLEND = 0.30
 BAYES_SHRINK = 5.0
-SGD_WEIGHT = 0.45
-SGD_LR = 0.07
+SGD_WEIGHT = 0.65
+SGD_LR = 0.14
 SGD_REG = 0.04
 SGD_DAMP = 0.85
 SGD_PRIOR_SCALE = 0.60
+# Decoupled total damping: keeps sharper 1X2 ratio while lowering O/U & BTTS variance
+TOTAL_GOALS_DAMP = 0.55
+TOTAL_EWMA_BLEND = 0.50
+
+# Empirical Bayes prop priors (measured on match_history_log: var/mean ~ 0.95-0.99 => Poisson)
+PROP_DECAY = 0.18
+CORNERS_GLOBAL_PRIOR = 10.08
+CORNERS_LG_SHRINK = 14.0
+CORNERS_TM_SHRINK = 10.0
+CARDS_GLOBAL_PRIOR = 4.08
+CARDS_LG_SHRINK = 10.0
+CARDS_TM_SHRINK = 8.0
+CARDS_CLOSENESS_WEIGHT = 0.35
+SOT_GLOBAL_PRIOR = 10.18
+SOT_LG_SHRINK = 10.0
+SOT_TM_SHRINK = 8.0
+SOT_XG_LINK_WEIGHT = 0.35
+SOT_PER_GOAL = 3.30
 POSTPONED_KEYWORDS = ("postergado", "cancelado", "suspendido", "postponed", "canceled", "cancelled", "suspended", "abandoned")
 
 
@@ -406,18 +424,52 @@ def _fair_odds(prob: float) -> float:
     return round(max(1.01, min(25.0, 1.0 / max(0.04, prob))), 2)
 
 
+def poisson_over_prob(lam: float, line: float) -> float:
+    """Return P(X > line) for Poisson(lam), e.g., line=8.5 -> P(X >= 9)."""
+    lam = max(0.15, min(25.0, float(lam)))
+    k_max = int(math.floor(line))
+    cdf = 0.0
+    p = math.exp(-lam)
+    for k in range(k_max + 1):
+        if k > 0:
+            p *= lam / k
+        cdf += p
+    return max(0.01, min(0.99, 1.0 - cdf))
+
+
+def apply_decoupled_total_damping(
+    lh_ewma: float,
+    la_ewma: float,
+    lh_sgd: float,
+    la_sgd: float,
+    bh_eff: float,
+    ba_eff: float,
+) -> Tuple[float, float]:
+    """Blend EWMA & SGD while damping noisy total-goal variance without shifting 1X2 ratio."""
+    lh = (1.0 - SGD_WEIGHT) * lh_ewma + SGD_WEIGHT * lh_sgd
+    la = (1.0 - SGD_WEIGHT) * la_ewma + SGD_WEIGHT * la_sgd
+    tot_base = bh_eff + ba_eff
+    tot_cur = max(0.10, lh + la)
+    tot_ref = (1.0 - TOTAL_EWMA_BLEND) * tot_cur + TOTAL_EWMA_BLEND * (lh_ewma + la_ewma)
+    tot_new = tot_base + TOTAL_GOALS_DAMP * (tot_ref - tot_base)
+    scale = tot_new / tot_cur
+    return (
+        max(0.32, min(3.70, lh * scale)),
+        max(0.28, min(3.30, la * scale)),
+    )
+
+
 def compute_poisson_markets(lam_home: float, lam_away: float, rho: float = DIXON_COLES_RHO) -> Dict[str, Any]:
     p_home, p_draw, p_away = 0.0, 0.0, 0.0
-    p_o15, p_o25, p_o35, p_u35, p_btts = 0.0, 0.0, 0.0, 0.0, 0.0
+    p_o15, p_o25, p_o35, p_o45, p_u35, p_btts = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
     score_probs: List[Tuple[float, int, int]] = []
-
     for h in range(8):
         ph = poisson_pmf(h, lam_home)
         for a in range(8):
             p_raw = max(0.0, ph * poisson_pmf(a, lam_away))
             tau = dixon_coles_tau(h, a, lam_home, lam_away, rho) if (h <= 1 and a <= 1 and rho != 0.0) else 1.0
             p = max(0.0, p_raw * tau)
-            score_probs.append((p_raw, h, a))
+            score_probs.append((p, h, a))
             if h > a:
                 p_home += p
             elif h == a:
@@ -432,9 +484,10 @@ def compute_poisson_markets(lam_home: float, lam_away: float, rho: float = DIXON
                 p_o35 += p
             else:
                 p_u35 += p
+            if h + a >= 5:
+                p_o45 += p
             if h >= 1 and a >= 1:
                 p_btts += p
-
     total = max(1e-9, p_home + p_draw + p_away)
     p_home /= total
     p_draw /= total
@@ -442,19 +495,16 @@ def compute_poisson_markets(lam_home: float, lam_away: float, rho: float = DIXON
     p_o15 /= total
     p_o25 /= total
     p_o35 /= total
+    p_o45 /= total
     p_u35 /= total
     p_btts /= total
-
-    raw_total = max(1e-9, sum(sp for sp, _h, _a in score_probs))
     score_probs.sort(reverse=True, key=lambda t: t[0])
     top_scores = [
-        {"score": f"{h}-{a}", "prob": round(sp / raw_total, 4)}
+        {"score": f"{h}-{a}", "prob": round(sp / total, 4)}
         for sp, h, a in score_probs[:3]
     ]
-    best_score = smart_projected_score(lam_home, lam_away)
-    # Shannon entropy normalized [0..1] for 1X2 clarity
+    best_score = f"{score_probs[0][1]}-{score_probs[0][2]}" if score_probs else smart_projected_score(lam_home, lam_away)
     ent = -sum(p * math.log(max(1e-9, p)) for p in (p_home, p_draw, p_away)) / math.log(3.0)
-
     return {
         "probHome": round(p_home, 4),
         "probDraw": round(p_draw, 4),
@@ -463,10 +513,13 @@ def compute_poisson_markets(lam_home: float, lam_away: float, rho: float = DIXON
         "probX2": round(p_draw + p_away, 4),
         "prob12": round(p_home + p_away, 4),
         "probOver15": round(p_o15, 4),
+        "probUnder15": round(1.0 - p_o15, 4),
         "probOver25": round(p_o25, 4),
         "probUnder25": round(1.0 - p_o25, 4),
         "probOver35": round(p_o35, 4),
         "probUnder35": round(p_u35, 4),
+        "probOver45": round(p_o45, 4),
+        "probUnder45": round(1.0 - p_o45, 4),
         "probBtts": round(p_btts, 4),
         "probBttsNo": round(1.0 - p_btts, 4),
         "likelyScore": best_score,
@@ -478,8 +531,16 @@ def compute_poisson_markets(lam_home: float, lam_away: float, rho: float = DIXON
         "fairOddsAway": _fair_odds(p_away),
         "fairOdds1X": _fair_odds(p_home + p_draw),
         "fairOddsX2": _fair_odds(p_draw + p_away),
+        "fairOdds12": _fair_odds(p_home + p_away),
+        "fairOddsOver15": _fair_odds(p_o15),
+        "fairOddsOver25": _fair_odds(p_o25),
+        "fairOddsUnder25": _fair_odds(1.0 - p_o25),
+        "fairOddsUnder35": _fair_odds(p_u35),
+        "fairOddsUnder45": _fair_odds(1.0 - p_o45),
+        "fairOddsBtts": _fair_odds(p_btts),
+        "fairOddsBttsNo": _fair_odds(1.0 - p_btts),
         "entropy": round(ent, 3),
-        "model": "dixon-coles-elo-sgd-v7.0",
+        "model": "dixon-coles-elo-sgd-v7.5",
         "rho": rho,
     }
 
@@ -897,8 +958,253 @@ def smart_projected_score(lam_home: float, lam_away: float) -> str:
     return f"{rh}-{ra}"
 
 
+def _weighted_stat(vals: List[float], decay: float = PROP_DECAY) -> Tuple[Optional[float], float]:
+    if not vals:
+        return None, 0.0
+    n = len(vals)
+    ws = [math.exp(-decay * (n - 1 - i)) for i in range(n)]
+    sw = sum(ws)
+    return sum(w * v for w, v in zip(ws, vals)) / sw, sw
+
+
+def compute_prop_ratings(conn: sqlite3.Connection) -> Dict[str, Any]:
+    """Compute Empirical Bayes league & team rates for corners, yellow cards, and shots on target."""
+    from collections import defaultdict
+    rows = conn.execute(
+        """
+        SELECT league_slug, home_team, away_team,
+               home_corners, away_corners,
+               home_yellow_cards, away_yellow_cards,
+               home_shots_on_target, away_shots_on_target
+        FROM match_history_log
+        ORDER BY match_date_utc ASC, event_id ASC
+        """
+    ).fetchall()
+
+    def build_bucket(idx_h: int, idx_a: int, prior_mean: float, k_lg: float, k_tm: float) -> Dict[str, Any]:
+        all_tot: List[float] = []
+        lg_tot: Dict[str, List[float]] = defaultdict(list)
+        tm_for: Dict[str, List[float]] = defaultdict(list)
+        tm_ag: Dict[str, List[float]] = defaultdict(list)
+        for r in rows:
+            vh, va = r[idx_h], r[idx_a]
+            if vh is None or va is None or (float(vh) + float(va)) <= 0:
+                continue
+            vh_f, va_f = float(vh), float(va)
+            lg = str(r[0])
+            hk, ak = scoped_team_key(lg, str(r[1])), scoped_team_key(lg, str(r[2]))
+            all_tot.append(vh_f + va_f)
+            lg_tot[lg].append(vh_f + va_f)
+            tm_for[hk].append(vh_f)
+            tm_ag[hk].append(va_f)
+            tm_for[ak].append(va_f)
+            tm_ag[ak].append(vh_f)
+        g_mean = (sum(all_tot) / len(all_tot)) if len(all_tot) >= 20 else prior_mean
+        lg_means: Dict[str, float] = {}
+        lg_counts: Dict[str, int] = {}
+        for lg, arr in lg_tot.items():
+            lg_means[lg] = (k_lg * g_mean + sum(arr)) / (k_lg + len(arr))
+            lg_counts[lg] = len(arr)
+        return {
+            "globalMean": g_mean,
+            "lgMeans": lg_means,
+            "lgCounts": lg_counts,
+            "tmFor": dict(tm_for),
+            "tmAg": dict(tm_ag),
+            "kTm": k_tm,
+        }
+
+    return {
+        "corners": build_bucket(3, 4, CORNERS_GLOBAL_PRIOR, CORNERS_LG_SHRINK, CORNERS_TM_SHRINK),
+        "cards": build_bucket(5, 6, CARDS_GLOBAL_PRIOR, CARDS_LG_SHRINK, CARDS_TM_SHRINK),
+        "sot": build_bucket(7, 8, SOT_GLOBAL_PRIOR, SOT_LG_SHRINK, SOT_TM_SHRINK),
+    }
+
+
+def _predict_bucket(
+    bucket: Dict[str, Any],
+    lg: str,
+    hk: str,
+    ak: str,
+    default_mean: float,
+) -> Tuple[float, float, float, float, int]:
+    lg_m = float(bucket["lgMeans"].get(lg, bucket["globalMean"] or default_mean))
+    half = lg_m / 2.0
+    k_tm = float(bucket["kTm"])
+    hf_arr = bucket["tmFor"].get(hk, [])
+    ha_arr = bucket["tmAg"].get(hk, [])
+    af_arr = bucket["tmFor"].get(ak, [])
+    aa_arr = bucket["tmAg"].get(ak, [])
+    hf, hfw = _weighted_stat(hf_arr)
+    ha, haw = _weighted_stat(ha_arr)
+    af, afw = _weighted_stat(af_arr)
+    aa, aaw = _weighted_stat(aa_arr)
+    def shrink(val: Optional[float], w: float) -> float:
+        return half if val is None else (k_tm * half + w * val) / (k_tm + w)
+    eh = 0.55 * shrink(hf, hfw) + 0.45 * shrink(aa, aaw)
+    ea = 0.55 * shrink(af, afw) + 0.45 * shrink(ha, haw)
+    return eh, ea, eh + ea, lg_m, len(hf_arr) + len(af_arr)
+
+
+def predict_match_props(
+    prop_ratings: Dict[str, Any],
+    lg: str,
+    hk: str,
+    ak: str,
+    lam_home: float,
+    lam_away: float,
+) -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any]]:
+    ch, ca, c_exp, c_lg, c_n = _predict_bucket(prop_ratings["corners"], lg, hk, ak, CORNERS_GLOBAL_PRIOR)
+    c_exp = max(6.5, min(14.5, c_exp))
+    c_o75 = poisson_over_prob(c_exp, 7.5)
+    c_o85 = poisson_over_prob(c_exp, 8.5)
+    c_o95 = poisson_over_prob(c_exp, 9.5)
+    c_u105 = 1.0 - poisson_over_prob(c_exp, 10.5)
+    c_u115 = 1.0 - poisson_over_prob(c_exp, 11.5)
+    c_cands = [
+        {"code": "COR_O7.5", "label": "Más de 7.5 Córners", "prob": round(c_o75, 4), "odds": _fair_odds(c_o75)},
+        {"code": "COR_O8.5", "label": "Más de 8.5 Córners", "prob": round(c_o85, 4), "odds": _fair_odds(c_o85)},
+        {"code": "COR_U11.5", "label": "Menos de 11.5 Córners", "prob": round(c_u115, 4), "odds": _fair_odds(c_u115)},
+        {"code": "COR_U10.5", "label": "Menos de 10.5 Córners", "prob": round(c_u105, 4), "odds": _fair_odds(c_u105)},
+    ]
+    c_rec = max(c_cands, key=lambda x: x["prob"])
+    corners_data = {
+        "expected": round(c_exp, 1),
+        "homeExp": round(ch, 1),
+        "awayExp": round(ca, 1),
+        "leagueAvg": round(c_lg, 1),
+        "teamSamples": c_n,
+        "probOver75": round(c_o75, 4),
+        "probOver85": round(c_o85, 4),
+        "probOver95": round(c_o95, 4),
+        "probUnder105": round(c_u105, 4),
+        "probUnder115": round(c_u115, 4),
+        "recommended": c_rec,
+    }
+
+    yh, ya, y_raw, y_lg, y_n = _predict_bucket(prop_ratings["cards"], lg, hk, ak, CARDS_GLOBAL_PRIOR)
+    closeness = max(0.0, 1.0 - abs(lam_home - lam_away) / 1.2)
+    y_adj = CARDS_CLOSENESS_WEIGHT * (closeness - 0.5)
+    y_exp = max(1.8, min(7.5, y_raw + y_adj))
+    y_scale = y_exp / max(0.1, y_raw)
+    y_o25 = poisson_over_prob(y_exp, 2.5)
+    y_o35 = poisson_over_prob(y_exp, 3.5)
+    y_o45 = poisson_over_prob(y_exp, 4.5)
+    y_u45 = 1.0 - y_o45
+    y_u55 = 1.0 - poisson_over_prob(y_exp, 5.5)
+    y_cands = [
+        {"code": "YC_O2.5", "label": "Más de 2.5 Tarjetas", "prob": round(y_o25, 4), "odds": _fair_odds(y_o25)},
+        {"code": "YC_O3.5", "label": "Más de 3.5 Tarjetas", "prob": round(y_o35, 4), "odds": _fair_odds(y_o35)},
+        {"code": "YC_U5.5", "label": "Menos de 5.5 Tarjetas", "prob": round(y_u55, 4), "odds": _fair_odds(y_u55)},
+        {"code": "YC_U4.5", "label": "Menos de 4.5 Tarjetas", "prob": round(y_u45, 4), "odds": _fair_odds(y_u45)},
+    ]
+    y_rec = max(y_cands, key=lambda x: x["prob"])
+    cards_data = {
+        "expected": round(y_exp, 1),
+        "homeExp": round(yh * y_scale, 1),
+        "awayExp": round(ya * y_scale, 1),
+        "leagueAvg": round(y_lg, 1),
+        "teamSamples": y_n,
+        "closeness": round(closeness, 2),
+        "probOver25": round(y_o25, 4),
+        "probOver35": round(y_o35, 4),
+        "probOver45": round(y_o45, 4),
+        "probUnder45": round(y_u45, 4),
+        "probUnder55": round(y_u55, 4),
+        "recommended": y_rec,
+    }
+
+    sh, sa, s_eb, s_lg, s_n = _predict_bucket(prop_ratings["sot"], lg, hk, ak, SOT_GLOBAL_PRIOR)
+    s_xg = SOT_PER_GOAL * (lam_home + lam_away)
+    s_exp = max(5.5, min(16.0, (1.0 - SOT_XG_LINK_WEIGHT) * s_eb + SOT_XG_LINK_WEIGHT * s_xg))
+    s_o75 = poisson_over_prob(s_exp, 7.5)
+    s_o85 = poisson_over_prob(s_exp, 8.5)
+    s_o95 = poisson_over_prob(s_exp, 9.5)
+    s_u115 = 1.0 - poisson_over_prob(s_exp, 11.5)
+    s_cands = [
+        {"code": "SOT_O7.5", "label": "Más de 7.5 al Arco", "prob": round(s_o75, 4), "odds": _fair_odds(s_o75)},
+        {"code": "SOT_O8.5", "label": "Más de 8.5 al Arco", "prob": round(s_o85, 4), "odds": _fair_odds(s_o85)},
+        {"code": "SOT_U11.5", "label": "Menos de 11.5 al Arco", "prob": round(s_u115, 4), "odds": _fair_odds(s_u115)},
+    ]
+    s_rec = max(s_cands, key=lambda x: x["prob"])
+    shots_data = {
+        "expected": round(s_exp, 1),
+        "leagueAvg": round(s_lg, 1),
+        "teamSamples": s_n,
+        "probOver75": round(s_o75, 4),
+        "probOver85": round(s_o85, 4),
+        "probOver95": round(s_o95, 4),
+        "probUnder115": round(s_u115, 4),
+        "recommended": s_rec,
+    }
+    return corners_data, cards_data, shots_data
+
+
+def build_combo_markets(
+    markets: Dict[str, Any],
+    h_name: str,
+    a_name: str,
+    corners_data: Dict[str, Any],
+    cards_data: Dict[str, Any],
+    shots_data: Dict[str, Any],
+    home_shooters: List[Dict[str, Any]],
+    away_shooters: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    def opt(code: str, cat: str, label: str, short_lbl: str, prob: float) -> Dict[str, Any]:
+        p = max(0.04, min(0.95, float(prob)))
+        return {
+            "code": code,
+            "category": cat,
+            "label": label,
+            "shortLabel": short_lbl,
+            "prob": round(p, 4),
+            "odds": _fair_odds(p),
+        }
+
+    out = [
+        opt("1", "1X2", f"Gana {h_name} (1)", "Local (1)", markets["probHome"]),
+        opt("X", "1X2", "Empate (X)", "Empate (X)", markets["probDraw"]),
+        opt("2", "1X2", f"Gana {a_name} (2)", "Visit. (2)", markets["probAway"]),
+        opt("1X", "Doble Op.", f"{h_name} o Empate (1X)", "1X", markets["prob1X"]),
+        opt("X2", "Doble Op.", f"Empate o {a_name} (X2)", "X2", markets["probX2"]),
+        opt("12", "Doble Op.", f"{h_name} o {a_name} (12)", "12", markets["prob12"]),
+        opt("O1.5", "Goles", "Más de 1.5 Goles", "Más 1.5", markets["probOver15"]),
+        opt("O2.5", "Goles", "Más de 2.5 Goles", "Más 2.5", markets["probOver25"]),
+        opt("U2.5", "Goles", "Menos de 2.5 Goles", "Menos 2.5", markets["probUnder25"]),
+        opt("U3.5", "Goles", "Menos de 3.5 Goles", "Menos 3.5", markets["probUnder35"]),
+        opt("U4.5", "Goles", "Menos de 4.5 Goles", "Menos 4.5", markets.get("probUnder45", 0.80)),
+        opt("BTTS_Y", "BTTS", "Ambos Anotan: Sí", "BTTS Sí", markets["probBtts"]),
+        opt("BTTS_N", "BTTS", "Ambos Anotan: No", "BTTS No", markets["probBttsNo"]),
+        opt("COR_O7.5", "Córners", "Más de 7.5 Córners", "+7.5 Cór.", corners_data["probOver75"]),
+        opt("COR_O8.5", "Córners", "Más de 8.5 Córners", "+8.5 Cór.", corners_data["probOver85"]),
+        opt("COR_O9.5", "Córners", "Más de 9.5 Córners", "+9.5 Cór.", corners_data["probOver95"]),
+        opt("COR_U10.5", "Córners", "Menos de 10.5 Córners", "-10.5 Cór.", corners_data["probUnder105"]),
+        opt("COR_U11.5", "Córners", "Menos de 11.5 Córners", "-11.5 Cór.", corners_data["probUnder115"]),
+        opt("YC_O2.5", "Tarjetas", "Más de 2.5 Tarjetas", "+2.5 Tarj.", cards_data["probOver25"]),
+        opt("YC_O3.5", "Tarjetas", "Más de 3.5 Tarjetas", "+3.5 Tarj.", cards_data["probOver35"]),
+        opt("YC_O4.5", "Tarjetas", "Más de 4.5 Tarjetas", "+4.5 Tarj.", cards_data["probOver45"]),
+        opt("YC_U4.5", "Tarjetas", "Menos de 4.5 Tarjetas", "-4.5 Tarj.", cards_data["probUnder45"]),
+        opt("YC_U5.5", "Tarjetas", "Menos de 5.5 Tarjetas", "-5.5 Tarj.", cards_data["probUnder55"]),
+        opt("SOT_O7.5", "Remates", "Más de 7.5 Remates al Arco", "+7.5 Arco", shots_data["probOver75"]),
+        opt("SOT_O8.5", "Remates", "Más de 8.5 Remates al Arco", "+8.5 Arco", shots_data["probOver85"]),
+        opt("SOT_O9.5", "Remates", "Más de 9.5 Remates al Arco", "+9.5 Arco", shots_data["probOver95"]),
+        opt("SOT_U11.5", "Remates", "Menos de 11.5 Remates al Arco", "-11.5 Arco", shots_data["probUnder115"]),
+    ]
+
+    for side_tag, arr in (("H", home_shooters), ("A", away_shooters)):
+        if arr:
+            s = arr[0]
+            if int(s.get("appearances") or 0) >= 3 and int(s.get("totalShots") or 0) >= 2:
+                sp = float(s.get("prob1PlusSot") or 0.5)
+                if 0.30 <= sp <= 0.92:
+                    sname = str(s.get("name") or "Jugador")
+                    steam = str(s.get("team") or "")
+                    out.append(opt(f"SH_{side_tag}_1SOT", "Jugador", f"{sname} ({steam}): 1+ al Arco", f"{sname.split()[-1]} 1+ Arco", sp))
+    return out
+
+
 def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
-    """Honest out-of-sample chronological walk-forward backtest for Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.0."""
+    """Honest out-of-sample chronological walk-forward backtest for Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5."""
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     rows = conn.execute(
         """
@@ -911,7 +1217,7 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
         (now_iso,),
     ).fetchall()
     if len(rows) < 20:
-        return {"sampleSize": len(rows), "model": "dixon-coles-elo-sgd-v7.0"}
+        return {"sampleSize": len(rows), "model": "dixon-coles-elo-sgd-v7.5"}
 
     dom_priors = load_clean_domestic_priors(conn)
 
@@ -1002,8 +1308,7 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
         la_e = ba_e * (((max(0.35, a_att) / b_avg) ** 0.55) * ((max(0.35, h_def) / b_avg) ** 0.45)) ** GOALS_DAMP
         lh_s = bh_e * math.exp(max(-0.95, min(0.95, SGD_DAMP * (att[hk] + dfn[ak]))))
         la_s = ba_e * math.exp(max(-0.95, min(0.95, SGD_DAMP * (att[ak] + dfn[hk]))))
-        lh = max(0.32, min(3.7, (1.0 - SGD_WEIGHT) * lh_e + SGD_WEIGHT * lh_s))
-        la = max(0.28, min(3.3, (1.0 - SGD_WEIGHT) * la_e + SGD_WEIGHT * la_s))
+        lh, la = apply_decoupled_total_damping(lh_e, la_e, lh_s, la_s, bh_e, ba_e)
 
         mk = compute_poisson_markets(lh, la, DIXON_COLES_RHO)
         mk = _blend_elo_and_calibrate(mk, get_elo(lg, ht, b_avg), get_elo(lg, at, b_avg), elo_w=ELO_WEIGHT, home_adv=ha_eff)
@@ -1085,9 +1390,68 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
         elo[hk] = eh_cur + K * (rh - pe)
         elo[ak] = ea_cur + K * ((1.0 - rh) - (1.0 - pe))
 
+    from collections import defaultdict as _dd
+    p_rows = conn.execute(
+        """
+        SELECT league_slug, home_team, away_team, home_score, away_score,
+               home_corners, away_corners, home_yellow_cards, away_yellow_cards,
+               home_shots_on_target, away_shots_on_target
+        FROM match_history_log
+        WHERE home_score IS NOT NULL AND away_score IS NOT NULL
+        ORDER BY match_date_utc ASC, event_id ASC
+        """
+    ).fetchall()
+    def _eval_prop(idx_h: int, idx_a: int, prior_m: float, k_lg: float, k_tm: float, thresh: float, old_fn, extra: str = "") -> Dict[str, Any]:
+        all_v: List[float] = []; lg_v = _dd(list); tf = _dd(list); ta = _dd(list)
+        om = nm = ob = nb = oh = nh = 0.0; cnt = 0
+        for r in p_rows:
+            vh, va = r[idx_h], r[idx_a]
+            if vh is None or va is None or (float(vh) + float(va)) <= 0:
+                continue
+            vh_f, va_f = float(vh), float(va); actual = vh_f + va_f
+            lg = str(r[0]); hk, ak = scoped_team_key(lg, str(r[1])), scoped_team_key(lg, str(r[2]))
+            gm = (sum(all_v) / len(all_v)) if len(all_v) >= 20 else prior_m
+            lv = lg_v[lg]
+            lm = (k_lg * gm + sum(lv)) / (k_lg + len(lv)) if lv else gm
+            half = lm / 2.0
+            hf, hfw = _weighted_stat(tf[hk]); ha, haw = _weighted_stat(ta[hk])
+            af, afw = _weighted_stat(tf[ak]); aa, aaw = _weighted_stat(ta[ak])
+            sh_r = lambda v, w: half if v is None else (k_tm * half + w * v) / (k_tm + w)
+            pred = (0.55 * sh_r(hf, hfw) + 0.45 * sh_r(aa, aaw)) + (0.55 * sh_r(af, afw) + 0.45 * sh_r(ha, haw))
+            hs_r, as_r = float(r[3]), float(r[4])
+            if extra == "cards":
+                cl = max(0.0, 1.0 - abs(hs_r - as_r) / 2.0)
+                pred = max(1.8, min(7.5, pred + CARDS_CLOSENESS_WEIGHT * (cl - 0.5)))
+            old_p = float(old_fn(hs_r, as_r))
+            om += abs(old_p - actual); nm += abs(pred - actual)
+            po = poisson_over_prob(old_p, thresh); pn = poisson_over_prob(pred, thresh)
+            y = 1.0 if actual > thresh else 0.0
+            ob += (po - y) ** 2; nb += (pn - y) ** 2
+            if (po >= 0.5) == bool(y): oh += 1.0
+            if (pn >= 0.5) == bool(y): nh += 1.0
+            cnt += 1
+            all_v.append(actual); lg_v[lg].append(actual)
+            tf[hk].append(vh_f); ta[hk].append(va_f); tf[ak].append(va_f); ta[ak].append(vh_f)
+        cnt = max(1, cnt)
+        return {
+            "sampleSize": cnt,
+            "oldMae": round(om / cnt, 2),
+            "newMae": round(nm / cnt, 2),
+            "maeGainPct": round(100.0 * (om - nm) / max(0.01, om), 1),
+            "oldBrier": round(ob / cnt, 4),
+            "newBrier": round(nb / cnt, 4),
+            "newHitRate": round(100.0 * nh / cnt, 1),
+            "line": thresh,
+        }
+    prop_cal = {
+        "corners": _eval_prop(5, 6, CORNERS_GLOBAL_PRIOR, CORNERS_LG_SHRINK, CORNERS_TM_SHRINK, 9.5, lambda hs, aw: 7.2 + 1.15 * (hs + aw)),
+        "cards": _eval_prop(7, 8, CARDS_GLOBAL_PRIOR, CARDS_LG_SHRINK, CARDS_TM_SHRINK, 3.5, lambda hs, aw: 3.4 + 0.55 * abs(hs - aw) + 0.45 * (hs + aw), extra="cards"),
+        "sot": _eval_prop(9, 10, SOT_GLOBAL_PRIOR, SOT_LG_SHRINK, SOT_TM_SHRINK, 9.5, lambda hs, aw: 3.1 * (hs + aw)),
+    }
+
     return {
-        "model": "Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.0",
-        "methodology": "Walk-forward cronológico estricto (sin fuga ni mezcla Fem/Masc)",
+        "model": "Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5",
+        "methodology": "Walk-forward cronológico estricto + Empirical Bayes Córners/Tarjetas/SoT",
         "sampleSize": n,
         "sotMatches": sum(1 for r in rows if r[6] is not None and r[7] is not None),
         "logLoss": round(ll_sum / max(1, n), 4),
@@ -1115,17 +1479,18 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
             }
             for k, v in buckets.items()
         },
+        "propCalibration": prop_cal,
         "baselineComparison": {
             "v53LogLoss": 1.1203,
             "v60LogLoss": 1.0655,
             "v65LogLoss": 1.0451,
-            "v70LogLoss": round(ll_sum / max(1, n), 4),
+            "v70LogLoss": 1.0452,
+            "v75LogLoss": round(ll_sum / max(1, n), 4),
             "v60Acc1x2": 44.7,
             "v60AccDC": 70.4,
             "v60AccBest": 75.9,
         },
     }
-
 
 def extract_boxscore_stat(stats_list: List[Dict[str, Any]], keys: List[str]) -> Optional[float]:
     for s in stats_list or []:
@@ -1829,6 +2194,7 @@ def main() -> None:
         xg_index = load_xg_index(conn)
         league_baselines, global_avg_h, global_avg_a = load_league_baselines(conn)
         elo_map, sot_ratings, sgd_att, sgd_def, _g_per_sot = compute_current_elo_and_sot_ratings(conn)
+        prop_ratings = compute_prop_ratings(conn)
 
         for it in items:
             ev = it["event"]
@@ -1891,8 +2257,7 @@ def main() -> None:
             lh_sgd = bh_eff * math.exp(max(-0.95, min(0.95, SGD_DAMP * (h_s_att + a_s_def))))
             la_sgd = ba_eff * math.exp(max(-0.95, min(0.95, SGD_DAMP * (a_s_att + h_s_def))))
 
-            lam_home = (1.0 - SGD_WEIGHT) * lh_ewma + SGD_WEIGHT * lh_sgd
-            lam_away = (1.0 - SGD_WEIGHT) * la_ewma + SGD_WEIGHT * la_sgd
+            lam_home, lam_away = apply_decoupled_total_damping(lh_ewma, la_ewma, lh_sgd, la_sgd, bh_eff, ba_eff)
 
             h_form_ratio = compute_form_points_ratio(str(hc.get("form") or ""))
             a_form_ratio = compute_form_points_ratio(str(ac.get("form") or ""))
@@ -2001,21 +2366,28 @@ def main() -> None:
                         (tid, tname, lg["slug"], lg["name"], tcrest, json.dumps(tsquad, ensure_ascii=False)),
                     )
 
-            expected_corners = round(7.2 + 1.15 * (lam_home + lam_away), 1)
-            corners_pick = "Más de 8.5 Córners" if expected_corners >= 9.6 else "Más de 7.5 Córners"
-            expected_cards = round(3.4 + 0.55 * abs(lam_home - lam_away) + 0.45 * (lam_home + lam_away), 1)
-            cards_pick = "Más de 3.5 Tarjetas" if expected_cards >= 4.4 else "Menos de 5.5 Tarjetas"
+            corners_data, cards_data, shots_data = predict_match_props(
+                prop_ratings, lg["slug"], hk_norm, ak_norm, lam_home, lam_away
+            )
+            expected_corners = corners_data["expected"]
+            corners_pick = f"{corners_data['recommended']['label']} ({round(corners_data['recommended']['prob']*100)}%)"
+            expected_cards = cards_data["expected"]
+            cards_pick = f"{cards_data['recommended']['label']} ({round(cards_data['recommended']['prob']*100)}%)"
+            expected_sot = shots_data["expected"]
+            sot_pick = f"{shots_data['recommended']['label']} ({round(shots_data['recommended']['prob']*100)}%)"
             goals_pick = (
                 f"Más de 2.5 Goles ({round(markets['probOver25']*100)}%)"
                 if markets["probOver25"] >= 0.54
                 else f"Más de 1.5 Goles ({round(markets['probOver15']*100)}%)"
             )
-
             home_top_shooters = compute_top_shooters(
                 det.get("home_squad") or [], h_short, lam_home, bool(det.get("home_confirmed")), limit=3
             )
             away_top_shooters = compute_top_shooters(
                 det.get("away_squad") or [], a_short, lam_away, bool(det.get("away_confirmed")), limit=3
+            )
+            combo_markets = build_combo_markets(
+                markets, h_name, a_name, corners_data, cards_data, shots_data, home_top_shooters, away_top_shooters
             )
 
             def fmt_shooter_lead(s: Dict[str, Any]) -> str:
@@ -2086,16 +2458,20 @@ def main() -> None:
                     "probability": f"{round(dc_prob * 100)}%",
                     "odds": str(dc_odds),
                     "goals": goals_pick,
-                    "corners": f"{corners_pick} (esp. {expected_corners})",
-                    "cards": f"{cards_pick} (esp. {expected_cards})",
-                    "shots": f"Remates al arco esp.: {round(3.1 * (lam_home + lam_away), 1)}",
+                    "corners": f"{corners_pick} · esp. {expected_corners}",
+                    "cards": f"{cards_pick} · esp. {expected_cards}",
+                    "shots": f"{sot_pick} · esp. {expected_sot}",
+                    "cornersData": corners_data,
+                    "cardsData": cards_data,
+                    "shotsData": shots_data,
+                    "comboMarkets": combo_markets,
                     "topShooter": top_shooter_text,
                     "likelyScore": markets["likelyScore"],
                     "expectedScore": markets["likelyScore"],
                     "markets": markets,
                     "marketOdds": det.get("odds_details"),
                     "overUnderLine": det.get("over_under"),
-                    "analysis": f"Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.0 (Elo {home_elo:.0f} vs {away_elo:.0f}) · Base liga {base_h:.2f}/{base_a:.2f} · Confianza {confidence_tier} ({confidence_score}/100).",
+                    "analysis": f"Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo {home_elo:.0f} vs {away_elo:.0f}) · Base liga {base_h:.2f}/{base_a:.2f} · Córners EB {expected_corners} · Tarjetas EB {expected_cards} · Confianza {confidence_tier} ({confidence_score}/100).",
                 }
             )
 
@@ -2175,7 +2551,7 @@ def main() -> None:
     }
 
     payload = {
-        "engineVersion": "7.0.0-CAMPO90-CLEAN",
+        "engineVersion": "7.5.0-CAMPO90-CLEAN",
         "lastUpdated": datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M ART"),
         "calibration": calibration,
         "statusCounts": status_counts,

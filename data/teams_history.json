@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "23/12/2026 08:20 ART",
+  "lastUpdated": "23/12/2026 08:56 ART",
   "dbStats": {
     "teamsInXgCache": 1207,
     "seasonHistoryRows": 1672,
@@ -8,49 +8,82 @@
     "teamRostersCached": 2847
   },
   "calibration": {
-    "model": "Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.0",
-    "methodology": "Walk-forward cronológico estricto (sin fuga ni mezcla Fem/Masc)",
+    "model": "Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5",
+    "methodology": "Walk-forward cronológico estricto + Empirical Bayes Córners/Tarjetas/SoT",
     "sampleSize": 994,
     "sotMatches": 228,
-    "logLoss": 1.0453,
-    "brier1x2": 0.6289,
-    "brierOver25": 0.2445,
-    "acc1x2": 48.1,
-    "accDoubleChance": 73.5,
-    "accBestPick": 79.5,
-    "accOver25": 56.9,
-    "accBtts": 55.3,
+    "logLoss": 1.0419,
+    "brier1x2": 0.6264,
+    "brierOver25": 0.2433,
+    "acc1x2": 48.4,
+    "accDoubleChance": 73.8,
+    "accBestPick": 80.4,
+    "accOver25": 56.2,
+    "accBtts": 56.6,
     "avgHomeGoals": 1.69,
     "avgAwayGoals": 1.4,
     "recent450": {
       "sampleSize": 450,
-      "logLoss": 1.052,
-      "acc1x2": 46.7,
-      "accDoubleChance": 73.3,
-      "accBestPick": 81.6
+      "logLoss": 1.0463,
+      "acc1x2": 46.9,
+      "accDoubleChance": 73.6,
+      "accBestPick": 81.3
     },
     "confidenceBuckets": {
       "alta": {
-        "hits": 96,
-        "total": 111,
-        "rate": 86.5
+        "hits": 131,
+        "total": 157,
+        "rate": 83.4
       },
       "media": {
-        "hits": 369,
-        "total": 514,
-        "rate": 71.8
+        "hits": 363,
+        "total": 502,
+        "rate": 72.3
       },
       "ajustada": {
-        "hits": 266,
-        "total": 369,
-        "rate": 72.1
+        "hits": 240,
+        "total": 335,
+        "rate": 71.6
+      }
+    },
+    "propCalibration": {
+      "corners": {
+        "sampleSize": 221,
+        "oldMae": 3.27,
+        "newMae": 2.5,
+        "maeGainPct": 23.4,
+        "oldBrier": 0.2931,
+        "newBrier": 0.2564,
+        "newHitRate": 48.9,
+        "line": 9.5
+      },
+      "cards": {
+        "sampleSize": 216,
+        "oldMae": 2.44,
+        "newMae": 1.56,
+        "maeGainPct": 36.2,
+        "oldBrier": 0.2851,
+        "newBrier": 0.2395,
+        "newHitRate": 60.6,
+        "line": 3.5
+      },
+      "sot": {
+        "sampleSize": 221,
+        "oldMae": 4.1,
+        "newMae": 2.48,
+        "maeGainPct": 39.6,
+        "oldBrier": 0.2444,
+        "newBrier": 0.245,
+        "newHitRate": 53.8,
+        "line": 9.5
       }
     },
     "baselineComparison": {
       "v53LogLoss": 1.1203,
       "v60LogLoss": 1.0655,
       "v65LogLoss": 1.0451,
-      "v70LogLoss": 1.0453,
+      "v70LogLoss": 1.0452,
+      "v75LogLoss": 1.0419,
       "v60Acc1x2": 44.7,
       "v60AccDC": 70.4,
       "v60AccBest": 75.9
@@ -16668,7 +16701,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "10151",
@@ -17441,7 +17474,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "11978",
@@ -158133,7 +158166,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "139",
@@ -158571,7 +158604,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "174",
@@ -159009,7 +159042,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "105",
@@ -159447,7 +159480,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "20710",
@@ -159881,7 +159914,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "2994",
@@ -160319,7 +160352,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "331",
@@ -160759,7 +160792,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "10834",
@@ -161141,7 +161174,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "21943",
@@ -161523,7 +161556,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "909",
@@ -161933,7 +161966,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "7672",
@@ -162369,7 +162402,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "572",
@@ -162792,7 +162825,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "3101",
@@ -163215,7 +163248,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "3024",
@@ -163651,7 +163684,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "152",
@@ -164063,7 +164096,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "2922",
@@ -164501,7 +164534,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "489",
@@ -164935,7 +164968,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "262",
@@ -165373,7 +165406,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "20025",
@@ -165807,7 +165840,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "20703",
@@ -166228,7 +166261,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "7922",
@@ -166662,7 +166695,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "3611",
@@ -167098,7 +167131,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "2528",
@@ -167480,7 +167513,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "20028",
@@ -167890,7 +167923,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "8169",
@@ -168326,7 +168359,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "17856",
@@ -168669,7 +168702,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "20301",
@@ -169105,7 +169138,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "22281",
@@ -169539,7 +169572,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "443",
@@ -169975,7 +170008,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "2290",
@@ -170383,7 +170416,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "19246",
@@ -170817,7 +170850,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "126",
@@ -171203,7 +171236,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "936",
@@ -171587,7 +171620,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "620",
@@ -172010,7 +172043,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "997",
@@ -172446,7 +172479,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "8089",
@@ -172818,7 +172851,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "19973",
@@ -173200,7 +173233,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "131643",
@@ -173556,7 +173589,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "20091",
@@ -173990,7 +174023,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "20103",
@@ -174424,7 +174457,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "20830",
@@ -174832,7 +174865,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "21124",
@@ -175266,7 +175299,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "19970",
@@ -175648,7 +175681,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "21127",
@@ -176082,7 +176115,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "131635",
@@ -176464,7 +176497,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "20092",
@@ -176859,7 +176892,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "19257",
@@ -177293,7 +177326,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "131423",
@@ -177675,7 +177708,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "19256",
@@ -178096,7 +178129,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "21640",
@@ -178491,7 +178524,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "19258",
@@ -178925,7 +178958,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "21128",
@@ -179359,7 +179392,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "21685",
@@ -179728,7 +179761,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "20835",
@@ -180123,7 +180156,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "8346",
@@ -181239,7 +181272,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "22022",
@@ -182285,7 +182318,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "7129",
@@ -191381,7 +191414,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "21302",
@@ -191398,7 +191431,7 @@
       "stadium": "Stade du 5 Juillet",
       "stadiumCity": "Algiers",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "21613",
@@ -191834,7 +191867,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "2750",
@@ -192705,7 +192738,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "2751",
@@ -193619,7 +193652,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "13310",
@@ -194549,7 +194582,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "2754",
@@ -196752,7 +196785,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "21610",
@@ -197175,7 +197208,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "12698",
@@ -197546,7 +197579,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "2755",
@@ -198711,7 +198744,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "22267",
@@ -201004,7 +201037,7 @@
       "stadium": "Yongchuang Sports Center",
       "stadiumCity": "Chongqing",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "22239",
@@ -201604,7 +201637,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "2812",
@@ -201621,7 +201654,7 @@
       "stadium": "Estadio Victoria",
       "stadiumCity": "Aguascalientes",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "3696",
@@ -202057,7 +202090,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "18221",
@@ -203583,7 +203616,7 @@
       "stadium": "",
       "stadiumCity": "",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "2762",
@@ -205645,7 +205678,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "12215",
@@ -206055,7 +206088,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "13313",
@@ -209322,7 +209355,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "20795",
@@ -209936,7 +209969,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "388",
@@ -210277,7 +210310,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "368",
@@ -210563,7 +210596,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "370",
@@ -210915,7 +210948,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "306",
@@ -211289,7 +211322,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "373",
@@ -211630,7 +211663,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "357",
@@ -211971,7 +212004,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "361",
@@ -212334,7 +212367,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "393",
@@ -212631,7 +212664,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "367",
@@ -212994,7 +213027,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "96",
@@ -229593,17 +229626,6 @@
           "goalAssists": 0
         },
         {
-          "id": "345926",
-          "number": "23",
-          "position": "F",
-          "name": "Mamadou Diop",
-          "appearances": 6,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 1
-        },
-        {
           "id": "3145596",
           "number": "47",
           "position": "F",
@@ -229712,9 +229734,20 @@
           "shotsOnTarget": 0,
           "totalGoals": 0,
           "goalAssists": 0
+        },
+        {
+          "id": "409263",
+          "number": "31",
+          "position": "F",
+          "name": "Ryan Rodin",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "2737",
@@ -233088,7 +233121,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "9449",
@@ -234299,7 +234332,7 @@
       "stadium": "La Espiguera",
       "stadiumCity": "Melilla",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "21717",
@@ -235261,7 +235294,7 @@
       "stadium": "",
       "stadiumCity": "",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "133847",
@@ -239563,7 +239596,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "6997",
@@ -239880,7 +239913,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "333",
@@ -245976,7 +246009,7 @@
       "stadium": "San Juan del Bicentenario",
       "stadiumCity": "San Juan",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "133837",
@@ -246286,7 +246319,7 @@
       "stadium": "Estadio San Miguel",
       "stadiumCity": "Navarrete",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "12585",
@@ -247609,7 +247642,7 @@
       "stadium": "Estadio José Martínez",
       "stadiumCity": "Ceuta",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "133839",
@@ -247919,7 +247952,7 @@
       "stadium": "",
       "stadiumCity": "",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "372",
@@ -251239,7 +251272,7 @@
       "stadium": "",
       "stadiumCity": "",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "2594",
@@ -264543,7 +264576,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "309",
@@ -265855,7 +265888,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "301",
@@ -267975,7 +268008,7 @@
       "stadium": "Ciudad Deportiva de Maracena",
       "stadiumCity": "Maracena",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "20771",
@@ -269342,7 +269375,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "390",
@@ -270795,7 +270828,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "353",
@@ -283909,7 +283942,7 @@
       "stadium": "La Caseta",
       "stadiumCity": "Santander",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "6856",
@@ -285888,7 +285921,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "133843",
@@ -290644,7 +290677,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "345",
@@ -291725,7 +291758,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "133844",
@@ -295774,7 +295807,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "133370",
@@ -296408,7 +296441,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "649",
@@ -300114,7 +300147,7 @@
       "stadium": "Estádio Municipal do Fundão",
       "stadiumCity": "Fundão",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "133282",
@@ -300988,7 +301021,7 @@
       "stadium": "Campo Municipal Da Correlhã",
       "stadiumCity": "Braga",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "132832",
@@ -307933,7 +307966,7 @@
       "stadium": "Campo do SC Barreiro",
       "stadiumCity": "Jewish Port",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "1423",
@@ -308919,7 +308952,7 @@
       "stadium": "Estádio Municipal do Bombarral",
       "stadiumCity": "Bombarral",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "21692",
@@ -311350,7 +311383,7 @@
       "stadium": "",
       "stadiumCity": "",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "21627",
@@ -311704,7 +311737,7 @@
       "stadium": "",
       "stadiumCity": "",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "132837",
@@ -311721,7 +311754,7 @@
       "stadium": "",
       "stadiumCity": "",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "131439",
@@ -312773,7 +312806,7 @@
       "stadium": "",
       "stadiumCity": "",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "132839",
@@ -314915,7 +314948,7 @@
       "stadium": "Estádio dos Sonhos",
       "stadiumCity": "Porto",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "21599",
@@ -316073,7 +316106,7 @@
       "stadium": "",
       "stadiumCity": "",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "21600",
@@ -331276,7 +331309,7 @@
       "stadium": "Estádio Municipal de Aljustrel",
       "stadiumCity": "Albufeira",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "132851",
@@ -337357,7 +337390,7 @@
       "stadium": "",
       "stadiumCity": "",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "133198",
@@ -342566,7 +342599,7 @@
       "stadium": "",
       "stadiumCity": "",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "3736",
@@ -357976,7 +358009,7 @@
       "stadium": "Complexo Desportivo de Vila Pouca de Aguiar",
       "stadiumCity": "Vila Pouca de Aguiar",
       "players": [],
-      "updatedAt": "2026-12-23 11:20:48"
+      "updatedAt": "2026-12-23 11:56:19"
     },
     {
       "teamId": "132866",
@@ -363242,7 +363275,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "21306",
@@ -370797,7 +370830,7 @@
           "goalAssists": 1
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "134068",
@@ -383793,7 +383826,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "7879",
@@ -384163,7 +384196,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "606",
@@ -384522,7 +384555,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "134121",
@@ -387463,7 +387496,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "20876",
@@ -393007,7 +393040,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "134064",
@@ -397133,7 +397166,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "18064",
@@ -398371,7 +398404,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "11884",
@@ -401609,7 +401642,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "20871",
@@ -411521,7 +411554,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "21773",
@@ -420018,7 +420051,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "4691",
@@ -420344,7 +420377,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "18379",
@@ -454519,7 +454552,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "261",
@@ -454847,7 +454880,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "264",
@@ -455164,7 +455197,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "254",
@@ -455536,7 +455569,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "258",
@@ -455875,7 +455908,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "260",
@@ -456225,7 +456258,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "266",
@@ -456597,7 +456630,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "257",
@@ -456936,7 +456969,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "267",
@@ -457253,7 +457286,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "250",
@@ -457603,7 +457636,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "11553",
@@ -550711,7 +550744,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "7239",
@@ -551083,7 +551116,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "132447",
@@ -561144,7 +561177,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "182",
@@ -562343,7 +562376,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "193",
@@ -563081,7 +563114,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "6077",
@@ -563463,7 +563496,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "17362",
@@ -564223,7 +564256,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "17606",
@@ -566541,7 +566574,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "186",
@@ -567345,7 +567378,7 @@
           "inMatchSquad": false
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "7318",
@@ -568572,7 +568605,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "18424",
@@ -569187,7 +569220,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "9968",
@@ -570432,7 +570465,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "21776",
@@ -571659,7 +571692,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "134303",
@@ -571985,7 +572018,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "133828",
@@ -572560,7 +572593,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "7105",
@@ -573245,7 +573278,7 @@
           "goalAssists": 0
         }
       ],
-      "updatedAt": "2026-12-23 11:20:39"
+      "updatedAt": "2026-12-23 11:56:08"
     },
     {
       "teamId": "20896",

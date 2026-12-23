@@ -10,17 +10,17 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Campo 90" />
-  <link rel="manifest" href="./manifest.json?v=7.0.3" />
-  <link rel="icon" href="./icons/icon-192.png?v=7.0.3" sizes="192x192" type="image/png" />
-  <link rel="icon" href="./icons/icon-512.png?v=7.0.3" sizes="512x512" type="image/png" />
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=7.0.3" />
+  <link rel="manifest" href="./manifest.json?v=7.5.0" />
+  <link rel="icon" href="./icons/icon-192.png?v=7.5.0" sizes="192x192" type="image/png" />
+  <link rel="icon" href="./icons/icon-512.png?v=7.5.0" sizes="512x512" type="image/png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=7.5.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
-        var BUILD = '7.0.3';
+        var BUILD = '7.5.0';
         var TARGET_CACHE = 'campo90-v' + BUILD;
         var prevBuild = localStorage.getItem('campo90_build');
         if (prevBuild !== BUILD) {
@@ -2011,6 +2011,91 @@
       padding: 0;
       filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.22)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
     }
+    .combo-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .combo-cat-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 12px 0 6px;
+    }
+    .combo-market-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .combo-opt-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .combo-opt-btn:hover {
+      border-color: var(--cobalt);
+    }
+    .combo-opt-btn.active {
+      border-color: var(--win);
+      background: rgba(16, 185, 129, 0.14);
+    }
+    .combo-opt-name {
+      font-size: 0.79rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .combo-opt-meta {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .combo-opt-btn.active .combo-opt-meta {
+      color: var(--win);
+      font-weight: 700;
+    }
+    .leg-select {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .corr-warn {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+      color: #F59E0B;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .prop-mini-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.35;
+    }
   </style>
 </head>
 <body>
@@ -2021,7 +2106,7 @@
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <a href="#matches" class="brand-link" data-nav="matches">
-          <img src="./icons/icon-192.png?v=7.0.3" alt="Campo 90" class="brand-mark" referrerpolicy="no-referrer" />
+          <img src="./icons/icon-192.png?v=7.5.0" alt="Campo 90" class="brand-mark" referrerpolicy="no-referrer" />
           <span class="brand-wordmark">Campo <em>90</em></span>
         </a>
       </div>
@@ -2045,7 +2130,7 @@
   <aside id="nav-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menú principal desplegable">
     <div class="drawer-head">
       <div class="drawer-brand">
-        <img src="./assets/campo90_mark.png?v=7.0.3" alt="Emblema Campo 90" referrerpolicy="no-referrer" />
+        <img src="./assets/campo90_mark.png?v=7.5.0" alt="Emblema Campo 90" referrerpolicy="no-referrer" />
         <div>
           <div class="drawer-brand-title">Campo 90</div>
           <div class="drawer-brand-sub" id="drawer-sync-label">Sincronizando jornada</div>
@@ -2136,7 +2221,7 @@
     <section id="tab-matches">
       <div class="hero-split">
         <div class="hero-spotlight">
-          <img id="hero-banner-img" src="./assets/hero_aerial.jpg?v=7.0.3" alt="Vista aérea de estadio al anochecer" class="hero-photo" referrerpolicy="no-referrer" />
+          <img id="hero-banner-img" src="./assets/hero_aerial.jpg?v=7.5.0" alt="Vista aérea de estadio al anochecer" class="hero-photo" referrerpolicy="no-referrer" />
           <div class="hero-scrim"></div>
           <div class="hero-spot-body">
             <div class="hero-kicker">
@@ -2164,7 +2249,7 @@
         <div class="strip-stat"><span id="strip-today" class="strip-val">--</span><span class="strip-lbl">Hoy por jugar</span></div>
         <div class="strip-stat"><span id="strip-upcoming" class="strip-val">--</span><span class="strip-lbl">Próximos días</span></div>
         <div class="strip-stat"><span id="strip-finished" class="strip-val">--</span><span class="strip-lbl">Resultados recientes</span></div>
-        <div class="strip-stat"><span id="strip-acc" class="strip-val is-win">--</span><span id="strip-acc-lbl" class="strip-lbl">Mejor Pick v6.6 (walk-forward)</span></div>
+        <div class="strip-stat"><span id="strip-acc" class="strip-val is-win">--</span><span id="strip-acc-lbl" class="strip-lbl">Mejor Pick v7.5 (walk-forward)</span></div>
       </div>
 
       <div class="controls-stack">
@@ -2189,7 +2274,7 @@
 
     <section id="tab-standings" class="hidden">
       <div class="section-banner">
-        <img src="./assets/mls_spotlight.jpg?v=7.0.3" alt="Estadio MLS al atardecer" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/mls_spotlight.jpg?v=7.5.0" alt="Estadio MLS al atardecer" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -2206,7 +2291,7 @@
 
     <section id="tab-parlay" class="hidden">
       <div class="section-banner">
-        <img src="./assets/ball_penalty.jpg?v=7.0.3" alt="Balón en el punto penal" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/ball_penalty.jpg?v=7.5.0" alt="Balón en el punto penal" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -2214,7 +2299,7 @@
             <h1 class="hero-title">Boleto Combinado y Criterio Kelly</h1>
             <p class="hero-sub">Combiná las selecciones de mayor probabilidad y calculá automáticamente el stake recomendado.</p>
           </div>
-          <button id="auto-parlay-btn" class="btn btn-primary" type="button">Auto-Armar Óptima</button>
+          <button id="auto-parlay-btn" class="btn btn-primary" type="button">Auto-Armar Segura</button>
         </div>
       </div>
 
@@ -2222,6 +2307,14 @@
         <label for="bankroll-input" style="font-size:0.8rem;color:var(--muted);font-weight:600;display:block;margin-bottom:8px;">Bankroll disponible ($)</label>
         <input id="bankroll-input" class="field-input mono" type="number" value="10000" min="100" step="500" style="margin-bottom:14px;" />
         <div id="parlay-summary" class="kpi-grid" style="margin-bottom:0;"></div>
+        <div class="combo-presets">
+          <button class="tool-btn active" id="preset-safe-btn" type="button">Segura (3)</button>
+          <button class="tool-btn" id="preset-balanced-btn" type="button">Equilibrada (3)</button>
+          <button class="tool-btn" id="preset-goals-btn" type="button">Goles / BTTS</button>
+          <button class="tool-btn" id="preset-props-btn" type="button">Córners / Tarj.</button>
+          <button class="tool-btn" id="clear-parlay-btn" type="button">Limpiar</button>
+        </div>
+        <div id="parlay-corr-warn" class="corr-warn hidden">⚠ Tenés 2 o más selecciones del mismo partido: en casas de apuestas reales las cuotas correlacionadas se ajustan a la baja.</div>
       </div>
 
       <div id="parlay-legs-list" class="cards-grid"></div>
@@ -2229,7 +2322,7 @@
 
     <section id="tab-rosters" class="hidden">
       <div class="section-banner">
-        <img src="./assets/tunnel_bench.jpg?v=7.0.3" alt="Vestuario y túnel de estadio" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/tunnel_bench.jpg?v=7.5.0" alt="Vestuario y túnel de estadio" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -2250,7 +2343,7 @@
 
     <section id="tab-history" class="hidden">
       <div class="section-banner">
-        <img src="./assets/hero_aerial.jpg?v=7.0.3" alt="Estadio iluminado" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/hero_aerial.jpg?v=7.5.0" alt="Estadio iluminado" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -2302,7 +2395,7 @@
   <div id="match-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-hero">
-        <img id="modal-hero-img" src="./assets/ball_penalty.jpg?v=7.0.3" alt="Estadio" class="modal-hero-img" referrerpolicy="no-referrer" />
+        <img id="modal-hero-img" src="./assets/ball_penalty.jpg?v=7.5.0" alt="Estadio" class="modal-hero-img" referrerpolicy="no-referrer" />
         <div class="modal-hero-content">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
             <h2 id="modal-title" style="font-family:var(--font-display);font-size:1.45rem;font-weight:800;">Ficha Técnica</h2>
@@ -2317,6 +2410,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=7.0.3" defer></script>
+  <script src="./app.js?v=7.5.0" defer></script>
 </body>
 </html>
