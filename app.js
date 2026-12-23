@@ -669,37 +669,37 @@
     const desc = document.getElementById('hero-desc');
     if (img && eye && title && desc) {
       if (state.selectedLeague === 'group:mls' || state.selectedLeague === 'usa.1') {
-        img.src = './assets/mls_spotlight.jpg?v=7.0.1';
+        img.src = './assets/mls_spotlight.jpg?v=7.0.2';
         eye.textContent = 'Major League Soccer · EE.UU.';
         title.textContent = 'MLS · Partidos, Playoffs y Conferencias';
         desc.textContent = 'Seguimiento completo de la MLS: cruces en vivo, calendario de clubes, rematadores al arco, estadios y tablas Este y Oeste.';
       } else if (state.selectedLeague === 'group:uefa' || state.selectedLeague === 'group:nat' || state.selectedLeague === 'fifa.world') {
-        img.src = './assets/tunnel_bench.jpg?v=7.0.1';
+        img.src = './assets/tunnel_bench.jpg?v=7.0.2';
         eye.textContent = state.selectedLeague === 'group:uefa' ? 'Competiciones UEFA' : 'Mundial · Eliminatorias · Amistosos';
         title.textContent = state.selectedLeague === 'group:uefa' ? 'UEFA · Champions, Europa y Conference' : 'Selecciones, Eliminatorias y Mundial';
         desc.textContent = 'Probabilidades 1X2 por Dixon-Coles + Elo v6.6, alineaciones confirmadas, mercados de goles, córners y top rematadores.';
       } else if (state.selectedLeague === 'group:arg' || (state.selectedLeague || '').startsWith('arg.')) {
-        img.src = './assets/hero_aerial.jpg?v=7.0.1';
+        img.src = './assets/hero_aerial.jpg?v=7.0.2';
         eye.textContent = 'Fútbol Argentino · LPF y Nacional B';
         title.textContent = 'Liga Profesional, Nacional B, Copa y Amistosos';
         desc.textContent = 'Horarios de Argentina (ART), peso de localía, promedios de remates al arco, tablas y planteles oficiales.';
       } else if (state.selectedLeague === 'group:conmebol' || (state.selectedLeague || '').startsWith('conmebol.')) {
-        img.src = './assets/hero_aerial.jpg?v=7.0.1';
+        img.src = './assets/hero_aerial.jpg?v=7.0.2';
         eye.textContent = 'CONMEBOL Sudamérica';
         title.textContent = 'Copa Libertadores, Sudamericana y Recopa';
         desc.textContent = 'Cruces continentales en vivo, tablas de grupos, modelos de goles y rematadores clave.';
       } else if (state.selectedLeague === 'group:euro_dom' || state.selectedLeague === 'por.1') {
-        img.src = './assets/tunnel_bench.jpg?v=7.0.1';
+        img.src = './assets/tunnel_bench.jpg?v=7.0.2';
         eye.textContent = 'Europa Completa y Liga Portuguesa';
         title.textContent = 'Portugal, Premier, LaLiga, Serie A, Bundesliga y más';
         desc.textContent = 'Todas las ligas europeas de primera y segunda división con probabilidades 1X2, xG y planteles.';
       } else if (state.selectedLeague === 'group:latam') {
-        img.src = './assets/hero_aerial.jpg?v=7.0.1';
+        img.src = './assets/hero_aerial.jpg?v=7.0.2';
         eye.textContent = 'Latinoamérica y Brasileirão';
         title.textContent = 'Brasileirão, México, Colombia, Uruguay, Chile y toda América';
         desc.textContent = 'Toda la actividad latinoamericana con tablas actualizadas, cuotas y rematadores al arco.';
       } else {
-        img.src = './assets/hero_aerial.jpg?v=7.0.1';
+        img.src = './assets/hero_aerial.jpg?v=7.0.2';
         eye.textContent = 'Cobertura Global en Vivo';
         title.textContent = 'Fútbol Argentino, Copas y Ligas del Mundo';
         desc.textContent = 'Liga Profesional, Nacional B, Copa Argentina, Libertadores, Sudamericana, Ligas de Europa, Portugal, UEFA, Brasileirão, Latinoamérica, MLS, Eliminatorias y Mundial.';
@@ -1671,9 +1671,9 @@
     const body = document.getElementById('modal-body');
 
     if (heroImg) {
-      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=7.0.1';
-      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=7.0.1';
-      else heroImg.src = './assets/ball_penalty.jpg?v=7.0.1';
+      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=7.0.2';
+      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=7.0.2';
+      else heroImg.src = './assets/ball_penalty.jpg?v=7.0.2';
     }
     if (title) title.textContent = `${m.home} vs ${m.away}`;
     if (subHeader) {
@@ -1936,8 +1936,8 @@
 
     if (heroImg) {
       heroImg.src = teamObj.leagueSlug === 'usa.1'
-        ? './assets/mls_spotlight.jpg?v=7.0.1'
-        : './assets/tunnel_bench.jpg?v=7.0.1';
+        ? './assets/mls_spotlight.jpg?v=7.0.2'
+        : './assets/tunnel_bench.jpg?v=7.0.2';
     }
     title.textContent = `${teamObj.teamName} — Plantel Oficial`;
     const stadiumStr = teamObj.stadium
@@ -1951,7 +1951,7 @@
 
     body.innerHTML = `
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
-        <div class="crest-disc" style="width:54px;height:54px;">${crestImgTag(teamObj.crestUrl, teamObj.teamName)}</div>
+        <div class="crest-disc" style="width:64px;height:64px;">${crestImgTag(teamObj.crestUrl, teamObj.teamName)}</div>
         <div>
           <div style="font-size:0.8rem;color:var(--cobalt);font-weight:700;">${escHtml(teamObj.leagueName || teamObj.leagueSlug || '')}</div>
           <div style="font-size:0.9rem;color:var(--text);font-weight:600;">Estadio: ${stadiumStr}</div>

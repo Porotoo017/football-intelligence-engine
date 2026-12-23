@@ -1,19 +1,19 @@
-const CACHE_NAME = 'campo90-v7.0.1';
+const CACHE_NAME = 'campo90-v7.0.2';
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './index.html?v=7.0.1',
-  './app.js?v=7.0.1',
-  './manifest.json?v=7.0.1',
-  './icons/icon-192.png?v=7.0.1',
-  './icons/icon-512.png?v=7.0.1',
-  './icons/icon-maskable-512.png?v=7.0.1',
-  './icons/apple-touch-icon.png?v=7.0.1',
-  './assets/campo90_mark.png?v=7.0.1',
-  './assets/hero_aerial.jpg?v=7.0.1',
-  './assets/mls_spotlight.jpg?v=7.0.1',
-  './assets/tunnel_bench.jpg?v=7.0.1',
-  './assets/ball_penalty.jpg?v=7.0.1'
+  './index.html?v=7.0.2',
+  './app.js?v=7.0.2',
+  './manifest.json?v=7.0.2',
+  './icons/icon-192.png?v=7.0.2',
+  './icons/icon-512.png?v=7.0.2',
+  './icons/icon-maskable-512.png?v=7.0.2',
+  './icons/apple-touch-icon.png?v=7.0.2',
+  './assets/campo90_mark.png?v=7.0.2',
+  './assets/hero_aerial.jpg?v=7.0.2',
+  './assets/mls_spotlight.jpg?v=7.0.2',
+  './assets/tunnel_bench.jpg?v=7.0.2',
+  './assets/ball_penalty.jpg?v=7.0.2'
 ];
 
 self.addEventListener('install', (event) => {
