@@ -39,15 +39,28 @@
     { slug: 'uefa.wchampions', name: 'Champions Fem.', group: 'uefa' },
     // PRIORIDAD 5: Todas las Ligas de Europa + Liga Portuguesa
     { slug: 'por.1', name: 'Liga Portugal', group: 'euro_dom' },
+    { slug: 'por.taca.portugal', name: 'Taça de Portugal', group: 'euro_dom' },
     { slug: 'eng.1', name: 'Premier League', group: 'euro_dom' },
+    { slug: 'eng.fa', name: 'FA Cup', group: 'euro_dom' },
+    { slug: 'eng.league_cup', name: 'Carabao Cup', group: 'euro_dom' },
+    { slug: 'eng.charity', name: 'Community Shield', group: 'euro_dom' },
     { slug: 'esp.1', name: 'LaLiga', group: 'euro_dom' },
+    { slug: 'esp.copa_del_rey', name: 'Copa del Rey', group: 'euro_dom' },
+    { slug: 'esp.super_cup', name: 'Supercopa España', group: 'euro_dom' },
     { slug: 'ita.1', name: 'Serie A', group: 'euro_dom' },
+    { slug: 'ita.super_cup', name: 'Supercoppa Italia', group: 'euro_dom' },
+    { slug: 'ita.coppa_italia', name: 'Coppa Italia', group: 'euro_dom' },
     { slug: 'ger.1', name: 'Bundesliga', group: 'euro_dom' },
+    { slug: 'ger.dfb_pokal', name: 'DFB-Pokal', group: 'euro_dom' },
+    { slug: 'ger.super_cup', name: 'Supercopa Alemania', group: 'euro_dom' },
     { slug: 'fra.1', name: 'Ligue 1', group: 'euro_dom' },
+    { slug: 'fra.coupe_de_france', name: 'Coupe de France', group: 'euro_dom' },
     { slug: 'ned.1', name: 'Eredivisie', group: 'euro_dom' },
+    { slug: 'ned.cup', name: 'KNVB Beker', group: 'euro_dom' },
     { slug: 'bel.1', name: 'Liga Bélgica', group: 'euro_dom' },
     { slug: 'tur.1', name: 'Süper Lig Turquía', group: 'euro_dom' },
     { slug: 'sco.1', name: 'Premiership Escocia', group: 'euro_dom' },
+    { slug: 'sco.cis', name: 'Scottish League Cup', group: 'euro_dom' },
     { slug: 'gre.1', name: 'Super League Grecia', group: 'euro_dom' },
     { slug: 'sui.1', name: 'Super League Suiza', group: 'euro_dom' },
     { slug: 'aut.1', name: 'Bundesliga Austria', group: 'euro_dom' },
@@ -64,7 +77,9 @@
     { slug: 'bra.1', name: 'Brasileirão A', group: 'latam' },
     { slug: 'bra.2', name: 'Brasileirão B', group: 'latam' },
     { slug: 'mex.1', name: 'Liga MX México', group: 'latam' },
+    { slug: 'mex.copa_mx', name: 'Copa MX', group: 'latam' },
     { slug: 'col.1', name: 'Liga Colombia', group: 'latam' },
+    { slug: 'col.copa', name: 'Copa Colombia', group: 'latam' },
     { slug: 'uru.1', name: 'Liga Uruguay', group: 'latam' },
     { slug: 'chi.1', name: 'Liga Chile', group: 'latam' },
     { slug: 'par.1', name: 'Liga Paraguay', group: 'latam' },
@@ -76,6 +91,8 @@
     { slug: 'concacaf.champions', name: 'Concacaf Champions', group: 'latam' },
     // PRIORIDAD 7: MLS
     { slug: 'usa.1', name: 'MLS (EE.UU.)', group: 'mls' },
+    { slug: 'ksa.1', name: 'Saudi Pro League', group: 'euro_dom' },
+    { slug: 'afc.champions', name: 'AFC Champions', group: 'uefa' },
     // Amistosos de Clubes (auto-clasifica amistosos argentinos)
     { slug: 'club.friendly', name: 'Amistosos Clubes', group: 'friendly' },
   ];
@@ -117,6 +134,23 @@
     'eng.1': 51,
     'esp.1': 52,
     'ita.1': 53,
+    'ita.super_cup': 53,
+    'ita.coppa_italia': 56,
+    'por.taca.portugal': 56,
+    'eng.fa': 55,
+    'eng.league_cup': 55,
+    'eng.charity': 55,
+    'esp.copa_del_rey': 55,
+    'esp.super_cup': 52,
+    'ger.dfb_pokal': 56,
+    'ger.super_cup': 54,
+    'fra.coupe_de_france': 57,
+    'ned.cup': 58,
+    'sco.cis': 61,
+    'ksa.1': 62,
+    'afc.champions': 47,
+    'col.copa': 74,
+    'mex.copa_mx': 74,
     'ger.1': 54,
     'fra.1': 55,
     'ned.1': 56,
@@ -635,37 +669,37 @@
     const desc = document.getElementById('hero-desc');
     if (img && eye && title && desc) {
       if (state.selectedLeague === 'group:mls' || state.selectedLeague === 'usa.1') {
-        img.src = './assets/mls_spotlight.jpg?v=6.6';
+        img.src = './assets/mls_spotlight.jpg?v=7.0.1';
         eye.textContent = 'Major League Soccer · EE.UU.';
         title.textContent = 'MLS · Partidos, Playoffs y Conferencias';
         desc.textContent = 'Seguimiento completo de la MLS: cruces en vivo, calendario de clubes, rematadores al arco, estadios y tablas Este y Oeste.';
       } else if (state.selectedLeague === 'group:uefa' || state.selectedLeague === 'group:nat' || state.selectedLeague === 'fifa.world') {
-        img.src = './assets/tunnel_bench.jpg?v=6.6';
+        img.src = './assets/tunnel_bench.jpg?v=7.0.1';
         eye.textContent = state.selectedLeague === 'group:uefa' ? 'Competiciones UEFA' : 'Mundial · Eliminatorias · Amistosos';
         title.textContent = state.selectedLeague === 'group:uefa' ? 'UEFA · Champions, Europa y Conference' : 'Selecciones, Eliminatorias y Mundial';
         desc.textContent = 'Probabilidades 1X2 por Dixon-Coles + Elo v6.6, alineaciones confirmadas, mercados de goles, córners y top rematadores.';
       } else if (state.selectedLeague === 'group:arg' || (state.selectedLeague || '').startsWith('arg.')) {
-        img.src = './assets/hero_aerial.jpg?v=6.6';
+        img.src = './assets/hero_aerial.jpg?v=7.0.1';
         eye.textContent = 'Fútbol Argentino · LPF y Nacional B';
         title.textContent = 'Liga Profesional, Nacional B, Copa y Amistosos';
         desc.textContent = 'Horarios de Argentina (ART), peso de localía, promedios de remates al arco, tablas y planteles oficiales.';
       } else if (state.selectedLeague === 'group:conmebol' || (state.selectedLeague || '').startsWith('conmebol.')) {
-        img.src = './assets/hero_aerial.jpg?v=6.6';
+        img.src = './assets/hero_aerial.jpg?v=7.0.1';
         eye.textContent = 'CONMEBOL Sudamérica';
         title.textContent = 'Copa Libertadores, Sudamericana y Recopa';
         desc.textContent = 'Cruces continentales en vivo, tablas de grupos, modelos de goles y rematadores clave.';
       } else if (state.selectedLeague === 'group:euro_dom' || state.selectedLeague === 'por.1') {
-        img.src = './assets/tunnel_bench.jpg?v=6.6';
+        img.src = './assets/tunnel_bench.jpg?v=7.0.1';
         eye.textContent = 'Europa Completa y Liga Portuguesa';
         title.textContent = 'Portugal, Premier, LaLiga, Serie A, Bundesliga y más';
         desc.textContent = 'Todas las ligas europeas de primera y segunda división con probabilidades 1X2, xG y planteles.';
       } else if (state.selectedLeague === 'group:latam') {
-        img.src = './assets/hero_aerial.jpg?v=6.6';
+        img.src = './assets/hero_aerial.jpg?v=7.0.1';
         eye.textContent = 'Latinoamérica y Brasileirão';
         title.textContent = 'Brasileirão, México, Colombia, Uruguay, Chile y toda América';
         desc.textContent = 'Toda la actividad latinoamericana con tablas actualizadas, cuotas y rematadores al arco.';
       } else {
-        img.src = './assets/hero_aerial.jpg?v=6.6';
+        img.src = './assets/hero_aerial.jpg?v=7.0.1';
         eye.textContent = 'Cobertura Global en Vivo';
         title.textContent = 'Fútbol Argentino, Copas y Ligas del Mundo';
         desc.textContent = 'Liga Profesional, Nacional B, Copa Argentina, Libertadores, Sudamericana, Ligas de Europa, Portugal, UEFA, Brasileirão, Latinoamérica, MLS, Eliminatorias y Mundial.';
@@ -1637,9 +1671,9 @@
     const body = document.getElementById('modal-body');
 
     if (heroImg) {
-      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=6.6';
-      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=6.6';
-      else heroImg.src = './assets/ball_penalty.jpg?v=6.6';
+      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=7.0.1';
+      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=7.0.1';
+      else heroImg.src = './assets/ball_penalty.jpg?v=7.0.1';
     }
     if (title) title.textContent = `${m.home} vs ${m.away}`;
     if (subHeader) {
@@ -1902,8 +1936,8 @@
 
     if (heroImg) {
       heroImg.src = teamObj.leagueSlug === 'usa.1'
-        ? './assets/mls_spotlight.jpg?v=6.6'
-        : './assets/tunnel_bench.jpg?v=6.6';
+        ? './assets/mls_spotlight.jpg?v=7.0.1'
+        : './assets/tunnel_bench.jpg?v=7.0.1';
     }
     title.textContent = `${teamObj.teamName} — Plantel Oficial`;
     const stadiumStr = teamObj.stadium

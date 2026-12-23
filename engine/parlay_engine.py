@@ -70,15 +70,28 @@ TARGET_LEAGUES: List[Dict[str, str]] = [
     {"slug": "uefa.wchampions", "name": "UEFA Champions Femenina", "group": "uefa"},
     # PRIORIDAD 5: Todas las Ligas de Europa + Liga Portuguesa
     {"slug": "por.1", "name": "Liga Portugal (Primeira Liga)", "group": "euro_dom"},
+    {"slug": "por.taca.portugal", "name": "Taça de Portugal", "group": "euro_dom"},
     {"slug": "eng.1", "name": "Premier League (Inglaterra)", "group": "euro_dom"},
+    {"slug": "eng.fa", "name": "FA Cup (Inglaterra)", "group": "euro_dom"},
+    {"slug": "eng.league_cup", "name": "Carabao Cup (Inglaterra)", "group": "euro_dom"},
+    {"slug": "eng.charity", "name": "Community Shield", "group": "euro_dom"},
     {"slug": "esp.1", "name": "LaLiga (España)", "group": "euro_dom"},
+    {"slug": "esp.copa_del_rey", "name": "Copa del Rey (España)", "group": "euro_dom"},
+    {"slug": "esp.super_cup", "name": "Supercopa de España", "group": "euro_dom"},
     {"slug": "ita.1", "name": "Serie A (Italia)", "group": "euro_dom"},
+    {"slug": "ita.super_cup", "name": "Supercoppa Italiana", "group": "euro_dom"},
+    {"slug": "ita.coppa_italia", "name": "Coppa Italia", "group": "euro_dom"},
     {"slug": "ger.1", "name": "Bundesliga (Alemania)", "group": "euro_dom"},
+    {"slug": "ger.dfb_pokal", "name": "DFB-Pokal (Alemania)", "group": "euro_dom"},
+    {"slug": "ger.super_cup", "name": "Supercopa de Alemania", "group": "euro_dom"},
     {"slug": "fra.1", "name": "Ligue 1 (Francia)", "group": "euro_dom"},
+    {"slug": "fra.coupe_de_france", "name": "Coupe de France", "group": "euro_dom"},
     {"slug": "ned.1", "name": "Eredivisie (Países Bajos)", "group": "euro_dom"},
+    {"slug": "ned.cup", "name": "KNVB Beker (Países Bajos)", "group": "euro_dom"},
     {"slug": "bel.1", "name": "Liga Bélgica (Pro League)", "group": "euro_dom"},
     {"slug": "tur.1", "name": "Süper Lig (Turquía)", "group": "euro_dom"},
     {"slug": "sco.1", "name": "Premiership (Escocia)", "group": "euro_dom"},
+    {"slug": "sco.cis", "name": "Scottish League Cup", "group": "euro_dom"},
     {"slug": "gre.1", "name": "Super League (Grecia)", "group": "euro_dom"},
     {"slug": "sui.1", "name": "Super League (Suiza)", "group": "euro_dom"},
     {"slug": "aut.1", "name": "Bundesliga (Austria)", "group": "euro_dom"},
@@ -95,7 +108,9 @@ TARGET_LEAGUES: List[Dict[str, str]] = [
     {"slug": "bra.1", "name": "Brasileirão Série A", "group": "latam"},
     {"slug": "bra.2", "name": "Brasileirão Série B", "group": "latam"},
     {"slug": "mex.1", "name": "Liga MX (México)", "group": "latam"},
+    {"slug": "mex.copa_mx", "name": "Copa MX (México)", "group": "latam"},
     {"slug": "col.1", "name": "Liga BetPlay (Colombia)", "group": "latam"},
+    {"slug": "col.copa", "name": "Copa Colombia", "group": "latam"},
     {"slug": "uru.1", "name": "Liga AUF (Uruguay)", "group": "latam"},
     {"slug": "chi.1", "name": "Primera División (Chile)", "group": "latam"},
     {"slug": "par.1", "name": "Primera División (Paraguay)", "group": "latam"},
@@ -107,6 +122,8 @@ TARGET_LEAGUES: List[Dict[str, str]] = [
     {"slug": "concacaf.champions", "name": "Concacaf Champions Cup", "group": "latam"},
     # PRIORIDAD 7: MLS
     {"slug": "usa.1", "name": "MLS (EE.UU.)", "group": "mls"},
+    {"slug": "ksa.1", "name": "Saudi Pro League", "group": "euro_dom"},
+    {"slug": "afc.champions", "name": "AFC Champions League Elite", "group": "uefa"},
     # Amistosos de Clubes (detecta amistosos argentinos y principales cruces)
     {"slug": "club.friendly", "name": "Amistosos de Clubes", "group": "friendly"},
 ]
@@ -122,7 +139,7 @@ DOMESTIC_PRIORITY = {
     "concacaf.nations.league": 29, "concacaf.gold": 30, "caf.nations": 31, "fifa.cwc": 32,
     "uefa.champions": 40, "uefa.europa": 41, "uefa.europa.conf": 42,
     "uefa.nations": 43, "uefa.euro": 44, "uefa.super_cup": 45, "uefa.wchampions": 46,
-    "por.1": 50, "eng.1": 51, "esp.1": 52, "ita.1": 53, "ger.1": 54,
+    "por.1": 50, "por.taca.portugal": 56, "eng.1": 51, "eng.fa": 55, "eng.league_cup": 55, "eng.charity": 55, "esp.1": 52, "esp.copa_del_rey": 55, "esp.super_cup": 52, "ita.1": 53, "ita.super_cup": 53, "ita.coppa_italia": 56, "ger.1": 54, "ger.dfb_pokal": 56, "ger.super_cup": 54, "fra.coupe_de_france": 57, "ned.cup": 58, "sco.cis": 61, "ksa.1": 62, "afc.champions": 47, "col.copa": 74, "mex.copa_mx": 74,
     "fra.1": 55, "ned.1": 56, "bel.1": 57, "tur.1": 58, "sco.1": 59,
     "gre.1": 60, "sui.1": 61, "aut.1": 62, "den.1": 63, "nor.1": 63, "swe.1": 63, "rou.1": 63,
     "eng.2": 64, "esp.2": 65, "ita.2": 66, "ger.2": 67, "fra.2": 68,
@@ -158,6 +175,59 @@ DEFENDER_CODES = {"D", "DF", "CD", "CD-L", "CD-R", "CD-C", "CB", "LB", "RB", "LW
 
 _ROSTER_CACHE: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
 _ROSTER_LOCK = threading.Lock()
+
+
+WOMEN_LEAGUES = {
+    "uefa.wchampions", "fifa.wwc", "fifa.w.olympics", "fifa.shebelieves",
+    "uefa.w.euro", "conmebol.libertadores_w",
+}
+
+NEUTRAL_LEAGUES = {
+    "fifa.world", "conmebol.america", "uefa.euro", "caf.nations", "concacaf.gold",
+    "uefa.super_cup", "arg.supercopa", "ita.super_cup", "esp.super_cup",
+    "ger.super_cup", "eng.charity", "conmebol.recopa",
+}
+
+TEAM_ALIASES = {
+    "inter milan": "internazionale",
+    "inter de milan": "internazionale",
+    "inter": "internazionale",
+    "ac milan": "milan",
+    "man utd": "manchester united",
+    "man city": "manchester city",
+    "psg": "paris saint germain",
+    "spurs": "tottenham hotspur",
+    "wolves": "wolverhampton wanderers",
+    "inter miami": "inter miami cf",
+    "atletico": "atletico madrid",
+    "sporting lisbon": "sporting cp",
+    "fc porto": "porto",
+    "fc bayern munich": "bayern munich",
+    "bayern munchen": "bayern munich",
+    "bayer 04 leverkusen": "bayer leverkusen",
+}
+
+ESPN_LEAGUE_ID_MAP: Dict[str, str] = {
+    "8103": "ita.super_cup", "3956": "ita.coppa_italia", "3918": "eng.fa", "3920": "eng.league_cup",
+    "5329": "eng.charity", "3951": "esp.copa_del_rey", "8102": "esp.super_cup", "3954": "ger.dfb_pokal",
+    "8101": "ger.super_cup", "3952": "fra.coupe_de_france", "20922": "por.taca.portugal", "3957": "ned.cup",
+    "5330": "sco.cis", "21231": "ksa.1", "3902": "afc.champions", "8313": "col.copa", "8206": "mex.copa_mx",
+    "700": "eng.1", "740": "esp.1", "730": "ita.1", "720": "ger.1", "710": "fra.1", "715": "por.1",
+    "725": "ned.1", "3901": "bel.1", "3946": "tur.1", "735": "sco.1", "3914": "eng.2", "3921": "esp.2",
+    "3931": "ita.2", "3927": "ger.2", "3926": "fra.2", "745": "arg.1", "3903": "arg.2", "8107": "arg.copa",
+    "8346": "arg.supercopa", "630": "bra.1", "4007": "bra.2", "760": "mex.1", "770": "usa.1",
+    "775": "uefa.champions", "776": "uefa.europa", "20296": "uefa.europa.conf",
+}
+
+
+def canonical_team_key(name: str) -> str:
+    k = clean_wiki_key(name)
+    return TEAM_ALIASES.get(k, k)
+
+
+def scoped_team_key(league_slug: str, name: str) -> str:
+    base = canonical_team_key(name)
+    return f"{base}::w" if league_slug in WOMEN_LEAGUES else base
 
 
 def norm_name(s: str) -> str:
@@ -300,13 +370,18 @@ DIXON_COLES_RHO = -0.06
 DEFAULT_HOME_GOALS = 1.68
 DEFAULT_AWAY_GOALS = 1.35
 # v6.5 Ensemble parameters (validated on chronological walk-forward + unseen last 450 matches)
-ELO_WEIGHT = 0.45
+ELO_WEIGHT = 0.40
 ELO_HOME_ADV = 75.0
 ELO_K_BASE = 24.0
 GOALS_DAMP = 0.85
 PROB_TEMP = 1.05
 SOT_XG_BLEND = 0.30
 BAYES_SHRINK = 5.0
+SGD_WEIGHT = 0.45
+SGD_LR = 0.07
+SGD_REG = 0.04
+SGD_DAMP = 0.85
+SGD_PRIOR_SCALE = 0.60
 POSTPONED_KEYWORDS = ("postergado", "cancelado", "suspendido", "postponed", "canceled", "cancelled", "suspended", "abandoned")
 
 
@@ -404,7 +479,7 @@ def compute_poisson_markets(lam_home: float, lam_away: float, rho: float = DIXON
         "fairOdds1X": _fair_odds(p_home + p_draw),
         "fairOddsX2": _fair_odds(p_draw + p_away),
         "entropy": round(ent, 3),
-        "model": "dixon-coles-elo-v6.6",
+        "model": "dixon-coles-elo-sgd-v7.0",
         "rho": rho,
     }
 
@@ -589,8 +664,10 @@ def select_best_market_pick(markets: Dict[str, Any], home_name: str, away_name: 
     return best
 
 
-def compute_current_elo_and_sot_ratings(conn: sqlite3.Connection) -> Tuple[Dict[str, float], Dict[str, Tuple[float, float]], float]:
-    """Chronologically fit dynamic Elo ratings + SoT-blended EWMA attack/defense ratings from match_history_log."""
+def compute_current_elo_and_sot_ratings(
+    conn: sqlite3.Connection,
+) -> Tuple[Dict[str, float], Dict[str, Tuple[float, float]], Dict[str, float], Dict[str, float], float]:
+    """Chronologically fit gender-scoped dynamic Elo + SoT-EWMA + opponent-adjusted Poisson SGD ratings."""
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     rows = conn.execute(
         """
@@ -609,64 +686,114 @@ def compute_current_elo_and_sot_ratings(conn: sqlite3.Connection) -> Tuple[Dict[
         xf, xaf = float(xg or 0.0), float(xga or 0.0)
         if xf == 0.8 and xaf == 0.8:
             continue
-        ck = clean_wiki_key(str(eq))
+        ck = canonical_team_key(str(eq))
         if ck and ck not in dom_priors:
             cache_fb[ck] = (max(0.45, xf), max(0.45, xaf))
 
-    def get_prior(name: str, b_avg: float = 1.50) -> Tuple[float, float]:
-        ck = clean_wiki_key(name)
+    def get_prior(lg: str, name: str, b_avg: float = 1.50) -> Tuple[float, float]:
+        if lg in WOMEN_LEAGUES:
+            return (b_avg, b_avg)
+        ck = canonical_team_key(name)
         if ck in dom_priors:
             return dom_priors[ck]
+        raw_ck = clean_wiki_key(name)
+        if raw_ck in dom_priors:
+            return dom_priors[raw_ck]
         if ck in cache_fb:
             return cache_fb[ck]
         return (b_avg, b_avg)
-
-    sot_rows = [r for r in rows if r[6] is not None and r[7] is not None and (float(r[6]) + float(r[7])) > 0]
-    g_per_sot = (
-        sum(float(r[4]) + float(r[5]) for r in sot_rows) / max(1.0, sum(float(r[6]) + float(r[7]) for r in sot_rows))
-        if sot_rows else 0.335
-    )
 
     from collections import defaultdict
     elo_map: Dict[str, float] = {}
     gf_map: Dict[str, List[float]] = defaultdict(list)
     ga_map: Dict[str, List[float]] = defaultdict(list)
+    lg_h: Dict[str, List[float]] = defaultdict(list)
+    lg_a: Dict[str, List[float]] = defaultdict(list)
+    all_h: List[float] = []
+    all_a: List[float] = []
+    sgd_att: Dict[str, float] = {}
+    sgd_def: Dict[str, float] = {}
+    last_prior: Dict[str, Tuple[float, float]] = {}
+    sot_goals = 0.0
+    sot_shots = 0.0
 
-    def get_elo(raw: str) -> float:
-        k = clean_wiki_key(raw)
+    def get_elo(lg: str, raw: str, b_avg: float = 1.50) -> float:
+        k = scoped_team_key(lg, raw)
         if k not in elo_map:
-            pa, pd_ = get_prior(raw)
+            pa, pd_ = get_prior(lg, raw, b_avg)
             elo_map[k] = 1500.0 + 185.0 * (pa - pd_)
         return elo_map[k]
 
-    for _lg, _dt, ht, at, hs, aws, hsot, asot in rows:
-        hk, ak = clean_wiki_key(ht), clean_wiki_key(at)
+    for lg, _dt, ht, at, hs, aws, hsot, asot in rows:
+        hk, ak = scoped_team_key(lg, ht), scoped_team_key(lg, at)
         hs_f, aws_f = float(hs), float(aws)
-        eh = get_elo(ht) + ELO_HOME_ADV
-        ea = get_elo(at)
-        pe = 1.0 / (1.0 + 10.0 ** ((ea - eh) / 400.0))
+        g_h = sum(all_h) / len(all_h) if len(all_h) >= 30 else DEFAULT_HOME_GOALS
+        g_a = sum(all_a) / len(all_a) if len(all_a) >= 30 else DEFAULT_AWAY_GOALS
+        if lg_h[lg]:
+            w = len(lg_h[lg]) / (len(lg_h[lg]) + 12.0)
+            bh = w * (sum(lg_h[lg]) / len(lg_h[lg])) + (1.0 - w) * g_h
+            ba = w * (sum(lg_a[lg]) / len(lg_a[lg])) + (1.0 - w) * g_a
+        else:
+            bh, ba = g_h, g_a
+        b_avg = max(0.85, (bh + ba) / 2.0)
+        neut = lg in NEUTRAL_LEAGUES
+        ha_eff = 0.0 if neut else ELO_HOME_ADV
+        bh_e, ba_e = (b_avg, b_avg) if neut else (bh, ba)
+
+        if hk not in sgd_att:
+            pa, pd_ = get_prior(lg, ht, b_avg)
+            sgd_att[hk] = max(-0.8, min(0.8, math.log(max(0.45, pa) / b_avg) * SGD_PRIOR_SCALE))
+            sgd_def[hk] = max(-0.8, min(0.8, math.log(max(0.45, pd_) / b_avg) * SGD_PRIOR_SCALE))
+            last_prior[hk] = (pa, pd_)
+        if ak not in sgd_att:
+            pa, pd_ = get_prior(lg, at, b_avg)
+            sgd_att[ak] = max(-0.8, min(0.8, math.log(max(0.45, pa) / b_avg) * SGD_PRIOR_SCALE))
+            sgd_def[ak] = max(-0.8, min(0.8, math.log(max(0.45, pd_) / b_avg) * SGD_PRIOR_SCALE))
+            last_prior[ak] = (pa, pd_)
+
+        eh_cur = get_elo(lg, ht, b_avg)
+        ea_cur = get_elo(lg, at, b_avg)
+        pe = 1.0 / (1.0 + 10.0 ** ((ea_cur - (eh_cur + ha_eff)) / 400.0))
         res_h = 1.0 if hs_f > aws_f else (0.5 if hs_f == aws_f else 0.0)
         gd = abs(hs_f - aws_f)
         mov = 1.0 if gd <= 1 else (1.5 if gd == 2 else (1.75 + (gd - 3.0) / 8.0))
         K = ELO_K_BASE * mov
-        elo_map[hk] = get_elo(ht) + K * (res_h - pe)
-        elo_map[ak] = get_elo(at) + K * ((1.0 - res_h) - (1.0 - pe))
+        elo_map[hk] = eh_cur + K * (res_h - pe)
+        elo_map[ak] = ea_cur + K * ((1.0 - res_h) - (1.0 - pe))
 
-        if hsot is not None and asot is not None:
+        # Causal online goals-per-SoT conversion (zero leakage)
+        g_per_sot = (sot_goals / sot_shots) if sot_shots >= 40 else 0.335
+        if hsot is not None and asot is not None and (float(hsot) + float(asot)) > 0:
+            sot_goals += hs_f + aws_f
+            sot_shots += float(hsot) + float(asot)
             oh = (1.0 - SOT_XG_BLEND) * hs_f + SOT_XG_BLEND * (float(hsot) * g_per_sot)
             oa = (1.0 - SOT_XG_BLEND) * aws_f + SOT_XG_BLEND * (float(asot) * g_per_sot)
         else:
             oh, oa = hs_f, aws_f
+
+        # Online opponent-adjusted Poisson SGD update
+        lh_u = max(0.25, bh_e * math.exp(max(-0.95, min(0.95, sgd_att[hk] + sgd_def[ak]))))
+        la_u = max(0.25, ba_e * math.exp(max(-0.95, min(0.95, sgd_att[ak] + sgd_def[hk]))))
+        eh_err = max(-2.5, min(2.5, oh - lh_u))
+        ea_err = max(-2.5, min(2.5, oa - la_u))
+        sgd_att[hk] = max(-0.95, min(0.95, sgd_att[hk] + SGD_LR * (eh_err - SGD_REG * sgd_att[hk])))
+        sgd_def[ak] = max(-0.95, min(0.95, sgd_def[ak] + SGD_LR * (eh_err - SGD_REG * sgd_def[ak])))
+        sgd_att[ak] = max(-0.95, min(0.95, sgd_att[ak] + SGD_LR * (ea_err - SGD_REG * sgd_att[ak])))
+        sgd_def[hk] = max(-0.95, min(0.95, sgd_def[hk] + SGD_LR * (ea_err - SGD_REG * sgd_def[hk])))
+
         gf_map[hk].append(oh)
         ga_map[hk].append(oa)
         gf_map[ak].append(oa)
         ga_map[ak].append(oh)
+        lg_h[lg].append(hs_f)
+        lg_a[lg].append(aws_f)
+        all_h.append(hs_f)
+        all_a.append(aws_f)
 
-    # Compute shrunk EWMA ratings for every seen team
     sot_ratings: Dict[str, Tuple[float, float]] = {}
     for k, gfs in gf_map.items():
         gas = ga_map[k]
-        pa, pd_ = get_prior(k)
+        pa, pd_ = last_prior.get(k, (1.45, 1.45))
         mn = len(gfs)
         ws = [math.exp(-0.20 * (mn - 1 - i)) for i in range(mn)]
         wsum = sum(ws)
@@ -676,7 +803,8 @@ def compute_current_elo_and_sot_ratings(conn: sqlite3.Connection) -> Tuple[Dict[
             round((BAYES_SHRINK * pa + mn * ra) / (BAYES_SHRINK + mn), 3),
             round((BAYES_SHRINK * pd_ + mn * rd) / (BAYES_SHRINK + mn), 3),
         )
-    return elo_map, sot_ratings, round(g_per_sot, 3)
+    final_gps = (sot_goals / sot_shots) if sot_shots >= 40 else 0.335
+    return elo_map, sot_ratings, sgd_att, sgd_def, round(final_gps, 3)
 
 
 def lookup_team_elo(team_name: str, elo_map: Dict[str, float], fallback_xg: float, fallback_xga: float) -> float:
@@ -770,7 +898,7 @@ def smart_projected_score(lam_home: float, lam_away: float) -> str:
 
 
 def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
-    """Honest out-of-sample chronological walk-forward backtest for Dixon-Coles + Elo + SoT-xG v6.6 (sin cup-bias)."""
+    """Honest out-of-sample chronological walk-forward backtest for Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.0."""
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     rows = conn.execute(
         """
@@ -783,21 +911,20 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
         (now_iso,),
     ).fetchall()
     if len(rows) < 20:
-        return {"sampleSize": len(rows), "model": "dixon-coles-elo-v6.6"}
+        return {"sampleSize": len(rows), "model": "dixon-coles-elo-sgd-v7.0"}
 
     dom_priors = load_clean_domestic_priors(conn)
 
-    def get_prior(name: str, b_avg: float) -> Tuple[float, float]:
-        ck = clean_wiki_key(name)
+    def get_prior(lg: str, name: str, b_avg: float) -> Tuple[float, float]:
+        if lg in WOMEN_LEAGUES:
+            return (b_avg, b_avg)
+        ck = canonical_team_key(name)
         if ck in dom_priors:
             return dom_priors[ck]
+        raw_ck = clean_wiki_key(name)
+        if raw_ck in dom_priors:
+            return dom_priors[raw_ck]
         return (b_avg, b_avg)
-
-    sot_rows = [r for r in rows if r[6] is not None and r[7] is not None and (float(r[6]) + float(r[7])) > 0]
-    g_per_sot = (
-        sum(float(r[4]) + float(r[5]) for r in sot_rows) / max(1.0, sum(float(r[6]) + float(r[7]) for r in sot_rows))
-        if sot_rows else 0.335
-    )
 
     from collections import defaultdict
     team_gf: Dict[str, List[float]] = defaultdict(list)
@@ -807,11 +934,15 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
     all_h: List[float] = []
     all_a: List[float] = []
     elo: Dict[str, float] = {}
+    att: Dict[str, float] = {}
+    dfn: Dict[str, float] = {}
+    sot_goals = 0.0
+    sot_shots = 0.0
 
-    def get_elo(raw: str, b_avg: float) -> float:
-        k = clean_wiki_key(raw)
+    def get_elo(lg: str, raw: str, b_avg: float) -> float:
+        k = scoped_team_key(lg, raw)
         if k not in elo:
-            pa, pd_ = get_prior(raw, b_avg)
+            pa, pd_ = get_prior(lg, raw, b_avg)
             elo[k] = 1500.0 + 185.0 * (pa - pd_)
         return elo[k]
 
@@ -830,7 +961,7 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
     buckets = {"alta": [0, 0], "media": [0, 0], "ajustada": [0, 0]}
 
     for idx, (lg, _dt, ht, at, hs, aws, hsot, asot) in enumerate(rows):
-        hk, ak = clean_wiki_key(ht), clean_wiki_key(at)
+        hk, ak = scoped_team_key(lg, ht), scoped_team_key(lg, at)
         g_h = sum(all_h) / len(all_h) if len(all_h) >= 30 else DEFAULT_HOME_GOALS
         g_a = sum(all_a) / len(all_a) if len(all_a) >= 30 else DEFAULT_AWAY_GOALS
         if len(lg_h[lg]) >= 1:
@@ -840,9 +971,21 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
         else:
             bh, ba = g_h, g_a
         b_avg = max(0.85, (bh + ba) / 2.0)
+        neut = lg in NEUTRAL_LEAGUES
+        ha_eff = 0.0 if neut else ELO_HOME_ADV
+        bh_e, ba_e = (b_avg, b_avg) if neut else (bh, ba)
+
+        if hk not in att:
+            pa, pd_ = get_prior(lg, ht, b_avg)
+            att[hk] = max(-0.8, min(0.8, math.log(max(0.45, pa) / b_avg) * SGD_PRIOR_SCALE))
+            dfn[hk] = max(-0.8, min(0.8, math.log(max(0.45, pd_) / b_avg) * SGD_PRIOR_SCALE))
+        if ak not in att:
+            pa, pd_ = get_prior(lg, at, b_avg)
+            att[ak] = max(-0.8, min(0.8, math.log(max(0.45, pa) / b_avg) * SGD_PRIOR_SCALE))
+            dfn[ak] = max(-0.8, min(0.8, math.log(max(0.45, pd_) / b_avg) * SGD_PRIOR_SCALE))
 
         def est(k: str, raw: str) -> Tuple[float, float]:
-            pa, pd_ = get_prior(raw, b_avg)
+            pa, pd_ = get_prior(lg, raw, b_avg)
             gfs, gas = team_gf[k], team_ga[k]
             if not gfs:
                 return pa, pd_
@@ -855,24 +998,23 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
 
         h_att, h_def = est(hk, ht)
         a_att, a_def = est(ak, at)
-        lh = max(0.32, min(3.7, bh * (((h_att / b_avg) ** 0.55) * ((a_def / b_avg) ** 0.45)) ** GOALS_DAMP))
-        la = max(0.28, min(3.3, ba * (((a_att / b_avg) ** 0.55) * ((h_def / b_avg) ** 0.45)) ** GOALS_DAMP))
+        lh_e = bh_e * (((max(0.35, h_att) / b_avg) ** 0.55) * ((max(0.35, a_def) / b_avg) ** 0.45)) ** GOALS_DAMP
+        la_e = ba_e * (((max(0.35, a_att) / b_avg) ** 0.55) * ((max(0.35, h_def) / b_avg) ** 0.45)) ** GOALS_DAMP
+        lh_s = bh_e * math.exp(max(-0.95, min(0.95, SGD_DAMP * (att[hk] + dfn[ak]))))
+        la_s = ba_e * math.exp(max(-0.95, min(0.95, SGD_DAMP * (att[ak] + dfn[hk]))))
+        lh = max(0.32, min(3.7, (1.0 - SGD_WEIGHT) * lh_e + SGD_WEIGHT * lh_s))
+        la = max(0.28, min(3.3, (1.0 - SGD_WEIGHT) * la_e + SGD_WEIGHT * la_s))
+
         mk = compute_poisson_markets(lh, la, DIXON_COLES_RHO)
-        mk = _blend_elo_and_calibrate(mk, get_elo(ht, b_avg), get_elo(at, b_avg))
+        mk = _blend_elo_and_calibrate(mk, get_elo(lg, ht, b_avg), get_elo(lg, at, b_avg), elo_w=ELO_WEIGHT, home_adv=ha_eff)
 
         ph, pd_, pa_ = mk["probHome"], mk["probDraw"], mk["probAway"]
         if hs > aws:
-            y = (1.0, 0.0, 0.0)
-            pt = ph
-            tcls = 0
+            y = (1.0, 0.0, 0.0); pt = ph; tcls = 0
         elif hs == aws:
-            y = (0.0, 1.0, 0.0)
-            pt = pd_
-            tcls = 1
+            y = (0.0, 1.0, 0.0); pt = pd_; tcls = 1
         else:
-            y = (0.0, 0.0, 1.0)
-            pt = pa_
-            tcls = 2
+            y = (0.0, 0.0, 1.0); pt = pa_; tcls = 2
 
         ll_val = -math.log(max(1e-6, pt))
         ll_sum += ll_val
@@ -906,71 +1048,78 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
         n += 1
 
         if idx >= last450_start:
-            l_n += 1
-            l_ll += ll_val
-            l_hit_1x2 += ok_1x2
-            l_hit_dc += int(dc_ok)
-            l_hit_best += int(bp_ok)
+            l_n += 1; l_ll += ll_val; l_hit_1x2 += ok_1x2; l_hit_dc += int(dc_ok); l_hit_best += int(bp_ok)
 
-        # Update AFTER predicting (zero leakage)
-        if hsot is not None and asot is not None:
-            oh = (1.0 - SOT_XG_BLEND) * float(hs) + SOT_XG_BLEND * (float(hsot) * g_per_sot)
-            oa = (1.0 - SOT_XG_BLEND) * float(aws) + SOT_XG_BLEND * (float(asot) * g_per_sot)
+        # Update STRICTLY AFTER predicting (causal g_per_sot + opponent-adjusted SGD)
+        hs_f, aws_f = float(hs), float(aws)
+        g_per_sot = (sot_goals / sot_shots) if sot_shots >= 40 else 0.335
+        if hsot is not None and asot is not None and (float(hsot) + float(asot)) > 0:
+            sot_goals += hs_f + aws_f
+            sot_shots += float(hsot) + float(asot)
+            oh = (1.0 - SOT_XG_BLEND) * hs_f + SOT_XG_BLEND * (float(hsot) * g_per_sot)
+            oa = (1.0 - SOT_XG_BLEND) * aws_f + SOT_XG_BLEND * (float(asot) * g_per_sot)
         else:
-            oh, oa = float(hs), float(aws)
-        team_gf[hk].append(oh)
-        team_ga[hk].append(oa)
-        team_gf[ak].append(oa)
-        team_ga[ak].append(oh)
-        lg_h[lg].append(float(hs))
-        lg_a[lg].append(float(aws))
-        all_h.append(float(hs))
-        all_a.append(float(aws))
+            oh, oa = hs_f, aws_f
 
-        eh = get_elo(ht, b_avg) + ELO_HOME_ADV
-        ea = get_elo(at, b_avg)
-        pe = 1.0 / (1.0 + 10.0 ** ((ea - eh) / 400.0))
-        res_h = 1.0 if hs > aws else (0.5 if hs == aws else 0.0)
-        gd = abs(hs - aws)
+        lh_u = max(0.25, bh_e * math.exp(max(-0.95, min(0.95, att[hk] + dfn[ak]))))
+        la_u = max(0.25, ba_e * math.exp(max(-0.95, min(0.95, att[ak] + dfn[hk]))))
+        eh_err = max(-2.5, min(2.5, oh - lh_u))
+        ea_err = max(-2.5, min(2.5, oa - la_u))
+        att[hk] = max(-0.95, min(0.95, att[hk] + SGD_LR * (eh_err - SGD_REG * att[hk])))
+        dfn[ak] = max(-0.95, min(0.95, dfn[ak] + SGD_LR * (eh_err - SGD_REG * dfn[ak])))
+        att[ak] = max(-0.95, min(0.95, att[ak] + SGD_LR * (ea_err - SGD_REG * att[ak])))
+        dfn[hk] = max(-0.95, min(0.95, dfn[hk] + SGD_LR * (ea_err - SGD_REG * dfn[hk])))
+
+        team_gf[hk].append(oh); team_ga[hk].append(oa)
+        team_gf[ak].append(oa); team_ga[ak].append(oh)
+        lg_h[lg].append(hs_f); lg_a[lg].append(aws_f)
+        all_h.append(hs_f); all_a.append(aws_f)
+
+        eh_cur = get_elo(lg, ht, b_avg)
+        ea_cur = get_elo(lg, at, b_avg)
+        pe = 1.0 / (1.0 + 10.0 ** ((ea_cur - (eh_cur + ha_eff)) / 400.0))
+        rh = 1.0 if hs_f > aws_f else (0.5 if hs_f == aws_f else 0.0)
+        gd = abs(hs_f - aws_f)
         mov = 1.0 if gd <= 1 else (1.5 if gd == 2 else (1.75 + (gd - 3.0) / 8.0))
         K = ELO_K_BASE * mov
-        elo[hk] = get_elo(ht, b_avg) + K * (res_h - pe)
-        elo[ak] = get_elo(at, b_avg) + K * ((1.0 - res_h) - (1.0 - pe))
+        elo[hk] = eh_cur + K * (rh - pe)
+        elo[ak] = ea_cur + K * ((1.0 - rh) - (1.0 - pe))
 
     return {
-        "model": "Dixon-Coles + Elo + SoT-xG v6.6 (sin cup-bias)",
-        "methodology": "Walk-forward cronológico sin fuga de datos",
+        "model": "Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.0",
+        "methodology": "Walk-forward cronológico estricto (sin fuga ni mezcla Fem/Masc)",
         "sampleSize": n,
-        "sotMatches": len(sot_rows),
-        "logLoss": round(ll_sum / n, 4),
-        "brier1x2": round(brier_sum / n, 4),
-        "brierOver25": round(brier_o25 / n, 4),
-        "acc1x2": round(hit_1x2 / n * 100.0, 1),
-        "accDoubleChance": round(hit_dc / n * 100.0, 1),
-        "accBestPick": round(hit_best / n * 100.0, 1),
-        "accOver25": round(hit_o25 / n * 100.0, 1),
-        "accBtts": round(hit_btts / n * 100.0, 1),
-        "avgHomeGoals": round(sum(all_h) / len(all_h), 2),
-        "avgAwayGoals": round(sum(all_a) / len(all_a), 2),
+        "sotMatches": sum(1 for r in rows if r[6] is not None and r[7] is not None),
+        "logLoss": round(ll_sum / max(1, n), 4),
+        "brier1x2": round(brier_sum / max(1, n), 4),
+        "brierOver25": round(brier_o25 / max(1, n), 4),
+        "acc1x2": round(100.0 * hit_1x2 / max(1, n), 1),
+        "accDoubleChance": round(100.0 * hit_dc / max(1, n), 1),
+        "accBestPick": round(100.0 * hit_best / max(1, n), 1),
+        "accOver25": round(100.0 * hit_o25 / max(1, n), 1),
+        "accBtts": round(100.0 * hit_btts / max(1, n), 1),
+        "avgHomeGoals": round(sum(all_h) / max(1, len(all_h)), 2),
+        "avgAwayGoals": round(sum(all_a) / max(1, len(all_a)), 2),
         "recent450": {
             "sampleSize": l_n,
             "logLoss": round(l_ll / max(1, l_n), 4),
-            "acc1x2": round(l_hit_1x2 / max(1, l_n) * 100.0, 1),
-            "accDoubleChance": round(l_hit_dc / max(1, l_n) * 100.0, 1),
-            "accBestPick": round(l_hit_best / max(1, l_n) * 100.0, 1),
+            "acc1x2": round(100.0 * l_hit_1x2 / max(1, l_n), 1),
+            "accDoubleChance": round(100.0 * l_hit_dc / max(1, l_n), 1),
+            "accBestPick": round(100.0 * l_hit_best / max(1, l_n), 1),
         },
         "confidenceBuckets": {
             k: {
                 "hits": v[0],
                 "total": v[1],
-                "rate": round(v[0] / max(1, v[1]) * 100.0, 1),
+                "rate": round(100.0 * v[0] / max(1, v[1]), 1),
             }
             for k, v in buckets.items()
         },
         "baselineComparison": {
             "v53LogLoss": 1.1203,
             "v60LogLoss": 1.0655,
-            "v65LogLoss": round(ll_sum / n, 4),
+            "v65LogLoss": 1.0451,
+            "v70LogLoss": round(ll_sum / max(1, n), 4),
             "v60Acc1x2": 44.7,
             "v60AccDC": 70.4,
             "v60AccBest": 75.9,
@@ -1300,6 +1449,81 @@ def fetch_espn_scoreboard(league: Dict[str, str], now_utc: datetime) -> List[Dic
     return out
 
 
+def _resolve_league_for_catchall(ev: Dict[str, Any], lg_by_slug: Dict[str, Dict[str, str]]) -> Optional[Dict[str, str]]:
+    """Map an event from ESPN /all/scoreboard back to a TARGET_LEAGUES entry using numeric league id, link, or season slug."""
+    uid = str(ev.get("uid") or "")
+    m_lid = re.search(r"~l:(\d+)~", uid)
+    if m_lid:
+        slug = ESPN_LEAGUE_ID_MAP.get(m_lid.group(1))
+        if slug and slug in lg_by_slug:
+            return lg_by_slug[slug]
+    for lnk in (ev.get("links") or []):
+        href = str(lnk.get("href") or "")
+        m_sl = re.search(r"/league/([a-z0-9._-]+)", href)
+        if m_sl:
+            sl = m_sl.group(1)
+            if sl in lg_by_slug:
+                return lg_by_slug[sl]
+    sslug = str((ev.get("season") or {}).get("slug") or "").lower()
+    if "italian-supercoppa" in sslug or "supercoppa-italiana" in sslug:
+        return lg_by_slug.get("ita.super_cup")
+    if "coppa-italia" in sslug:
+        return lg_by_slug.get("ita.coppa_italia")
+    if "spanish-supercopa" in sslug or "supercopa-de-espana" in sslug:
+        return lg_by_slug.get("esp.super_cup")
+    if "copa-del-rey" in sslug:
+        return lg_by_slug.get("esp.copa_del_rey")
+    if "carabao" in sslug or "efl-cup" in sslug:
+        return lg_by_slug.get("eng.league_cup")
+    if "fa-cup" in sslug:
+        return lg_by_slug.get("eng.fa")
+    if "dfb-pokal" in sslug or "german-cup" in sslug:
+        return lg_by_slug.get("ger.dfb_pokal")
+    if "coupe-de-france" in sslug:
+        return lg_by_slug.get("fra.coupe_de_france")
+    if "taca-de-portugal" in sslug:
+        return lg_by_slug.get("por.taca.portugal")
+    return None
+
+
+def fetch_espn_daily_catchall(now_utc: datetime) -> List[Dict[str, Any]]:
+    """Fetch ESPN /all/scoreboard day-by-day across [-4..+7] days so NO matchday, cup, or supercup is ever missed."""
+    lg_by_slug = {lg["slug"]: lg for lg in TARGET_LEAGUES}
+    dates = [(now_utc + timedelta(days=offset)).strftime("%Y%m%d") for offset in range(-4, 8)]
+
+    def fetch_day(ds: str) -> List[Dict[str, Any]]:
+        data = fetch_json(f"{ESPN_BASE}/all/scoreboard?dates={ds}&limit=200", timeout=10)
+        return list((data or {}).get("events") or [])
+
+    raw_events: List[Dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for evs in pool.map(fetch_day, dates):
+            raw_events.extend(evs)
+
+    out: List[Dict[str, Any]] = []
+    seen_ev: set = set()
+    for ev in raw_events:
+        eid = str(ev.get("id") or "")
+        if not eid or eid in seen_ev:
+            continue
+        lg = _resolve_league_for_catchall(ev, lg_by_slug)
+        if not lg:
+            continue
+        comp = (ev.get("competitions") or [{}])[0]
+        competitors = comp.get("competitors") or []
+        home_c = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0] if len(competitors) > 0 else None)
+        away_c = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1] if len(competitors) > 1 else None)
+        if not home_c or not away_c:
+            continue
+        st_type = ((ev.get("status") or comp.get("status") or {}).get("type") or {})
+        state = str(st_type.get("state") or "pre").lower()
+        completed = bool(st_type.get("completed"))
+        status = "finished" if (state == "post" or completed) else ("live" if state == "in" else "scheduled")
+        seen_ev.add(eid)
+        out.append({"league": lg, "event": ev, "comp": comp, "home_c": home_c, "away_c": away_c, "status": status})
+    return out
+
+
 def fetch_espn_summary_and_roster(slug: str, event_id: str, home_id: str, away_id: str) -> Dict[str, Any]:
     sum_url = f"{ESPN_BASE}/{slug}/summary?event={urllib.parse.quote(event_id)}"
     sum_data = fetch_json(sum_url, timeout=7) or {}
@@ -1558,8 +1782,10 @@ def main() -> None:
     raw_items: List[Dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=10) as pool:
         futs = [pool.submit(fetch_espn_scoreboard, lg, now_utc) for lg in TARGET_LEAGUES]
+        catchall_fut = pool.submit(fetch_espn_daily_catchall, now_utc)
         for fut in as_completed(futs):
             raw_items.extend(fut.result())
+        raw_items.extend(catchall_fut.result())
 
     by_id: Dict[str, Dict[str, Any]] = {}
     for item in raw_items:
@@ -1573,7 +1799,7 @@ def main() -> None:
     mls_items = [x for x in items if x["league"]["slug"] == "usa.1"]
     seen_et = set()
     enrich_targets = []
-    for x in (items[:85] + mls_items[:20]):
+    for x in (items[:140] + mls_items[:20]):
         eid = str(x["event"].get("id") or "")
         if eid and eid not in seen_et:
             seen_et.add(eid)
@@ -1602,7 +1828,7 @@ def main() -> None:
     with sqlite3.connect(DB_PATH) as conn:
         xg_index = load_xg_index(conn)
         league_baselines, global_avg_h, global_avg_a = load_league_baselines(conn)
-        elo_map, sot_ratings, _g_per_sot = compute_current_elo_and_sot_ratings(conn)
+        elo_map, sot_ratings, sgd_att, sgd_def, _g_per_sot = compute_current_elo_and_sot_ratings(conn)
 
         for it in items:
             ev = it["event"]
@@ -1637,21 +1863,36 @@ def main() -> None:
             base_h, base_a, _lg_n = league_baselines.get(lg["slug"], (global_avg_h, global_avg_a, 0))
             b_avg = max(0.85, (base_h + base_a) / 2.0)
 
-            # Prefer SoT-blended shrunk EWMA ratings when team has history in match_history_log
-            hk_norm, ak_norm = clean_wiki_key(h_name), clean_wiki_key(a_name)
+            # Gender-scoped, canonicalized ratings (prevents Women's matches polluting Men's clubs)
+            hk_norm = scoped_team_key(lg["slug"], h_name)
+            ak_norm = scoped_team_key(lg["slug"], a_name)
+            is_neutral = lg["slug"] in NEUTRAL_LEAGUES
+            ha_eff = 0.0 if is_neutral else ELO_HOME_ADV
+            bh_eff, ba_eff = (b_avg, b_avg) if is_neutral else (base_h, base_a)
+
             if hk_norm in sot_ratings:
                 h_att_eff, h_def_eff = sot_ratings[hk_norm]
                 h_src = f"{h_src} + SoT-xG"
             else:
-                h_att_eff, h_def_eff = h_xg, h_xga
+                h_att_eff, h_def_eff = (b_avg, b_avg) if lg["slug"] in WOMEN_LEAGUES else (h_xg, h_xga)
             if ak_norm in sot_ratings:
                 a_att_eff, a_def_eff = sot_ratings[ak_norm]
                 a_src = f"{a_src} + SoT-xG"
             else:
-                a_att_eff, a_def_eff = a_xg, a_xga
+                a_att_eff, a_def_eff = (b_avg, b_avg) if lg["slug"] in WOMEN_LEAGUES else (a_xg, a_xga)
 
-            lam_home = base_h * (((max(0.35, h_att_eff) / b_avg) ** 0.55) * ((max(0.35, a_def_eff) / b_avg) ** 0.45)) ** GOALS_DAMP
-            lam_away = base_a * (((max(0.35, a_att_eff) / b_avg) ** 0.55) * ((max(0.35, h_def_eff) / b_avg) ** 0.45)) ** GOALS_DAMP
+            lh_ewma = bh_eff * (((max(0.35, h_att_eff) / b_avg) ** 0.55) * ((max(0.35, a_def_eff) / b_avg) ** 0.45)) ** GOALS_DAMP
+            la_ewma = ba_eff * (((max(0.35, a_att_eff) / b_avg) ** 0.55) * ((max(0.35, h_def_eff) / b_avg) ** 0.45)) ** GOALS_DAMP
+
+            h_s_att = sgd_att.get(hk_norm, max(-0.8, min(0.8, math.log(max(0.45, h_att_eff) / b_avg) * SGD_PRIOR_SCALE)))
+            h_s_def = sgd_def.get(hk_norm, max(-0.8, min(0.8, math.log(max(0.45, h_def_eff) / b_avg) * SGD_PRIOR_SCALE)))
+            a_s_att = sgd_att.get(ak_norm, max(-0.8, min(0.8, math.log(max(0.45, a_att_eff) / b_avg) * SGD_PRIOR_SCALE)))
+            a_s_def = sgd_def.get(ak_norm, max(-0.8, min(0.8, math.log(max(0.45, a_def_eff) / b_avg) * SGD_PRIOR_SCALE)))
+            lh_sgd = bh_eff * math.exp(max(-0.95, min(0.95, SGD_DAMP * (h_s_att + a_s_def))))
+            la_sgd = ba_eff * math.exp(max(-0.95, min(0.95, SGD_DAMP * (a_s_att + h_s_def))))
+
+            lam_home = (1.0 - SGD_WEIGHT) * lh_ewma + SGD_WEIGHT * lh_sgd
+            lam_away = (1.0 - SGD_WEIGHT) * la_ewma + SGD_WEIGHT * la_sgd
 
             h_form_ratio = compute_form_points_ratio(str(hc.get("form") or ""))
             a_form_ratio = compute_form_points_ratio(str(ac.get("form") or ""))
@@ -1662,10 +1903,10 @@ def main() -> None:
 
             lam_home = round(max(0.32, min(3.7, lam_home)), 2)
             lam_away = round(max(0.28, min(3.3, lam_away)), 2)
-            home_elo = lookup_team_elo(h_name, elo_map, h_att_eff, h_def_eff)
-            away_elo = lookup_team_elo(a_name, elo_map, a_att_eff, a_def_eff)
+            home_elo = round(elo_map.get(hk_norm, 1500.0 + 185.0 * (h_att_eff - h_def_eff)), 1)
+            away_elo = round(elo_map.get(ak_norm, 1500.0 + 185.0 * (a_att_eff - a_def_eff)), 1)
             markets = compute_poisson_markets(lam_home, lam_away, DIXON_COLES_RHO)
-            markets = _blend_elo_and_calibrate(markets, home_elo, away_elo)
+            markets = _blend_elo_and_calibrate(markets, home_elo, away_elo, elo_w=ELO_WEIGHT, home_adv=ha_eff)
             best_pick = select_best_market_pick(markets, h_name, a_name)
 
             if markets["prob1X"] >= markets["probX2"]:
@@ -1726,7 +1967,8 @@ def main() -> None:
                         ),
                     )
                     new_history_rows += 1
-                    for t_name, gf, ga in [(h_name, hs, aws), (a_name, aws, hs)]:
+                    xg_targets = [] if lg["slug"] in WOMEN_LEAGUES else [(h_name, hs, aws), (a_name, aws, hs)]
+                    for t_name, gf, ga in xg_targets:
                         cur_xg, cur_xga, _ = lookup_team_xg(t_name, xg_index)
                         new_xg = round(0.86 * cur_xg + 0.14 * float(gf), 2)
                         new_xga = round(0.86 * cur_xga + 0.14 * float(ga), 2)
@@ -1853,7 +2095,7 @@ def main() -> None:
                     "markets": markets,
                     "marketOdds": det.get("odds_details"),
                     "overUnderLine": det.get("over_under"),
-                    "analysis": f"Ensamble Dixon-Coles + Elo + SoT-xG v6.6 (sin cup-bias) (Elo {home_elo:.0f} vs {away_elo:.0f}) · Base liga {base_h:.2f}/{base_a:.2f} · Confianza {confidence_tier} ({confidence_score}/100).",
+                    "analysis": f"Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.0 (Elo {home_elo:.0f} vs {away_elo:.0f}) · Base liga {base_h:.2f}/{base_a:.2f} · Confianza {confidence_tier} ({confidence_score}/100).",
                 }
             )
 
@@ -1933,7 +2175,7 @@ def main() -> None:
     }
 
     payload = {
-        "engineVersion": "6.6.0-CAMPO90-CLEAN",
+        "engineVersion": "7.0.0-CAMPO90-CLEAN",
         "lastUpdated": datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M ART"),
         "calibration": calibration,
         "statusCounts": status_counts,

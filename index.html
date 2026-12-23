@@ -10,10 +10,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Campo 90" />
-  <link rel="manifest" href="./manifest.json?v=6.6" />
-  <link rel="icon" href="./icons/icon-192.png?v=6.6" sizes="192x192" type="image/png" />
-  <link rel="icon" href="./icons/icon-512.png?v=6.6" sizes="512x512" type="image/png" />
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=6.6" />
+  <link rel="manifest" href="./manifest.json?v=7.0.1" />
+  <link rel="icon" href="./icons/icon-192.png?v=7.0.1" sizes="192x192" type="image/png" />
+  <link rel="icon" href="./icons/icon-512.png?v=7.0.1" sizes="512x512" type="image/png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=7.0.1" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -539,11 +539,11 @@
     }
 
     .featured-crest {
-      width: 30px;
-      height: 30px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: #FFFFFF;
-      padding: 3px;
+      padding: 4px;
       object-fit: contain;
     }
 
@@ -616,10 +616,13 @@
     }
 
     .agenda-crest {
-      width: 22px;
-      height: 22px;
+      width: 30px;
+      height: 30px;
       object-fit: contain;
       flex-shrink: 0;
+      background: var(--crest-disc);
+      border-radius: 50%;
+      padding: 3px;
     }
 
     .agenda-meta {
@@ -847,8 +850,8 @@
     }
 
     .crest-disc {
-      width: 44px;
-      height: 44px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       background: var(--crest-disc);
       border: 1px solid var(--border);
@@ -866,7 +869,7 @@
     }
 
     .club-name {
-      font-size: 0.93rem;
+      font-size: 0.98rem;
       font-weight: 700;
       line-height: 1.26;
       color: var(--text);
@@ -1588,10 +1591,10 @@
 
     .match-row-v6 {
       display: grid;
-      grid-template-columns: 74px minmax(0, 1.55fr) 150px 118px auto;
+      grid-template-columns: 78px minmax(0, 1.9fr) 152px 116px auto;
       align-items: center;
       gap: 12px;
-      padding: 10px 14px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
       transition: background 0.12s ease;
@@ -1627,7 +1630,7 @@
 
     .mr-matchup {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
       align-items: center;
       gap: 8px;
       min-width: 0;
@@ -1641,21 +1644,23 @@
     .mr-team.home { justify-content: flex-end; text-align: right; }
     .mr-team.away { justify-content: flex-start; text-align: left; }
     .mr-team-name {
-      font-size: 0.85rem;
+      font-size: 0.90rem;
       font-weight: 600;
+      line-height: 1.24;
       color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
     .mr-crest {
-      width: 22px;
-      height: 22px;
+      width: 34px;
+      height: 34px;
       object-fit: contain;
-      flex: 0 0 22px;
+      flex: 0 0 34px;
       background: var(--crest-disc);
+      border: 1px solid var(--border);
       border-radius: 50%;
-      padding: 2px;
+      padding: 3px;
     }
     .mr-scorebox {
       text-align: center;
@@ -1762,17 +1767,90 @@
 
     @media (max-width: 920px) {
       .match-row-v6 {
-        grid-template-columns: 62px minmax(0, 1fr) auto;
-        grid-template-rows: auto auto;
-        gap: 6px 10px;
-        padding: 10px 12px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto auto;
+        gap: 10px 10px;
+        padding: 13px 14px;
       }
-      .mr-matchup { grid-column: 2 / 3; }
-      .mr-actions { grid-column: 3 / 4; grid-row: 1 / 2; }
-      .mr-pick { grid-column: 1 / 3; flex-direction: row; align-items: center; gap: 10px; flex-wrap: wrap; }
-      .mr-xg { grid-column: 3 / 4; text-align: right; }
-      .mr-team-name { font-size: 0.80rem; }
-      .mr-crest { width: 19px; height: 19px; flex: 0 0 19px; }
+      .mr-time {
+        grid-column: 1 / 2;
+        grid-row: 1 / 2;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .mr-league-mini {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        font-size: 0.72rem;
+      }
+      .mr-actions {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+        justify-self: end;
+      }
+      .mr-matchup {
+        grid-column: 1 / -1;
+        grid-row: 2 / 3;
+        grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+        gap: 10px;
+        padding: 2px 0;
+      }
+      .mr-team {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 7px;
+      }
+      .mr-team.home {
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center;
+      }
+      .mr-team.away {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+      }
+      .mr-team-name {
+        font-size: 0.88rem;
+        font-weight: 700;
+        line-height: 1.22;
+        text-align: center;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        max-width: 100%;
+      }
+      .mr-crest {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        padding: 4px;
+      }
+      .mr-scorebox {
+        font-size: 0.98rem;
+        padding: 6px 6px;
+      }
+      .mr-pick {
+        grid-column: 1 / 2;
+        grid-row: 3 / 4;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding-top: 6px;
+        border-top: 1px dashed var(--border);
+      }
+      .mr-xg {
+        grid-column: 2 / 3;
+        grid-row: 3 / 4;
+        text-align: right;
+        padding-top: 6px;
+        border-top: 1px dashed var(--border);
+      }
     }
 
     .live-dot {
@@ -1909,7 +1987,7 @@
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <a href="#matches" class="brand-link" data-nav="matches">
-          <img src="./icons/icon-192.png?v=6.6" alt="Campo 90" class="brand-mark" referrerpolicy="no-referrer" />
+          <img src="./icons/icon-192.png?v=7.0.1" alt="Campo 90" class="brand-mark" referrerpolicy="no-referrer" />
           <span class="brand-wordmark">Campo <em>90</em></span>
         </a>
       </div>
@@ -1933,7 +2011,7 @@
   <aside id="nav-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menú principal desplegable">
     <div class="drawer-head">
       <div class="drawer-brand">
-        <img src="./assets/campo90_mark.png?v=6.6" alt="Emblema Campo 90" referrerpolicy="no-referrer" />
+        <img src="./assets/campo90_mark.png?v=7.0.1" alt="Emblema Campo 90" referrerpolicy="no-referrer" />
         <div>
           <div class="drawer-brand-title">Campo 90</div>
           <div class="drawer-brand-sub" id="drawer-sync-label">Sincronizando jornada</div>
@@ -2024,7 +2102,7 @@
     <section id="tab-matches">
       <div class="hero-split">
         <div class="hero-spotlight">
-          <img id="hero-banner-img" src="./assets/hero_aerial.jpg?v=6.6" alt="Vista aérea de estadio al anochecer" class="hero-photo" referrerpolicy="no-referrer" />
+          <img id="hero-banner-img" src="./assets/hero_aerial.jpg?v=7.0.1" alt="Vista aérea de estadio al anochecer" class="hero-photo" referrerpolicy="no-referrer" />
           <div class="hero-scrim"></div>
           <div class="hero-spot-body">
             <div class="hero-kicker">
@@ -2077,7 +2155,7 @@
 
     <section id="tab-standings" class="hidden">
       <div class="section-banner">
-        <img src="./assets/mls_spotlight.jpg?v=6.6" alt="Estadio MLS al atardecer" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/mls_spotlight.jpg?v=7.0.1" alt="Estadio MLS al atardecer" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -2094,7 +2172,7 @@
 
     <section id="tab-parlay" class="hidden">
       <div class="section-banner">
-        <img src="./assets/ball_penalty.jpg?v=6.6" alt="Balón en el punto penal" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/ball_penalty.jpg?v=7.0.1" alt="Balón en el punto penal" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -2117,7 +2195,7 @@
 
     <section id="tab-rosters" class="hidden">
       <div class="section-banner">
-        <img src="./assets/tunnel_bench.jpg?v=6.6" alt="Vestuario y túnel de estadio" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/tunnel_bench.jpg?v=7.0.1" alt="Vestuario y túnel de estadio" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -2138,7 +2216,7 @@
 
     <section id="tab-history" class="hidden">
       <div class="section-banner">
-        <img src="./assets/hero_aerial.jpg?v=6.6" alt="Estadio iluminado" class="hero-photo" referrerpolicy="no-referrer" />
+        <img src="./assets/hero_aerial.jpg?v=7.0.1" alt="Estadio iluminado" class="hero-photo" referrerpolicy="no-referrer" />
         <div class="hero-scrim"></div>
         <div class="section-banner-inner">
           <div>
@@ -2190,7 +2268,7 @@
   <div id="match-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-hero">
-        <img id="modal-hero-img" src="./assets/ball_penalty.jpg?v=6.6" alt="Estadio" class="modal-hero-img" referrerpolicy="no-referrer" />
+        <img id="modal-hero-img" src="./assets/ball_penalty.jpg?v=7.0.1" alt="Estadio" class="modal-hero-img" referrerpolicy="no-referrer" />
         <div class="modal-hero-content">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
             <h2 id="modal-title" style="font-family:var(--font-display);font-size:1.45rem;font-weight:800;">Ficha Técnica</h2>
@@ -2205,6 +2283,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=6.6.0" defer></script>
+  <script src="./app.js?v=7.0.1.1" defer></script>
 </body>
 </html>
