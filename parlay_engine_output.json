@@ -1,6 +1,6 @@
 {
   "engineVersion": "7.5.0-CAMPO90-CLEAN",
-  "lastUpdated": "24/12/2026 14:09 ART",
+  "lastUpdated": "24/12/2026 19:42 ART",
   "calibration": {
     "model": "Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5",
     "methodology": "Walk-forward cronológico estricto + Empirical Bayes Córners/Tarjetas/SoT",
@@ -21034,12 +21034,12 @@
       "confidenceTier": "Ajustada",
       "confidenceScore": 55,
       "oddsEdge": {
-        "raw": "ARS -245",
+        "raw": "ARS -240",
         "side": "away",
-        "decimalOdds": 1.41,
-        "impliedProb": 0.7101,
+        "decimalOdds": 1.42,
+        "impliedProb": 0.7059,
         "modelProb": 0.4363,
-        "edgePct": -27.4,
+        "edgePct": -27.0,
         "hasValue": false
       },
       "venue": "Selhurst Park",
@@ -22271,7 +22271,7 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": "ARS -245",
+      "marketOdds": "ARS -240",
       "overUnderLine": 2.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1499 vs 1677) · Base liga 1.69/1.36 · Córners EB 10.1 · Tarjetas EB 4.2 · Confianza Ajustada (55/100)."
     },
@@ -46352,12 +46352,12 @@
       "confidenceTier": "Media",
       "confidenceScore": 62,
       "oddsEdge": {
-        "raw": "BRU -260",
+        "raw": "BRU -290",
         "side": "home",
-        "decimalOdds": 1.38,
-        "impliedProb": 0.7222,
+        "decimalOdds": 1.34,
+        "impliedProb": 0.7436,
         "modelProb": 0.532,
-        "edgePct": -19.0,
+        "edgePct": -21.2,
         "hasValue": false
       },
       "venue": "Jan Breydel Stadium",
@@ -47490,7 +47490,7 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": "BRU -260",
+      "marketOdds": "BRU -290",
       "overUnderLine": 3.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1425 vs 1393) · Base liga 1.93/1.57 · Córners EB 9.8 · Tarjetas EB 3.7 · Confianza Media (62/100)."
     },
@@ -71412,7 +71412,15 @@
       },
       "confidenceTier": "Ajustada",
       "confidenceScore": 45,
-      "oddsEdge": null,
+      "oddsEdge": {
+        "raw": "ETT -115",
+        "side": "home",
+        "decimalOdds": 1.87,
+        "impliedProb": 0.5349,
+        "modelProb": 0.3946,
+        "edgePct": -14.0,
+        "hasValue": false
+      },
       "venue": "Prince Mohammed Bin Fahd Stadium",
       "home": "Al Ettifaq",
       "away": "Al Fayha",
@@ -72653,8 +72661,8 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": null,
-      "overUnderLine": null,
+      "marketOdds": "ETT -115",
+      "overUnderLine": 2.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1518 vs 1518) · Base liga 1.73/1.71 · Córners EB 10.1 · Tarjetas EB 4.3 · Confianza Ajustada (45/100)."
     },
     {
@@ -72684,7 +72692,15 @@
       },
       "confidenceTier": "Ajustada",
       "confidenceScore": 46,
-      "oddsEdge": null,
+      "oddsEdge": {
+        "raw": "KHO -115",
+        "side": "home",
+        "decimalOdds": 1.87,
+        "impliedProb": 0.5349,
+        "modelProb": 0.4078,
+        "edgePct": -12.7,
+        "hasValue": false
+      },
       "venue": "Al-Hazm Club Stadium",
       "home": "Al Kholood",
       "away": "Al Hazem",
@@ -73826,8 +73842,8 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": null,
-      "overUnderLine": null,
+      "marketOdds": "KHO -115",
+      "overUnderLine": 2.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1518 vs 1518) · Base liga 1.73/1.71 · Córners EB 10.1 · Tarjetas EB 4.2 · Confianza Ajustada (46/100)."
     },
     {
@@ -73857,7 +73873,15 @@
       },
       "confidenceTier": "Ajustada",
       "confidenceScore": 49,
-      "oddsEdge": null,
+      "oddsEdge": {
+        "raw": "ITT -170",
+        "side": "home",
+        "decimalOdds": 1.59,
+        "impliedProb": 0.6296,
+        "modelProb": 0.3982,
+        "edgePct": -23.1,
+        "hasValue": false
+      },
       "venue": "Prince Abdullah Al-Faisal Stadium",
       "home": "Al Ittihad",
       "away": "Al Taawoun",
@@ -75087,8 +75111,8 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": null,
-      "overUnderLine": null,
+      "marketOdds": "ITT -170",
+      "overUnderLine": 2.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1512 vs 1518) · Base liga 1.73/1.71 · Córners EB 10.1 · Tarjetas EB 4.3 · Confianza Ajustada (49/100)."
     },
     {
@@ -78750,12 +78774,12 @@
       "confidenceTier": "Media",
       "confidenceScore": 67,
       "oddsEdge": {
-        "raw": "CAR +105",
+        "raw": "CAR +110",
         "side": "home",
-        "decimalOdds": 2.05,
-        "impliedProb": 0.4878,
+        "decimalOdds": 2.1,
+        "impliedProb": 0.4762,
         "modelProb": 0.5887,
-        "edgePct": 10.1,
+        "edgePct": 11.3,
         "hasValue": true
       },
       "venue": "Cardiff City Stadium",
@@ -79976,7 +80000,7 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": "CAR +105",
+      "marketOdds": "CAR +110",
       "overUnderLine": 3.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1687 vs 1517) · Base liga 1.63/1.38 · Córners EB 10.1 · Tarjetas EB 4.0 · Confianza Media (67/100)."
     },
