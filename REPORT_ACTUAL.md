@@ -1,9 +1,9 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 23/12/2026 21:08 ART
-- **En vivo ahora:** 0 | **Próximos:** 100 | **Recién finalizados:** 128
-- **Equipos en BD histórica (`quant_master.db`):** 1215
-- **Partidos reales acumulados:** 999 (+4 nuevos en esta ejecución)
+- **Última ejecución:** 24/12/2026 05:38 ART
+- **En vivo ahora:** 0 | **Próximos:** 103 | **Recién finalizados:** 125
+- **Equipos en BD histórica (`quant_master.db`):** 1217
+- **Partidos reales acumulados:** 1000 (+1 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2847
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
@@ -30,7 +30,7 @@
 | Premier League (Inglaterra) | 29/12/2026 16:30 ART | Tottenham Hotspur (0) vs (0) Brighton & Hove Albion | Próximo | Doble Oportunidad: Tottenham Hotspur o Empate (1X) | 64% | Dominic Solanke (Spurs, 1.87 rem/pj · 50% prob. 1+ arco) / Diego Gómez (Brighton, 2.94 rem/pj · 62% prob. 1+ arco) |
 | Premier League (Inglaterra) | 29/12/2026 17:15 ART | Everton (0) vs (0) Manchester City | Próximo | Doble Oportunidad: Empate o Manchester City (X2) | 73% | Thierno Barry (Everton, 2.94 rem/pj · 65% prob. 1+ arco) / Erling Haaland (Man City, 3.69 rem/pj · 88% prob. 1+ arco) |
 | Premier League (Inglaterra) | 30/12/2026 16:30 ART | Coventry City (0) vs (0) Brentford | Próximo | Doble Oportunidad: Empate o Brentford (X2) | 81% | Brandon Thomas-Asante (Coventry, 1.75 rem/pj · 42% prob. 1+ arco) / Igor Thiago (Brentford, 2.15 rem/pj · 48% prob. 1+ arco) |
-| Premier League (Inglaterra) | 30/12/2026 16:30 ART | Crystal Palace (0) vs (0) AFC Bournemouth | Próximo | Doble Oportunidad: Crystal Palace o Empate (1X) | 81% | Jean-Philippe Mateta (C Palace, 2.12 rem/pj · 71% prob. 1+ arco) / Marcus Tavernier (Bournemouth, 2.06 rem/pj · 63% prob. 1+ arco) |
+| Premier League (Inglaterra) | 30/12/2026 16:30 ART | Crystal Palace (0) vs (0) AFC Bournemouth | Próximo | Doble Oportunidad: Crystal Palace o Empate (1X) | 80% | Jean-Philippe Mateta (C Palace, 2.12 rem/pj · 71% prob. 1+ arco) / Marcus Tavernier (Bournemouth, 2.06 rem/pj · 63% prob. 1+ arco) |
 | Premier League (Inglaterra) | 30/12/2026 16:30 ART | Fulham (0) vs (0) Arsenal | Próximo | Doble Oportunidad: Empate o Arsenal (X2) | 78% | Josh King (Fulham, 1.86 rem/pj · 51% prob. 1+ arco) / Bukayo Saka (Arsenal, 2.43 rem/pj · 78% prob. 1+ arco) |
 | Premier League (Inglaterra) | 30/12/2026 16:30 ART | Manchester United (0) vs (0) Sunderland | Próximo | Doble Oportunidad: Manchester United o Empate (1X) | 75% | Bruno Fernandes (Man Utd, 3.67 rem/pj · 77% prob. 1+ arco) / Brian Brobbey (Sunderland, 1.89 rem/pj · 45% prob. 1+ arco) |
 | Premier League (Inglaterra) | 30/12/2026 16:30 ART | Newcastle United (0) vs (0) Nottingham Forest | Próximo | Doble Oportunidad: Newcastle United o Empate (1X) | 80% | Harvey Barnes (Newcastle, 2.56 rem/pj · 73% prob. 1+ arco) / Liam Delap (Nottm Forest, 2.71 rem/pj · 34% prob. 1+ arco) |
