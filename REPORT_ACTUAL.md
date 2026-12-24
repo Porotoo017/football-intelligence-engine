@@ -1,14 +1,13 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 23/12/2026 15:54 ART
-- **En vivo ahora:** 1 | **Próximos:** 100 | **Recién finalizados:** 204
-- **Equipos en BD histórica (`quant_master.db`):** 1209
-- **Partidos reales acumulados:** 995 (+1 nuevos en esta ejecución)
+- **Última ejecución:** 23/12/2026 21:08 ART
+- **En vivo ahora:** 0 | **Próximos:** 100 | **Recién finalizados:** 128
+- **Equipos en BD histórica (`quant_master.db`):** 1215
+- **Partidos reales acumulados:** 999 (+4 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2847
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
-| Super League (Grecia) | 23/12/2026 15:00 ART | Olympiacos (1) vs (0) AEK Athens | Entretiempo | Doble Oportunidad: Olympiacos o Empate (1X) | 69% | Jota Silva (Olympiacos, 2.23 rem/pj · 57% prob. 1+ arco) / Luka Jovic (AEK Athens, 2.5 rem/pj · 62% prob. 1+ arco) |
 | AFC Champions League Elite | 27/12/2026 13:00 ART | Al Nassr (0) vs (0) Al Wasl | Próximo | Doble Oportunidad: Al Nassr o Empate (1X) | 71% | Cristiano Ronaldo (Al Nassr, 4.0 rem/pj · 46% prob. 1+ arco) / Serginho (Al Wasl, 3.17 rem/pj · 57% prob. 1+ arco) |
 | Liga Portugal (Primeira Liga) | 27/12/2026 12:30 ART | Santa Clara (0) vs (0) Estrela | Próximo | Doble Oportunidad: Santa Clara o Empate (1X) | 65% | Gonçalo Paciência (Santa Clara, 2.38 rem/pj · 61% prob. 1+ arco) / Leandro Antonetti (Estrela, 2.4 rem/pj · 56% prob. 1+ arco) |
 | Liga Portugal (Primeira Liga) | 28/12/2026 15:00 ART | Maritimo (0) vs (0) Braga | Próximo | Doble Oportunidad: Empate o Braga (X2) | 74% | Martín Tejón (Maritimo, 2.79 rem/pj · 46% prob. 1+ arco) / Pau Víctor (Braga, 2.07 rem/pj · 70% prob. 1+ arco) |
@@ -43,3 +42,4 @@
 | Ligue 1 (Francia) | 02/01/2027 17:00 ART | Toulouse (0) vs (0) Angers | Próximo | Doble Oportunidad: Toulouse o Empate (1X) | 80% | Casper Tengstedt (Toulouse, 3.17 rem/pj · 73% prob. 1+ arco) / Amine El Ouazzani (Angers, 1.75 rem/pj · 46% prob. 1+ arco) |
 | Ligue 1 (Francia) | 02/01/2027 17:00 ART | Troyes (0) vs (0) Stade Rennais | Próximo | Doble Oportunidad: Empate o Stade Rennais (X2) | 63% | Renaud Ripart (Troyes, 1.77 rem/pj · 52% prob. 1+ arco) / Esteban Lepaul (Rennes, 4.09 rem/pj · 91% prob. 1+ arco) |
 | FA Cup (Inglaterra) | 08/01/2027 16:30 ART | Leicester City (0) vs (0) Wigan Athletic | Próximo | Doble Oportunidad: Empate o Wigan Athletic (X2) | 66% | Emil Riis Jakobsen (Leicester, 2.5 rem/pj · 67% prob. 1+ arco) / Bradley Burrowes (Wigan, 2.0 rem/pj · 8% prob. 1+ arco) |
+| FA Cup (Inglaterra) | 08/01/2027 16:30 ART | Southampton (0) vs (0) Millwall | Próximo | Doble Oportunidad: Empate o Millwall (X2) | 76% | Cyle Larin (Southampton, F · 9% prob. 1+ arco) / Lyndon Dykes (Millwall, F · 12% prob. 1+ arco) |
