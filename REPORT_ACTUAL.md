@@ -1,10 +1,10 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 24/12/2026 19:42 ART
-- **En vivo ahora:** 0 | **Próximos:** 103 | **Recién finalizados:** 125
+- **Última ejecución:** 25/12/2026 02:38 ART
+- **En vivo ahora:** 0 | **Próximos:** 121 | **Recién finalizados:** 86
 - **Equipos en BD histórica (`quant_master.db`):** 1217
 - **Partidos reales acumulados:** 1000 (+0 nuevos en esta ejecución)
-- **Planteles actualizados en caché:** 2847
+- **Planteles actualizados en caché:** 2848
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
@@ -36,10 +36,10 @@
 | Premier League (Inglaterra) | 30/12/2026 16:30 ART | Newcastle United (0) vs (0) Nottingham Forest | Próximo | Doble Oportunidad: Newcastle United o Empate (1X) | 80% | Harvey Barnes (Newcastle, 2.56 rem/pj · 73% prob. 1+ arco) / Liam Delap (Nottm Forest, 2.71 rem/pj · 34% prob. 1+ arco) |
 | Premier League (Inglaterra) | 30/12/2026 17:15 ART | Aston Villa (0) vs (0) Liverpool | Próximo | Doble Oportunidad: Aston Villa o Empate (1X) | 78% | Nicolas Jackson (Aston Villa, 2.6 rem/pj · 70% prob. 1+ arco) / Alexander Isak (Liverpool, 2.8 rem/pj · 58% prob. 1+ arco) |
 | Premier League (Inglaterra) | 30/12/2026 17:15 ART | Ipswich Town (0) vs (0) Chelsea | Próximo | Doble Oportunidad: Empate o Chelsea (X2) | 86% | Julio Enciso (Ipswich, 2.94 rem/pj · 45% prob. 1+ arco) / Morgan Rogers (Chelsea, 2.56 rem/pj · 73% prob. 1+ arco) |
+| Premier League (Inglaterra) | 01/01/2027 17:00 ART | Leeds United (0) vs (0) Everton | Próximo | Doble Oportunidad: Leeds United o Empate (1X) | 72% | Dominic Calvert-Lewin (Leeds, 2.38 rem/pj · 77% prob. 1+ arco) / Thierno Barry (Everton, 2.94 rem/pj · 60% prob. 1+ arco) |
 | Ligue 1 (Francia) | 02/01/2027 13:00 ART | Brest (0) vs (0) Marseille | Próximo | Doble Oportunidad: Empate o Marseille (X2) | 79% | Ludovic Ajorque (Brest, 3.0 rem/pj · 62% prob. 1+ arco) / Amine Gouiri (Marseille, 2.57 rem/pj · 82% prob. 1+ arco) |
 | Ligue 1 (Francia) | 02/01/2027 17:00 ART | AS Monaco (0) vs (0) Nice | Próximo | Doble Oportunidad: AS Monaco o Empate (1X) | 82% | Paris Brunner (Monaco, 2.33 rem/pj · 67% prob. 1+ arco) / Elye Wahi (Nice, 2.46 rem/pj · 66% prob. 1+ arco) |
 | Ligue 1 (Francia) | 02/01/2027 17:00 ART | Lorient (0) vs (0) AJ Auxerre | Próximo | Doble Oportunidad: Lorient o Empate (1X) | 80% | Mamadou Koné (Lorient, 1.85 rem/pj · 60% prob. 1+ arco) / Cameron Archer (Auxerre, 2.08 rem/pj · 50% prob. 1+ arco) |
 | Ligue 1 (Francia) | 02/01/2027 17:00 ART | Toulouse (0) vs (0) Angers | Próximo | Doble Oportunidad: Toulouse o Empate (1X) | 80% | Casper Tengstedt (Toulouse, 3.17 rem/pj · 73% prob. 1+ arco) / Amine El Ouazzani (Angers, 1.75 rem/pj · 46% prob. 1+ arco) |
 | Ligue 1 (Francia) | 02/01/2027 17:00 ART | Troyes (0) vs (0) Stade Rennais | Próximo | Doble Oportunidad: Empate o Stade Rennais (X2) | 63% | Renaud Ripart (Troyes, 1.77 rem/pj · 52% prob. 1+ arco) / Esteban Lepaul (Rennes, 4.09 rem/pj · 91% prob. 1+ arco) |
 | FA Cup (Inglaterra) | 08/01/2027 16:30 ART | Leicester City (0) vs (0) Wigan Athletic | Próximo | Doble Oportunidad: Empate o Wigan Athletic (X2) | 66% | Emil Riis Jakobsen (Leicester, 2.5 rem/pj · 67% prob. 1+ arco) / Bradley Burrowes (Wigan, 2.0 rem/pj · 8% prob. 1+ arco) |
-| FA Cup (Inglaterra) | 08/01/2027 16:30 ART | Southampton (0) vs (0) Millwall | Próximo | Doble Oportunidad: Empate o Millwall (X2) | 76% | Cyle Larin (Southampton, F · 9% prob. 1+ arco) / Lyndon Dykes (Millwall, F · 12% prob. 1+ arco) |
