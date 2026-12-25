@@ -1,6 +1,6 @@
 {
   "engineVersion": "7.5.0-CAMPO90-CLEAN",
-  "lastUpdated": "25/12/2026 02:38 ART",
+  "lastUpdated": "25/12/2026 10:29 ART",
   "calibration": {
     "model": "Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5",
     "methodology": "Walk-forward cronológico estricto + Empirical Bayes Córners/Tarjetas/SoT",
@@ -1841,12 +1841,12 @@
       "confidenceTier": "Ajustada",
       "confidenceScore": 52,
       "oddsEdge": {
-        "raw": "CDSC +100",
+        "raw": "CDSC -105",
         "side": "home",
-        "decimalOdds": 2.0,
-        "impliedProb": 0.5,
+        "decimalOdds": 1.95,
+        "impliedProb": 0.5122,
         "modelProb": 0.3761,
-        "edgePct": -12.4,
+        "edgePct": -13.6,
         "hasValue": false
       },
       "venue": "Estádio de São Miguel",
@@ -3001,7 +3001,7 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": "CDSC +100",
+      "marketOdds": "CDSC -105",
       "overUnderLine": 2.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1452 vs 1506) · Base liga 1.72/1.62 · Córners EB 10.4 · Tarjetas EB 4.8 · Confianza Ajustada (52/100)."
     },
@@ -7790,12 +7790,12 @@
       "confidenceTier": "Ajustada",
       "confidenceScore": 55,
       "oddsEdge": {
-        "raw": "SLB -140",
+        "raw": "SLB -155",
         "side": "home",
-        "decimalOdds": 1.71,
-        "impliedProb": 0.5833,
+        "decimalOdds": 1.65,
+        "impliedProb": 0.6078,
         "modelProb": 0.4427,
-        "edgePct": -14.1,
+        "edgePct": -16.5,
         "hasValue": false
       },
       "venue": "Estádio da Luz",
@@ -9027,7 +9027,7 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": "SLB -140",
+      "marketOdds": "SLB -155",
       "overUnderLine": 3.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1732 vs 1691) · Base liga 1.72/1.62 · Córners EB 10.0 · Tarjetas EB 5.1 · Confianza Ajustada (55/100)."
     },
@@ -18949,7 +18949,7 @@
         {
           "id": "169619",
           "number": "13",
-          "position": "M",
+          "position": "F",
           "name": "Ben Wilson",
           "appearances": 0,
           "totalShots": 0,
@@ -26123,7 +26123,7 @@
         {
           "id": "169619",
           "number": "13",
-          "position": "M",
+          "position": "F",
           "name": "Ben Wilson",
           "appearances": 0,
           "totalShots": 0,
@@ -41719,6 +41719,17 @@
           "goalAssists": 0
         },
         {
+          "id": "391455",
+          "number": "-",
+          "position": "D",
+          "name": "Kevon Gray",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
           "id": "246943",
           "number": "12",
           "position": "M",
@@ -42719,6 +42730,17 @@
       "lineupConfirmed": false,
       "homeSquad": [
         {
+          "id": "152475",
+          "number": "5",
+          "position": "D",
+          "name": "Jack Stephens",
+          "appearances": 0,
+          "totalShots": 0,
+          "shotsOnTarget": 0,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
           "id": "204286",
           "number": "14",
           "position": "D",
@@ -43020,17 +43042,6 @@
           "number": "1",
           "position": "G",
           "name": "Daniel Peretz",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "152475",
-          "number": "5",
-          "position": "G",
-          "name": "Jack Stephens",
           "appearances": 0,
           "totalShots": 0,
           "shotsOnTarget": 0,
@@ -43414,10 +43425,10 @@
           "goalAssists": 0
         },
         {
-          "id": "192472",
-          "number": "43",
+          "id": "272911",
+          "number": "1",
           "position": "G",
-          "name": "Joel Coleman",
+          "name": "Lukas Jensen",
           "appearances": 0,
           "totalShots": 0,
           "shotsOnTarget": 0,
@@ -43425,10 +43436,10 @@
           "goalAssists": 0
         },
         {
-          "id": "272911",
-          "number": "1",
+          "id": "294318",
+          "number": "34",
           "position": "G",
-          "name": "Lukas Jensen",
+          "name": "Filip Marschall",
           "appearances": 0,
           "totalShots": 0,
           "shotsOnTarget": 0,
@@ -47448,12 +47459,12 @@
       "confidenceTier": "Media",
       "confidenceScore": 62,
       "oddsEdge": {
-        "raw": "BRU -290",
+        "raw": "BRU -285",
         "side": "home",
-        "decimalOdds": 1.34,
-        "impliedProb": 0.7436,
+        "decimalOdds": 1.35,
+        "impliedProb": 0.7403,
         "modelProb": 0.532,
-        "edgePct": -21.2,
+        "edgePct": -20.8,
         "hasValue": false
       },
       "venue": "Jan Breydel Stadium",
@@ -48586,7 +48597,7 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": "BRU -290",
+      "marketOdds": "BRU -285",
       "overUnderLine": 3.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1425 vs 1393) · Base liga 1.93/1.57 · Córners EB 9.8 · Tarjetas EB 3.7 · Confianza Media (62/100)."
     },
@@ -48618,12 +48629,12 @@
       "confidenceTier": "Ajustada",
       "confidenceScore": 58,
       "oddsEdge": {
-        "raw": "KVK +145",
+        "raw": "KVK +150",
         "side": "home",
-        "decimalOdds": 2.45,
-        "impliedProb": 0.4082,
+        "decimalOdds": 2.5,
+        "impliedProb": 0.4,
         "modelProb": 0.4699,
-        "edgePct": 6.2,
+        "edgePct": 7.0,
         "hasValue": true
       },
       "venue": "Guldensporenstadion",
@@ -49811,7 +49822,7 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": "KVK +145",
+      "marketOdds": "KVK +150",
       "overUnderLine": 2.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1404 vs 1340) · Base liga 1.93/1.57 · Córners EB 9.8 · Tarjetas EB 3.8 · Confianza Ajustada (58/100)."
     },
@@ -54633,12 +54644,12 @@
       "confidenceTier": "Ajustada",
       "confidenceScore": 54,
       "oddsEdge": {
-        "raw": "GENK -285",
+        "raw": "GENK -275",
         "side": "home",
-        "decimalOdds": 1.35,
-        "impliedProb": 0.7403,
+        "decimalOdds": 1.36,
+        "impliedProb": 0.7333,
         "modelProb": 0.4137,
-        "edgePct": -32.7,
+        "edgePct": -32.0,
         "hasValue": false
       },
       "venue": "Cegeka Arena",
@@ -55771,7 +55782,7 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": "GENK -285",
+      "marketOdds": "GENK -275",
       "overUnderLine": 3.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1476 vs 1509) · Base liga 1.93/1.57 · Córners EB 9.7 · Tarjetas EB 3.9 · Confianza Ajustada (54/100)."
     },
@@ -55803,12 +55814,12 @@
       "confidenceTier": "Ajustada",
       "confidenceScore": 55,
       "oddsEdge": {
-        "raw": "GENT -145",
+        "raw": "GENT -150",
         "side": "home",
-        "decimalOdds": 1.69,
-        "impliedProb": 0.5918,
+        "decimalOdds": 1.67,
+        "impliedProb": 0.6,
         "modelProb": 0.4308,
-        "edgePct": -16.1,
+        "edgePct": -16.9,
         "hasValue": false
       },
       "venue": "Ghelamco Arena",
@@ -57040,7 +57051,7 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": "GENT -145",
+      "marketOdds": "GENT -150",
       "overUnderLine": 2.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1510 vs 1520) · Base liga 1.93/1.57 · Córners EB 10.1 · Tarjetas EB 4.1 · Confianza Ajustada (55/100)."
     },
@@ -64191,12 +64202,12 @@
       "confidenceTier": "Media",
       "confidenceScore": 73,
       "oddsEdge": {
-        "raw": "HOM -175",
+        "raw": "HOM -170",
         "side": "home",
-        "decimalOdds": 1.57,
-        "impliedProb": 0.6364,
+        "decimalOdds": 1.59,
+        "impliedProb": 0.6296,
         "modelProb": 0.6631,
-        "edgePct": 2.7,
+        "edgePct": 3.3,
         "hasValue": false
       },
       "venue": "Tynecastle Park",
@@ -65384,7 +65395,7 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": "HOM -175",
+      "marketOdds": "HOM -170",
       "overUnderLine": 2.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1630 vs 1414) · Base liga 1.62/1.39 · Córners EB 10.1 · Tarjetas EB 4.3 · Confianza Media (73/100)."
     },
@@ -81445,17 +81456,6 @@
           "goalAssists": 0
         },
         {
-          "id": "5338226",
-          "number": "-",
-          "position": "F",
-          "name": "Jonathan Ronald James Forte",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
           "id": "262792",
           "number": "1",
           "position": "G",
@@ -81680,7 +81680,7 @@
         {
           "id": "240589",
           "number": "5",
-          "position": "F",
+          "position": "D",
           "name": "Alfie Jones",
           "appearances": 5,
           "totalShots": 1,
@@ -82829,7 +82829,7 @@
           "id": "285048",
           "number": "14",
           "position": "M",
-          "name": "Jhon Solis",
+          "name": "Jhon Solís",
           "appearances": 19,
           "totalShots": 14,
           "shotsOnTarget": 4,
@@ -83675,6 +83675,17 @@
           "goalAssists": 0
         },
         {
+          "id": "194272",
+          "number": "47",
+          "position": "F",
+          "name": "Callum Robinson",
+          "appearances": 6,
+          "totalShots": 4,
+          "shotsOnTarget": 3,
+          "totalGoals": 2,
+          "goalAssists": 0
+        },
+        {
           "id": "359218",
           "number": "23",
           "position": "D",
@@ -83837,17 +83848,6 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "194272",
-          "number": "47",
-          "position": "G",
-          "name": "Callum Robinson",
-          "appearances": 6,
-          "totalShots": 4,
-          "shotsOnTarget": 3,
-          "totalGoals": 2,
           "goalAssists": 0
         },
         {
@@ -85309,6 +85309,17 @@
           "goalAssists": 0
         },
         {
+          "id": "152475",
+          "number": "5",
+          "position": "D",
+          "name": "Jack Stephens",
+          "appearances": 16,
+          "totalShots": 8,
+          "shotsOnTarget": 1,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
           "id": "308560",
           "number": "18",
           "position": "M",
@@ -85426,17 +85437,6 @@
           "appearances": 0,
           "totalShots": 0,
           "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "152475",
-          "number": "5",
-          "position": "G",
-          "name": "Jack Stephens",
-          "appearances": 16,
-          "totalShots": 8,
-          "shotsOnTarget": 1,
           "totalGoals": 0,
           "goalAssists": 0
         },
@@ -87108,12 +87108,12 @@
       "confidenceTier": "Ajustada",
       "confidenceScore": 52,
       "oddsEdge": {
-        "raw": "POR -105",
+        "raw": "POR -110",
         "side": "home",
-        "decimalOdds": 1.95,
-        "impliedProb": 0.5122,
+        "decimalOdds": 1.91,
+        "impliedProb": 0.5238,
         "modelProb": 0.3712,
-        "edgePct": -14.1,
+        "edgePct": -15.3,
         "hasValue": false
       },
       "venue": "Fratton Park",
@@ -87420,17 +87420,6 @@
           "number": "3",
           "position": "D",
           "name": "Connor Ogilvie",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "398002",
-          "number": "49",
-          "position": "D",
-          "name": "Michael Ani",
           "appearances": 0,
           "totalShots": 0,
           "shotsOnTarget": 0,
@@ -88356,7 +88345,7 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": "POR -105",
+      "marketOdds": "POR -110",
       "overUnderLine": 2.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1371 vs 1330) · Base liga 1.63/1.38 · Córners EB 10.1 · Tarjetas EB 4.2 · Confianza Ajustada (52/100)."
     },
@@ -90090,7 +90079,7 @@
         {
           "id": "112718",
           "number": "8",
-          "position": "D",
+          "position": "M",
           "name": "Joe Williams",
           "appearances": 16,
           "totalShots": 10,
@@ -92529,7 +92518,7 @@
         {
           "id": "286667",
           "number": "33",
-          "position": "F",
+          "position": "D",
           "name": "José Córdoba",
           "appearances": 16,
           "totalShots": 6,
@@ -95724,7 +95713,7 @@
         {
           "id": "112718",
           "number": "8",
-          "position": "D",
+          "position": "M",
           "name": "Joe Williams",
           "appearances": 16,
           "totalShots": 10,
@@ -98708,17 +98697,6 @@
           "goalAssists": 0
         },
         {
-          "id": "5338226",
-          "number": "-",
-          "position": "F",
-          "name": "Jonathan Ronald James Forte",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
           "id": "262792",
           "number": "1",
           "position": "G",
@@ -99452,7 +99430,7 @@
         {
           "id": "240589",
           "number": "5",
-          "position": "F",
+          "position": "D",
           "name": "Alfie Jones",
           "appearances": 5,
           "totalShots": 1,
@@ -101131,17 +101109,6 @@
           "goalAssists": 0
         },
         {
-          "id": "398002",
-          "number": "49",
-          "position": "D",
-          "name": "Michael Ani",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
           "id": "414522",
           "number": "43",
           "position": "D",
@@ -101941,7 +101908,7 @@
         {
           "id": "286667",
           "number": "33",
-          "position": "F",
+          "position": "D",
           "name": "José Córdoba",
           "appearances": 16,
           "totalShots": 6,
@@ -106590,7 +106557,7 @@
           "id": "285048",
           "number": "14",
           "position": "M",
-          "name": "Jhon Solis",
+          "name": "Jhon Solís",
           "appearances": 19,
           "totalShots": 14,
           "shotsOnTarget": 4,
@@ -106919,6 +106886,17 @@
           "goalAssists": 0
         },
         {
+          "id": "194272",
+          "number": "47",
+          "position": "F",
+          "name": "Callum Robinson",
+          "appearances": 6,
+          "totalShots": 4,
+          "shotsOnTarget": 3,
+          "totalGoals": 2,
+          "goalAssists": 0
+        },
+        {
           "id": "359218",
           "number": "23",
           "position": "D",
@@ -107081,17 +107059,6 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "194272",
-          "number": "47",
-          "position": "G",
-          "name": "Callum Robinson",
-          "appearances": 6,
-          "totalShots": 4,
-          "shotsOnTarget": 3,
-          "totalGoals": 2,
           "goalAssists": 0
         },
         {
@@ -107782,6 +107749,17 @@
           "goalAssists": 0
         },
         {
+          "id": "152475",
+          "number": "5",
+          "position": "D",
+          "name": "Jack Stephens",
+          "appearances": 16,
+          "totalShots": 8,
+          "shotsOnTarget": 1,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
           "id": "308560",
           "number": "18",
           "position": "M",
@@ -107899,17 +107877,6 @@
           "appearances": 0,
           "totalShots": 0,
           "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "152475",
-          "number": "5",
-          "position": "G",
-          "name": "Jack Stephens",
-          "appearances": 16,
-          "totalShots": 8,
-          "shotsOnTarget": 1,
           "totalGoals": 0,
           "goalAssists": 0
         },
@@ -110142,7 +110109,7 @@
           "id": "285048",
           "number": "14",
           "position": "M",
-          "name": "Jhon Solis",
+          "name": "Jhon Solís",
           "appearances": 19,
           "totalShots": 14,
           "shotsOnTarget": 4,
@@ -110629,17 +110596,6 @@
           "number": "3",
           "position": "D",
           "name": "Connor Ogilvie",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "398002",
-          "number": "49",
-          "position": "D",
-          "name": "Michael Ani",
           "appearances": 0,
           "totalShots": 0,
           "shotsOnTarget": 0,
@@ -111358,7 +111314,7 @@
         {
           "id": "112718",
           "number": "8",
-          "position": "D",
+          "position": "M",
           "name": "Joe Williams",
           "appearances": 16,
           "totalShots": 10,
@@ -113902,7 +113858,7 @@
         {
           "id": "240589",
           "number": "5",
-          "position": "F",
+          "position": "D",
           "name": "Alfie Jones",
           "appearances": 5,
           "totalShots": 1,
@@ -115108,7 +115064,7 @@
         {
           "id": "286667",
           "number": "33",
-          "position": "F",
+          "position": "D",
           "name": "José Córdoba",
           "appearances": 16,
           "totalShots": 6,
@@ -116235,6 +116191,17 @@
           "goalAssists": 0
         },
         {
+          "id": "152475",
+          "number": "5",
+          "position": "D",
+          "name": "Jack Stephens",
+          "appearances": 16,
+          "totalShots": 8,
+          "shotsOnTarget": 1,
+          "totalGoals": 0,
+          "goalAssists": 0
+        },
+        {
           "id": "308560",
           "number": "18",
           "position": "M",
@@ -116352,17 +116319,6 @@
           "appearances": 0,
           "totalShots": 0,
           "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "152475",
-          "number": "5",
-          "position": "G",
-          "name": "Jack Stephens",
-          "appearances": 16,
-          "totalShots": 8,
-          "shotsOnTarget": 1,
           "totalGoals": 0,
           "goalAssists": 0
         },
@@ -116545,6 +116501,17 @@
           "goalAssists": 0
         },
         {
+          "id": "194272",
+          "number": "47",
+          "position": "F",
+          "name": "Callum Robinson",
+          "appearances": 6,
+          "totalShots": 4,
+          "shotsOnTarget": 3,
+          "totalGoals": 2,
+          "goalAssists": 0
+        },
+        {
           "id": "359218",
           "number": "23",
           "position": "D",
@@ -116707,17 +116674,6 @@
           "totalShots": 0,
           "shotsOnTarget": 0,
           "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
-          "id": "194272",
-          "number": "47",
-          "position": "G",
-          "name": "Callum Robinson",
-          "appearances": 6,
-          "totalShots": 4,
-          "shotsOnTarget": 3,
-          "totalGoals": 2,
           "goalAssists": 0
         },
         {
@@ -122630,17 +122586,6 @@
           "goalAssists": 0
         },
         {
-          "id": "5338226",
-          "number": "-",
-          "position": "F",
-          "name": "Jonathan Ronald James Forte",
-          "appearances": 0,
-          "totalShots": 0,
-          "shotsOnTarget": 0,
-          "totalGoals": 0,
-          "goalAssists": 0
-        },
-        {
           "id": "262792",
           "number": "1",
           "position": "G",
@@ -126816,12 +126761,12 @@
       "confidenceTier": "Ajustada",
       "confidenceScore": 60,
       "oddsEdge": {
-        "raw": "CAT -125",
+        "raw": "CAT -130",
         "side": "home",
-        "decimalOdds": 1.8,
-        "impliedProb": 0.5556,
+        "decimalOdds": 1.77,
+        "impliedProb": 0.5652,
         "modelProb": 0.4891,
-        "edgePct": -6.6,
+        "edgePct": -7.6,
         "hasValue": false
       },
       "venue": "Stadio Nicola Ceravolo",
@@ -128031,7 +127976,7 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": "CAT -125",
+      "marketOdds": "CAT -130",
       "overUnderLine": 2.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1527 vs 1437) · Base liga 1.64/1.20 · Córners EB 10.1 · Tarjetas EB 4.1 · Confianza Ajustada (60/100)."
     },
@@ -128063,12 +128008,12 @@
       "confidenceTier": "Ajustada",
       "confidenceScore": 59,
       "oddsEdge": {
-        "raw": "CRE +105",
+        "raw": "CRE +100",
         "side": "home",
-        "decimalOdds": 2.05,
-        "impliedProb": 0.4878,
+        "decimalOdds": 2.0,
+        "impliedProb": 0.5,
         "modelProb": 0.4714,
-        "edgePct": -1.6,
+        "edgePct": -2.9,
         "hasValue": false
       },
       "venue": "Stadio Giovanni Zini",
@@ -129256,7 +129201,7 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": "CRE +105",
+      "marketOdds": "CRE +100",
       "overUnderLine": 2.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1437 vs 1462) · Base liga 1.64/1.20 · Córners EB 10.1 · Tarjetas EB 4.1 · Confianza Ajustada (59/100)."
     },
@@ -129288,12 +129233,12 @@
       "confidenceTier": "Media",
       "confidenceScore": 64,
       "oddsEdge": {
-        "raw": "MAN -205",
+        "raw": "MAN -195",
         "side": "home",
-        "decimalOdds": 1.49,
-        "impliedProb": 0.6721,
+        "decimalOdds": 1.51,
+        "impliedProb": 0.661,
         "modelProb": 0.5432,
-        "edgePct": -12.9,
+        "edgePct": -11.8,
         "hasValue": false
       },
       "venue": "Stadio Danilo Martelli",
@@ -130481,7 +130426,7 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": "MAN -205",
+      "marketOdds": "MAN -195",
       "overUnderLine": 2.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1488 vs 1439) · Base liga 1.64/1.20 · Córners EB 10.1 · Tarjetas EB 4.0 · Confianza Media (64/100)."
     },
@@ -130513,12 +130458,12 @@
       "confidenceTier": "Ajustada",
       "confidenceScore": 57,
       "oddsEdge": {
-        "raw": "CAR +175",
+        "raw": "CAR +165",
         "side": "away",
-        "decimalOdds": 2.75,
-        "impliedProb": 0.3636,
+        "decimalOdds": 2.65,
+        "impliedProb": 0.3774,
         "modelProb": 0.2903,
-        "edgePct": -7.3,
+        "edgePct": -8.7,
         "hasValue": false
       },
       "venue": "Stadio Druso",
@@ -131695,7 +131640,7 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": "CAR +175",
+      "marketOdds": "CAR +165",
       "overUnderLine": 2.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1486 vs 1500) · Base liga 1.64/1.20 · Córners EB 10.1 · Tarjetas EB 4.2 · Confianza Ajustada (57/100)."
     },
@@ -139598,7 +139543,7 @@
         {
           "id": "269237",
           "number": "21",
-          "position": "D",
+          "position": "F",
           "name": "Bakary Diawara",
           "appearances": 10,
           "totalShots": 5,
@@ -140326,7 +140271,7 @@
         {
           "id": "73342",
           "number": "11",
-          "position": "D",
+          "position": "F",
           "name": "Mamadou Camara",
           "appearances": 12,
           "totalShots": 22,
@@ -141044,6 +140989,23 @@
       "topShooters": {
         "home": [
           {
+            "name": "Mamadou Camara",
+            "team": "Montpellier",
+            "position": "F",
+            "number": "11",
+            "starter": false,
+            "appearances": 12,
+            "totalShots": 22,
+            "shotsOnTarget": 14,
+            "goals": 4,
+            "shotsPerGame": 1.83,
+            "sotPerGame": 1.17,
+            "prob1PlusSot": 0.668,
+            "prob2PlusShots": 0.523,
+            "shotScore": 7.2,
+            "propLabel": "1+ al Arco (67%)"
+          },
+          {
             "name": "Nicolas Pays",
             "team": "Montpellier",
             "position": "F",
@@ -141059,23 +141021,6 @@
             "prob2PlusShots": 0.541,
             "shotScore": 6.38,
             "propLabel": "1+ al Arco (53%)"
-          },
-          {
-            "name": "Mamadou Camara",
-            "team": "Montpellier",
-            "position": "D",
-            "number": "11",
-            "starter": false,
-            "appearances": 12,
-            "totalShots": 22,
-            "shotsOnTarget": 14,
-            "goals": 4,
-            "shotsPerGame": 1.83,
-            "sotPerGame": 1.17,
-            "prob1PlusSot": 0.668,
-            "prob2PlusShots": 0.523,
-            "shotScore": 5.8,
-            "propLabel": "1+ al Arco (67%)"
           },
           {
             "name": "Nordan Mukiele",
@@ -141438,10 +141383,10 @@
         {
           "code": "SH_H_1SOT",
           "category": "Jugador",
-          "label": "Nicolas Pays (Montpellier): 1+ al Arco",
-          "shortLabel": "Pays 1+ Arco",
-          "prob": 0.534,
-          "odds": 1.87
+          "label": "Mamadou Camara (Montpellier): 1+ al Arco",
+          "shortLabel": "Camara 1+ Arco",
+          "prob": 0.668,
+          "odds": 1.5
         },
         {
           "code": "SH_A_1SOT",
@@ -141452,7 +141397,7 @@
           "odds": 1.66
         }
       ],
-      "topShooter": "Nicolas Pays (Montpellier, 1.86 rem/pj · 53% prob. 1+ arco) / Teddy Averlant (Guingamp, 1.67 rem/pj · 60% prob. 1+ arco)",
+      "topShooter": "Mamadou Camara (Montpellier, 1.83 rem/pj · 67% prob. 1+ arco) / Teddy Averlant (Guingamp, 1.67 rem/pj · 60% prob. 1+ arco)",
       "likelyScore": "1-1",
       "expectedScore": "1-1",
       "markets": {
@@ -142641,7 +142586,15 @@
       },
       "confidenceTier": "Media",
       "confidenceScore": 64,
-      "oddsEdge": null,
+      "oddsEdge": {
+        "raw": "CAR +110",
+        "side": "home",
+        "decimalOdds": 2.1,
+        "impliedProb": 0.4762,
+        "modelProb": 0.5046,
+        "edgePct": 2.8,
+        "hasValue": false
+      },
       "venue": "Estadio José Rafael \"Fello\" Meza Ivankovich",
       "home": "Cartaginés",
       "away": "Alajuelense",
@@ -143899,8 +143852,8 @@
         "model": "dixon-coles-elo-sgd-v7.5",
         "rho": -0.06
       },
-      "marketOdds": null,
-      "overUnderLine": null,
+      "marketOdds": "CAR +110",
+      "overUnderLine": 1.5,
       "analysis": "Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo 1567 vs 1490) · Base liga 1.49/1.05 · Córners EB 10.1 · Tarjetas EB 4.1 · Confianza Media (64/100)."
     },
     {
@@ -146246,7 +146199,7 @@
         {
           "id": "361416",
           "number": "-",
-          "position": "F",
+          "position": "M",
           "name": "Thiago González",
           "appearances": 0,
           "totalShots": 0,
@@ -157486,7 +157439,7 @@
         {
           "id": "316526",
           "number": "19",
-          "position": "G",
+          "position": "M",
           "name": "Pedro Bravo",
           "starter": false,
           "inMatchSquad": true,
