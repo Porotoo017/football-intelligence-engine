@@ -1,6 +1,6 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 25/12/2026 16:41 ART
+- **Última ejecución:** 25/12/2026 20:50 ART
 - **En vivo ahora:** 0 | **Próximos:** 121 | **Recién finalizados:** 86
 - **Equipos en BD histórica (`quant_master.db`):** 1217
 - **Partidos reales acumulados:** 1000 (+0 nuevos en esta ejecución)
