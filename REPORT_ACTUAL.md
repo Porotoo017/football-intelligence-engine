@@ -1,7 +1,7 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 25/12/2026 20:50 ART
-- **En vivo ahora:** 0 | **Próximos:** 121 | **Recién finalizados:** 86
+- **Última ejecución:** 26/12/2026 02:33 ART
+- **En vivo ahora:** 0 | **Próximos:** 152 | **Recién finalizados:** 81
 - **Equipos en BD histórica (`quant_master.db`):** 1217
 - **Partidos reales acumulados:** 1000 (+0 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2848
@@ -16,6 +16,7 @@
 | Liga Portugal (Primeira Liga) | 29/12/2026 15:45 ART | Casa Pia (0) vs (0) FC Famalicao | Próximo | Doble Oportunidad: Empate o FC Famalicao (X2) | 66% | João Rêgo (Casa Pia, 1.92 rem/pj · 34% prob. 1+ arco) / Georgios Koutsias (FC Famalicao, 1.4 rem/pj · 65% prob. 1+ arco) |
 | Liga Portugal (Primeira Liga) | 29/12/2026 17:45 ART | Benfica (0) vs (0) Sporting CP | Próximo | Doble Oportunidad: Benfica o Empate (1X) | 68% | Vangelis Pavlidis (Benfica, 3.47 rem/pj · 88% prob. 1+ arco) / Luis Suárez (Sporting, 3.0 rem/pj · 70% prob. 1+ arco) |
 | Liga Portugal (Primeira Liga) | 30/12/2026 17:15 ART | Estoril (0) vs (0) Alverca | Próximo | Doble Oportunidad: Estoril o Empate (1X) | 71% | Yanis Begraoui (Estoril, 2.73 rem/pj · 68% prob. 1+ arco) / Dawda Camara (Alverca, 2.0 rem/pj · 62% prob. 1+ arco) |
+| Liga Portugal (Primeira Liga) | 02/01/2027 17:30 ART | Sporting CP (0) vs (0) Santa Clara | Próximo | Doble Oportunidad: Sporting CP o Empate (1X) | 87% | Luis Suárez (Sporting, 3.0 rem/pj · 70% prob. 1+ arco) / Gonçalo Paciência (Santa Clara, 2.38 rem/pj · 48% prob. 1+ arco) |
 | Premier League (Inglaterra) | 26/12/2026 09:30 ART | Aston Villa (0) vs (0) Leeds United | Próximo | Doble Oportunidad: Aston Villa o Empate (1X) | 82% | Nicolas Jackson (Aston Villa, 2.6 rem/pj · 70% prob. 1+ arco) / Dominic Calvert-Lewin (Leeds, 2.38 rem/pj · 60% prob. 1+ arco) |
 | Premier League (Inglaterra) | 26/12/2026 12:00 ART | Everton (0) vs (0) Sunderland | Próximo | Doble Oportunidad: Everton o Empate (1X) | 76% | Thierno Barry (Everton, 2.94 rem/pj · 73% prob. 1+ arco) / Brian Brobbey (Sunderland, 1.89 rem/pj · 42% prob. 1+ arco) |
 | Premier League (Inglaterra) | 26/12/2026 12:00 ART | Fulham (0) vs (0) Brighton & Hove Albion | Próximo | Doble Oportunidad: Empate o Brighton & Hove Albion (X2) | 74% | Josh King (Fulham, 1.86 rem/pj · 46% prob. 1+ arco) / Diego Gómez (Brighton, 2.94 rem/pj · 68% prob. 1+ arco) |
@@ -37,9 +38,8 @@
 | Premier League (Inglaterra) | 30/12/2026 17:15 ART | Aston Villa (0) vs (0) Liverpool | Próximo | Doble Oportunidad: Aston Villa o Empate (1X) | 78% | Nicolas Jackson (Aston Villa, 2.6 rem/pj · 70% prob. 1+ arco) / Alexander Isak (Liverpool, 2.8 rem/pj · 58% prob. 1+ arco) |
 | Premier League (Inglaterra) | 30/12/2026 17:15 ART | Ipswich Town (0) vs (0) Chelsea | Próximo | Doble Oportunidad: Empate o Chelsea (X2) | 86% | Julio Enciso (Ipswich, 2.94 rem/pj · 45% prob. 1+ arco) / Morgan Rogers (Chelsea, 2.56 rem/pj · 73% prob. 1+ arco) |
 | Premier League (Inglaterra) | 01/01/2027 17:00 ART | Leeds United (0) vs (0) Everton | Próximo | Doble Oportunidad: Leeds United o Empate (1X) | 72% | Dominic Calvert-Lewin (Leeds, 2.38 rem/pj · 77% prob. 1+ arco) / Thierno Barry (Everton, 2.94 rem/pj · 60% prob. 1+ arco) |
-| Ligue 1 (Francia) | 02/01/2027 13:00 ART | Brest (0) vs (0) Marseille | Próximo | Doble Oportunidad: Empate o Marseille (X2) | 79% | Ludovic Ajorque (Brest, 3.0 rem/pj · 62% prob. 1+ arco) / Amine Gouiri (Marseille, 2.57 rem/pj · 82% prob. 1+ arco) |
-| Ligue 1 (Francia) | 02/01/2027 17:00 ART | AS Monaco (0) vs (0) Nice | Próximo | Doble Oportunidad: AS Monaco o Empate (1X) | 82% | Paris Brunner (Monaco, 2.33 rem/pj · 67% prob. 1+ arco) / Elye Wahi (Nice, 2.46 rem/pj · 66% prob. 1+ arco) |
-| Ligue 1 (Francia) | 02/01/2027 17:00 ART | Lorient (0) vs (0) AJ Auxerre | Próximo | Doble Oportunidad: Lorient o Empate (1X) | 80% | Mamadou Koné (Lorient, 1.85 rem/pj · 60% prob. 1+ arco) / Cameron Archer (Auxerre, 2.08 rem/pj · 50% prob. 1+ arco) |
-| Ligue 1 (Francia) | 02/01/2027 17:00 ART | Toulouse (0) vs (0) Angers | Próximo | Doble Oportunidad: Toulouse o Empate (1X) | 80% | Casper Tengstedt (Toulouse, 3.17 rem/pj · 73% prob. 1+ arco) / Amine El Ouazzani (Angers, 1.75 rem/pj · 46% prob. 1+ arco) |
-| Ligue 1 (Francia) | 02/01/2027 17:00 ART | Troyes (0) vs (0) Stade Rennais | Próximo | Doble Oportunidad: Empate o Stade Rennais (X2) | 63% | Renaud Ripart (Troyes, 1.77 rem/pj · 52% prob. 1+ arco) / Esteban Lepaul (Rennes, 4.09 rem/pj · 91% prob. 1+ arco) |
-| FA Cup (Inglaterra) | 08/01/2027 16:30 ART | Leicester City (0) vs (0) Wigan Athletic | Próximo | Doble Oportunidad: Empate o Wigan Athletic (X2) | 66% | Emil Riis Jakobsen (Leicester, 2.5 rem/pj · 67% prob. 1+ arco) / Bradley Burrowes (Wigan, 2.0 rem/pj · 8% prob. 1+ arco) |
+| Premier League (Inglaterra) | 02/01/2027 09:30 ART | Brighton & Hove Albion (0) vs (0) Manchester United | Próximo | Doble Oportunidad: Brighton & Hove Albion o Empate (1X) | 79% | Diego Gómez (Brighton, 2.94 rem/pj · 68% prob. 1+ arco) / Bruno Fernandes (Man Utd, 3.67 rem/pj · 58% prob. 1+ arco) |
+| Premier League (Inglaterra) | 02/01/2027 12:00 ART | Arsenal (0) vs (0) Ipswich Town | Próximo | Doble Oportunidad: Arsenal o Empate (1X) | 94% | Bukayo Saka (Arsenal, 2.43 rem/pj · 78% prob. 1+ arco) / Julio Enciso (Ipswich, 2.94 rem/pj · 45% prob. 1+ arco) |
+| Premier League (Inglaterra) | 02/01/2027 12:00 ART | Brentford (0) vs (0) Crystal Palace | Próximo | Doble Oportunidad: Brentford o Empate (1X) | 76% | Igor Thiago (Brentford, 2.15 rem/pj · 48% prob. 1+ arco) / Jean-Philippe Mateta (C Palace, 2.12 rem/pj · 59% prob. 1+ arco) |
+| Premier League (Inglaterra) | 02/01/2027 12:00 ART | Liverpool (0) vs (0) Coventry City | Próximo | Doble Oportunidad: Liverpool o Empate (1X) | 90% | Alexander Isak (Liverpool, 2.8 rem/pj · 77% prob. 1+ arco) / Brandon Thomas-Asante (Coventry, 1.75 rem/pj · 42% prob. 1+ arco) |
+| Premier League (Inglaterra) | 02/01/2027 12:00 ART | Nottingham Forest (0) vs (0) Fulham | Próximo | Doble Oportunidad: Nottingham Forest o Empate (1X) | 81% | Liam Delap (Nottm Forest, 2.71 rem/pj · 50% prob. 1+ arco) / Josh King (Fulham, 1.86 rem/pj · 46% prob. 1+ arco) |
