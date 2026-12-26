@@ -1,13 +1,17 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 26/12/2026 02:33 ART
-- **En vivo ahora:** 0 | **Próximos:** 152 | **Recién finalizados:** 81
+- **Última ejecución:** 26/12/2026 09:48 ART
+- **En vivo ahora:** 4 | **Próximos:** 148 | **Recién finalizados:** 81
 - **Equipos en BD histórica (`quant_master.db`):** 1217
 - **Partidos reales acumulados:** 1000 (+0 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2848
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
+| Premier League (Inglaterra) | 26/12/2026 09:30 ART | Aston Villa (1) vs (0) Leeds United | 17' | Doble Oportunidad: Aston Villa o Empate (1X) | 82% | Nicolas Jackson (Aston Villa, 2.6 rem/pj · 70% prob. 1+ arco) / Dominic Calvert-Lewin (Leeds, 2.38 rem/pj · 60% prob. 1+ arco) |
+| Liga Bélgica (Pro League) | 26/12/2026 09:30 ART | Club Brugge (0) vs (0) Royal Charleroi SC | 16' | Doble Oportunidad: Club Brugge o Empate (1X) | 77% | Nicolo Tresoldi (Club Brugge, 3.27 rem/pj · 80% prob. 1+ arco) / Aurelien Scheidler (Royal Charleroi, 3.0 rem/pj · 66% prob. 1+ arco) |
+| Championship (Inglaterra) | 26/12/2026 09:30 ART | Bolton Wanderers (0) vs (0) Burnley | 18' | Doble Oportunidad: Bolton Wanderers o Empate (1X) | 87% | Ruben Rodrigues (Bolton, 1.84 rem/pj · 67% prob. 1+ arco) / Largie Ramazani (Burnley, 3.16 rem/pj · 54% prob. 1+ arco) |
+| Championship (Inglaterra) | 26/12/2026 09:30 ART | Sheffield United (0) vs (0) Middlesbrough | 18' | Doble Oportunidad: Empate o Middlesbrough (X2) | 82% | Sydie Peck (Sheffield Utd, 1.81 rem/pj · 47% prob. 1+ arco) / Amario Cozier-Duberry (Boro, 3.41 rem/pj · 70% prob. 1+ arco) |
 | AFC Champions League Elite | 27/12/2026 13:00 ART | Al Nassr (0) vs (0) Al Wasl | Próximo | Doble Oportunidad: Al Nassr o Empate (1X) | 71% | Cristiano Ronaldo (Al Nassr, 4.0 rem/pj · 46% prob. 1+ arco) / Serginho (Al Wasl, 3.17 rem/pj · 57% prob. 1+ arco) |
 | Liga Portugal (Primeira Liga) | 27/12/2026 12:30 ART | Santa Clara (0) vs (0) Estrela | Próximo | Doble Oportunidad: Santa Clara o Empate (1X) | 65% | Gonçalo Paciência (Santa Clara, 2.38 rem/pj · 61% prob. 1+ arco) / Leandro Antonetti (Estrela, 2.4 rem/pj · 56% prob. 1+ arco) |
 | Liga Portugal (Primeira Liga) | 28/12/2026 15:00 ART | Maritimo (0) vs (0) Braga | Próximo | Doble Oportunidad: Empate o Braga (X2) | 74% | Martín Tejón (Maritimo, 2.79 rem/pj · 46% prob. 1+ arco) / Pau Víctor (Braga, 2.07 rem/pj · 70% prob. 1+ arco) |
@@ -17,7 +21,6 @@
 | Liga Portugal (Primeira Liga) | 29/12/2026 17:45 ART | Benfica (0) vs (0) Sporting CP | Próximo | Doble Oportunidad: Benfica o Empate (1X) | 68% | Vangelis Pavlidis (Benfica, 3.47 rem/pj · 88% prob. 1+ arco) / Luis Suárez (Sporting, 3.0 rem/pj · 70% prob. 1+ arco) |
 | Liga Portugal (Primeira Liga) | 30/12/2026 17:15 ART | Estoril (0) vs (0) Alverca | Próximo | Doble Oportunidad: Estoril o Empate (1X) | 71% | Yanis Begraoui (Estoril, 2.73 rem/pj · 68% prob. 1+ arco) / Dawda Camara (Alverca, 2.0 rem/pj · 62% prob. 1+ arco) |
 | Liga Portugal (Primeira Liga) | 02/01/2027 17:30 ART | Sporting CP (0) vs (0) Santa Clara | Próximo | Doble Oportunidad: Sporting CP o Empate (1X) | 87% | Luis Suárez (Sporting, 3.0 rem/pj · 70% prob. 1+ arco) / Gonçalo Paciência (Santa Clara, 2.38 rem/pj · 48% prob. 1+ arco) |
-| Premier League (Inglaterra) | 26/12/2026 09:30 ART | Aston Villa (0) vs (0) Leeds United | Próximo | Doble Oportunidad: Aston Villa o Empate (1X) | 82% | Nicolas Jackson (Aston Villa, 2.6 rem/pj · 70% prob. 1+ arco) / Dominic Calvert-Lewin (Leeds, 2.38 rem/pj · 60% prob. 1+ arco) |
 | Premier League (Inglaterra) | 26/12/2026 12:00 ART | Everton (0) vs (0) Sunderland | Próximo | Doble Oportunidad: Everton o Empate (1X) | 76% | Thierno Barry (Everton, 2.94 rem/pj · 73% prob. 1+ arco) / Brian Brobbey (Sunderland, 1.89 rem/pj · 42% prob. 1+ arco) |
 | Premier League (Inglaterra) | 26/12/2026 12:00 ART | Fulham (0) vs (0) Brighton & Hove Albion | Próximo | Doble Oportunidad: Empate o Brighton & Hove Albion (X2) | 74% | Josh King (Fulham, 1.86 rem/pj · 46% prob. 1+ arco) / Diego Gómez (Brighton, 2.94 rem/pj · 68% prob. 1+ arco) |
 | Premier League (Inglaterra) | 26/12/2026 12:00 ART | Ipswich Town (0) vs (0) Brentford | Próximo | Doble Oportunidad: Empate o Brentford (X2) | 85% | Julio Enciso (Ipswich, 2.94 rem/pj · 45% prob. 1+ arco) / Igor Thiago (Brentford, 2.15 rem/pj · 48% prob. 1+ arco) |
@@ -40,6 +43,3 @@
 | Premier League (Inglaterra) | 01/01/2027 17:00 ART | Leeds United (0) vs (0) Everton | Próximo | Doble Oportunidad: Leeds United o Empate (1X) | 72% | Dominic Calvert-Lewin (Leeds, 2.38 rem/pj · 77% prob. 1+ arco) / Thierno Barry (Everton, 2.94 rem/pj · 60% prob. 1+ arco) |
 | Premier League (Inglaterra) | 02/01/2027 09:30 ART | Brighton & Hove Albion (0) vs (0) Manchester United | Próximo | Doble Oportunidad: Brighton & Hove Albion o Empate (1X) | 79% | Diego Gómez (Brighton, 2.94 rem/pj · 68% prob. 1+ arco) / Bruno Fernandes (Man Utd, 3.67 rem/pj · 58% prob. 1+ arco) |
 | Premier League (Inglaterra) | 02/01/2027 12:00 ART | Arsenal (0) vs (0) Ipswich Town | Próximo | Doble Oportunidad: Arsenal o Empate (1X) | 94% | Bukayo Saka (Arsenal, 2.43 rem/pj · 78% prob. 1+ arco) / Julio Enciso (Ipswich, 2.94 rem/pj · 45% prob. 1+ arco) |
-| Premier League (Inglaterra) | 02/01/2027 12:00 ART | Brentford (0) vs (0) Crystal Palace | Próximo | Doble Oportunidad: Brentford o Empate (1X) | 76% | Igor Thiago (Brentford, 2.15 rem/pj · 48% prob. 1+ arco) / Jean-Philippe Mateta (C Palace, 2.12 rem/pj · 59% prob. 1+ arco) |
-| Premier League (Inglaterra) | 02/01/2027 12:00 ART | Liverpool (0) vs (0) Coventry City | Próximo | Doble Oportunidad: Liverpool o Empate (1X) | 90% | Alexander Isak (Liverpool, 2.8 rem/pj · 77% prob. 1+ arco) / Brandon Thomas-Asante (Coventry, 1.75 rem/pj · 42% prob. 1+ arco) |
-| Premier League (Inglaterra) | 02/01/2027 12:00 ART | Nottingham Forest (0) vs (0) Fulham | Próximo | Doble Oportunidad: Nottingham Forest o Empate (1X) | 81% | Liam Delap (Nottm Forest, 2.71 rem/pj · 50% prob. 1+ arco) / Josh King (Fulham, 1.86 rem/pj · 46% prob. 1+ arco) |
