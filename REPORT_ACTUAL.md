@@ -1,16 +1,16 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 27/12/2026 09:59 ART
-- **En vivo ahora:** 3 | **Próximos:** 178 | **Recién finalizados:** 85
-- **Equipos en BD histórica (`quant_master.db`):** 1217
-- **Partidos reales acumulados:** 1030 (+0 nuevos en esta ejecución)
+- **Última ejecución:** 27/12/2026 15:47 ART
+- **En vivo ahora:** 3 | **Próximos:** 163 | **Recién finalizados:** 99
+- **Equipos en BD histórica (`quant_master.db`):** 1219
+- **Partidos reales acumulados:** 1045 (+15 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2864
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
-| Liga Bélgica (Pro League) | 27/12/2026 09:30 ART | Anderlecht (1) vs (1) Sint-Truidense | 27' | Doble Oportunidad: Anderlecht o Empate (1X) | 69% | Mihajlo Cvetkovic (Anderlecht, 2.29 rem/pj · 60% prob. 1+ arco) / Ilias Sebaoui (Sint-Truidense, 3.53 rem/pj · 61% prob. 1+ arco) |
-| Premiership (Escocia) | 27/12/2026 09:00 ART | Heart of Midlothian (0) vs (0) Hibernian | Entretiempo | Doble Oportunidad: Heart of Midlothian o Empate (1X) | 86% | Cláudio Braga (Hearts, 3.89 rem/pj · 82% prob. 1+ arco) / Callum Wright (Hibernian, 1.57 rem/pj · 46% prob. 1+ arco) |
-| Serie B (Italia) | 27/12/2026 08:30 ART | Modena (0) vs (1) Palermo | 69' | Doble Oportunidad: Modena o Empate (1X) | 70% | Giuseppe Ambrosino (Modena, 3.72 rem/pj · 70% prob. 1+ arco) / Dennis Johnsen (Palermo, 3.33 rem/pj · 65% prob. 1+ arco) |
+| Liga Bélgica (Pro League) | 27/12/2026 14:30 ART | KAA Gent (1) vs (0) Antwerp | 57' | Doble Oportunidad: KAA Gent o Empate (1X) | 68% | Josué Yamir Vergara Ortega (KAA Gent, 2.85 rem/pj · 74% prob. 1+ arco) / Thibo Somers (Antwerp, 1.11 rem/pj · 52% prob. 1+ arco) |
+| Liga Bélgica (Pro League) | 27/12/2026 15:15 ART | KV Mechelen (0) vs (0) Zulte-Waregem | 31' | Doble Oportunidad: Empate o Zulte-Waregem (X2) | 74% | Simion Michez (KV Mechelen, 1.82 rem/pj · 59% prob. 1+ arco) / Tobias Hedl (Zulte-Waregem, 2.0 rem/pj · 78% prob. 1+ arco) |
+| Serie B (Italia) | 27/12/2026 15:30 ART | Sampdoria (0) vs (0) Hellas Verona | 15' | Doble Oportunidad: Sampdoria o Empate (1X) | 73% | Gennaro Tutino (Sampdoria, 1.83 rem/pj · 46% prob. 1+ arco) / Daniel Mosquera (Verona, 3.71 rem/pj · 70% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Aldosivi (0) vs (0) Almirante Brown | Próximo | Doble Oportunidad: Aldosivi o Empate (1X) | 64% | Andrés Vombergar (Aldosivi, 2.58 rem/pj · 60% prob. 1+ arco) / Ramón Gonzalez (Alte Brown, F · 9% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Argentinos Juniors (0) vs (0) Sportivo Italiano | Próximo | Doble Oportunidad: Argentinos Juniors o Empate (1X) | 69% | Matías Giménez (Argentinos , F · 9% prob. 1+ arco) / Francisco Molina (Italiano, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Atlético Tucumán (0) vs (0) Ciudad de Bolívar | Próximo | Doble Oportunidad: Empate o Ciudad de Bolívar (X2) | 67% | Pedro Canelo (Atl Tucumán, F · 8% prob. 1+ arco) / Elías Romero (Ciudad Bolívar, F · 9% prob. 1+ arco) |
