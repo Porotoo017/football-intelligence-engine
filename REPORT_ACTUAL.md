@@ -1,13 +1,16 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 27/12/2026 02:24 ART
-- **En vivo ahora:** 0 | **Próximos:** 181 | **Recién finalizados:** 85
+- **Última ejecución:** 27/12/2026 09:59 ART
+- **En vivo ahora:** 3 | **Próximos:** 178 | **Recién finalizados:** 85
 - **Equipos en BD histórica (`quant_master.db`):** 1217
 - **Partidos reales acumulados:** 1030 (+0 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2864
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
+| Liga Bélgica (Pro League) | 27/12/2026 09:30 ART | Anderlecht (1) vs (1) Sint-Truidense | 27' | Doble Oportunidad: Anderlecht o Empate (1X) | 69% | Mihajlo Cvetkovic (Anderlecht, 2.29 rem/pj · 60% prob. 1+ arco) / Ilias Sebaoui (Sint-Truidense, 3.53 rem/pj · 61% prob. 1+ arco) |
+| Premiership (Escocia) | 27/12/2026 09:00 ART | Heart of Midlothian (0) vs (0) Hibernian | Entretiempo | Doble Oportunidad: Heart of Midlothian o Empate (1X) | 86% | Cláudio Braga (Hearts, 3.89 rem/pj · 82% prob. 1+ arco) / Callum Wright (Hibernian, 1.57 rem/pj · 46% prob. 1+ arco) |
+| Serie B (Italia) | 27/12/2026 08:30 ART | Modena (0) vs (1) Palermo | 69' | Doble Oportunidad: Modena o Empate (1X) | 70% | Giuseppe Ambrosino (Modena, 3.72 rem/pj · 70% prob. 1+ arco) / Dennis Johnsen (Palermo, 3.33 rem/pj · 65% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Aldosivi (0) vs (0) Almirante Brown | Próximo | Doble Oportunidad: Aldosivi o Empate (1X) | 64% | Andrés Vombergar (Aldosivi, 2.58 rem/pj · 60% prob. 1+ arco) / Ramón Gonzalez (Alte Brown, F · 9% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Argentinos Juniors (0) vs (0) Sportivo Italiano | Próximo | Doble Oportunidad: Argentinos Juniors o Empate (1X) | 69% | Matías Giménez (Argentinos , F · 9% prob. 1+ arco) / Francisco Molina (Italiano, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Atlético Tucumán (0) vs (0) Ciudad de Bolívar | Próximo | Doble Oportunidad: Empate o Ciudad de Bolívar (X2) | 67% | Pedro Canelo (Atl Tucumán, F · 8% prob. 1+ arco) / Elías Romero (Ciudad Bolívar, F · 9% prob. 1+ arco) |
@@ -40,6 +43,3 @@
 | Copa Argentina | 20/01/2027 17:00 ART | Tigre (0) vs (0) Alvarado (Mar del Plata) | Próximo | Doble Oportunidad: Tigre o Empate (1X) | 69% | Alfio Oviedo (Tigre, F · 9% prob. 1+ arco) / Derlis Ortiz (Alvarado, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Unión (Santa Fe) (0) vs (0) Temperley | Próximo | Doble Oportunidad: Unión (Santa Fe) o Empate (1X) | 68% | Marcelo Estigarribia (Unión (SF), F · 9% prob. 1+ arco) / Santiago Giordana (Temperley, 3.22 rem/pj · 57% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Vélez Sarsfield (0) vs (0) San Martín de Formosa | Próximo | Doble Oportunidad: Vélez Sarsfield o Empate (1X) | 75% | Ronaldo Martínez (Vélez , F · 10% prob. 1+ arco) / Mauro Siergiejuk (SM Formosa, F · 8% prob. 1+ arco) |
-| AFC Champions League Elite | 27/12/2026 13:00 ART | Al Nassr (0) vs (0) Al Wasl | Próximo | Doble Oportunidad: Al Nassr o Empate (1X) | 71% | Cristiano Ronaldo (Al Nassr, 4.0 rem/pj · 46% prob. 1+ arco) / Serginho (Al Wasl, 3.17 rem/pj · 57% prob. 1+ arco) |
-| Liga Portugal (Primeira Liga) | 27/12/2026 12:30 ART | Santa Clara (0) vs (0) Estrela | Próximo | Doble Oportunidad: Santa Clara o Empate (1X) | 65% | Gonçalo Paciência (Santa Clara, 2.38 rem/pj · 61% prob. 1+ arco) / Leandro Antonetti (Estrela, 2.4 rem/pj · 56% prob. 1+ arco) |
-| Liga Portugal (Primeira Liga) | 28/12/2026 15:00 ART | Maritimo (0) vs (0) Braga | Próximo | Doble Oportunidad: Empate o Braga (X2) | 74% | Martín Tejón (Maritimo, 2.79 rem/pj · 45% prob. 1+ arco) / Pau Víctor (Braga, 2.07 rem/pj · 70% prob. 1+ arco) |
