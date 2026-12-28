@@ -1,9 +1,9 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 27/12/2026 20:39 ART
-- **En vivo ahora:** 0 | **Próximos:** 162 | **Recién finalizados:** 84
+- **Última ejecución:** 28/12/2026 02:53 ART
+- **En vivo ahora:** 0 | **Próximos:** 169 | **Recién finalizados:** 84
 - **Equipos en BD histórica (`quant_master.db`):** 1219
-- **Partidos reales acumulados:** 1049 (+4 nuevos en esta ejecución)
+- **Partidos reales acumulados:** 1049 (+0 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2864
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
@@ -14,12 +14,12 @@
 | Copa Argentina | 20/01/2027 17:00 ART | Banfield (0) vs (0) Talleres de Remedios | Próximo | Doble Oportunidad: Empate o Talleres de Remedios (X2) | 69% | Adrián Balboa (Banfield, F · 8% prob. 1+ arco) / Federico Martínez (Talleres RE, F · 9% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Barracas Central (0) vs (0) Atlanta | Próximo | Doble Oportunidad: Barracas Central o Empate (1X) | 76% | Lucas Gamba (Barracas, F · 10% prob. 1+ arco) / Alejandro Quintana (Atlanta, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Belgrano (Córdoba) (0) vs (0) Sacachispas | Próximo | Doble Oportunidad: Belgrano (Córdoba) o Empate (1X) | 68% | Lucas Passerini (Belgrano , F · 9% prob. 1+ arco) / Adrián Martínez (Sacachispas, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Boca Juniors (0) vs (0) Sportivo Atenas | Próximo | Doble Oportunidad: Boca Juniors o Empate (1X) | 83% | Sebastián Villa (Boca , F · 12% prob. 1+ arco) / Franco Perez (Atenas, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Central Córdoba (Santiago del Estero) (0) vs (0) Camioneros | Próximo | Doble Oportunidad: Central Córdoba (Santiago del Estero) o Empate (1X) | 66% | Agustín Romero (C. Córdoba (SE), F · 9% prob. 1+ arco) / Rodrigo Acosta (Camioneros, F · 8% prob. 1+ arco) |
+| Copa Argentina | 20/01/2027 17:00 ART | Boca Juniors (0) vs (0) Sportivo Atenas | Próximo | Doble Oportunidad: Boca Juniors o Empate (1X) | 83% | Sebastián Villa (Boca , F · 12% prob. 1+ arco) / Alan Fernandez (Atenas, F · 8% prob. 1+ arco) |
+| Copa Argentina | 20/01/2027 17:00 ART | Central Córdoba (Santiago del Estero) (0) vs (0) Camioneros | Próximo | Doble Oportunidad: Central Córdoba (Santiago del Estero) o Empate (1X) | 66% | Agustín Romero (C. Córdoba (SE), F · 9% prob. 1+ arco) / Sergio Diaz (Camioneros, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Defensa y Justicia (0) vs (0) Colón (Santa Fe) | Próximo | Doble Oportunidad: Defensa y Justicia o Empate (1X) | 71% | Leandro Miguel Fernandez (Def. y Jus., F · 9% prob. 1+ arco) / Ramón Ábila (Colón SF, 1.12 rem/pj · 38% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Deportivo Madryn (0) vs (0) Gimnasia y Tiro (Salta) | Próximo | Doble Oportunidad: Deportivo Madryn o Empate (1X) | 75% | Luis Silba (Dep. Madryn, F · 11% prob. 1+ arco) / Leandro Contin (G y T (Salta), F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Deportivo Riestra (0) vs (0) Gimnasia y Esgrima (Jujuy) | Próximo | Doble Oportunidad: Deportivo Riestra o Empate (1X) | 73% | Alexander Díaz (Riestra, F · 9% prob. 1+ arco) / Mauricio Ferradas (Gimnasia J., 1.35 rem/pj · 43% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Estudiantes de La Plata (0) vs (0) Arsenal Sarandi | Próximo | Doble Oportunidad: Empate o Arsenal Sarandi (X2) | 70% | Guido Carrillo (Estudiantes, F · 9% prob. 1+ arco) / Facundo Pons (Arsenal Sarandi, 1.56 rem/pj · 43% prob. 1+ arco) |
+| Copa Argentina | 20/01/2027 17:00 ART | Estudiantes de La Plata (0) vs (0) Arsenal Sarandi | Próximo | Doble Oportunidad: Empate o Arsenal Sarandi (X2) | 69% | Guido Carrillo (Estudiantes, F · 9% prob. 1+ arco) / Facundo Pons (Arsenal Sarandi, 1.56 rem/pj · 42% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Estudiantes de Río Cuarto (0) vs (0) Ferro Carril Oeste | Próximo | Doble Oportunidad: Estudiantes de Río Cuarto o Empate (1X) | 69% | Gabriel Alanís (Estudiantes RC, 2.31 rem/pj · 57% prob. 1+ arco) / Emanuel Dening (Ferro, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Gimnasia (Mendoza) (0) vs (0) Midland | Próximo | Doble Oportunidad: Empate o Midland (X2) | 66% | Brian Andrada (Gimnasia (M), F · 9% prob. 1+ arco) / Rodrigo Cao (Midland, F · 10% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Gimnasia La Plata (0) vs (0) Excursionistas | Próximo | Doble Oportunidad: Gimnasia La Plata o Empate (1X) | 73% | Marcelo Torres (Gimnasia LP, F · 11% prob. 1+ arco) / Gabriel Tellas (Excursionist, F · 8% prob. 1+ arco) |
