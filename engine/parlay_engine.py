@@ -31,6 +31,7 @@ TEAMS_HISTORY_PATH = os.path.join(REPO_ROOT, "data", "teams_history.json")
 REPORT_MD_PATH = os.path.join(REPO_ROOT, "REPORT_ACTUAL.md")
 
 ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
+ESPN_STANDINGS_BASE = "https://site.api.espn.com/apis/v2/sports/soccer"
 USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36"
 
 TARGET_LEAGUES: List[Dict[str, str]] = [
@@ -370,10 +371,13 @@ def lookup_team_xg(team_name: str, xg_index: Dict[str, Tuple[float, float, str]]
 DIXON_COLES_RHO = -0.06
 DEFAULT_HOME_GOALS = 1.68
 DEFAULT_AWAY_GOALS = 1.40
-# v7.5 Ensemble parameters (validated simultaneously on FULL 994, unseen R450, and unseen R250)
-ELO_WEIGHT = 0.40
-ELO_HOME_ADV = 75.0
-ELO_K_BASE = 28.0
+# v7.7 Ensemble + Full-Season Standings + De-Vigged 3-Way Market Consensus
+ELO_WEIGHT = 0.35
+ELO_HOME_ADV = 55.0
+ELO_K_BASE = 22.0
+ELO_PRIOR_SCALE = 90.0
+STANDINGS_ANCHOR_WEIGHT = 0.55
+MARKET_BLEND_WEIGHT = 0.78
 GOALS_DAMP = 0.85
 PROB_TEMP = 1.00
 SOT_XG_BLEND = 0.30
@@ -678,10 +682,275 @@ def dampen_friendly_markets(markets: Dict[str, Any], shrink: float = 0.30) -> Di
     return out
 
 
-def classify_confidence(dc_prob: float, markets: Dict[str, Any], sources: List[str], is_friendly: bool = False) -> Tuple[str, int]:
+def _american_to_decimal(raw: Any) -> Optional[float]:
+    if raw is None:
+        return None
+    s = str(raw).strip().upper()
+    if not s or s in ("OFF", "N/A", "-", "NONE"):
+        return None
+    if s in ("EVEN", "EV"):
+        return 2.0
+    try:
+        val = int(float(s))
+    except Exception:
+        return None
+    if val == 0:
+        return None
+    if val < 0:
+        return 1.0 + 100.0 / (-val)
+    return 1.0 + val / 100.0
+
+
+def _nested_odds_str(obj: Any, *keys: str) -> Any:
+    cur = obj
+    for k in keys:
+        if not isinstance(cur, dict):
+            return None
+        cur = cur.get(k)
+    return cur
+
+
+def extract_espn_market_bundle(odds_obj: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Extract de-vigged 3-way moneyline + O/U probabilities from ESPN/DraftKings odds payload."""
+    out: Dict[str, Any] = {
+        "details": None,
+        "over_under": None,
+        "market_3way": None,
+        "market_over_prob": None,
+    }
+    if not isinstance(odds_obj, dict) or not odds_obj:
+        return out
+    out["details"] = odds_obj.get("details")
+    out["over_under"] = odds_obj.get("overUnder")
+
+    h_raw = (
+        _nested_odds_str(odds_obj, "moneyline", "home", "close", "odds")
+        or _nested_odds_str(odds_obj, "moneyline", "home", "open", "odds")
+        or _nested_odds_str(odds_obj, "homeTeamOdds", "moneyLine")
+    )
+    d_raw = (
+        _nested_odds_str(odds_obj, "moneyline", "draw", "close", "odds")
+        or _nested_odds_str(odds_obj, "moneyline", "draw", "open", "odds")
+        or _nested_odds_str(odds_obj, "drawOdds", "moneyLine")
+    )
+    a_raw = (
+        _nested_odds_str(odds_obj, "moneyline", "away", "close", "odds")
+        or _nested_odds_str(odds_obj, "moneyline", "away", "open", "odds")
+        or _nested_odds_str(odds_obj, "awayTeamOdds", "moneyLine")
+    )
+    dh, dd, da = _american_to_decimal(h_raw), _american_to_decimal(d_raw), _american_to_decimal(a_raw)
+    if dh and dd and da and min(dh, dd, da) > 1.01:
+        ih, id_, ia = 1.0 / dh, 1.0 / dd, 1.0 / da
+        overround = ih + id_ + ia
+        if 0.96 <= overround <= 1.25:
+            ph, pd_, pa = ih / overround, id_ / overround, ia / overround
+            if min(ph, pd_, pa) >= 0.008 and max(ph, pd_, pa) <= 0.985:
+                out["market_3way"] = {
+                    "home": round(ph, 4),
+                    "draw": round(pd_, 4),
+                    "away": round(pa, 4),
+                    "vigPct": round((overround - 1.0) * 100.0, 2),
+                    "homeDec": round(dh, 2),
+                    "drawDec": round(dd, 2),
+                    "awayDec": round(da, 2),
+                }
+
+    o_raw = (
+        _nested_odds_str(odds_obj, "total", "over", "close", "odds")
+        or _nested_odds_str(odds_obj, "total", "over", "open", "odds")
+    )
+    u_raw = (
+        _nested_odds_str(odds_obj, "total", "under", "close", "odds")
+        or _nested_odds_str(odds_obj, "total", "under", "open", "odds")
+    )
+    do_, du_ = _american_to_decimal(o_raw), _american_to_decimal(u_raw)
+    if do_ and du_ and min(do_, du_) > 1.01:
+        io_, iu_ = 1.0 / do_, 1.0 / du_
+        s_ou = io_ + iu_
+        if 0.96 <= s_ou <= 1.20:
+            out["market_over_prob"] = round(io_ / s_ou, 4)
+    return out
+
+
+def fetch_league_standings_map(slug: str) -> Dict[str, Any]:
+    """Fetch full-season ESPN standings for one league slug."""
+    if not slug or slug in FRIENDLY_LEAGUES or slug in WOMEN_LEAGUES:
+        return {"teams": {}, "avg_g": 1.35}
+    data = fetch_json(f"{ESPN_STANDINGS_BASE}/{slug}/standings", timeout=9)
+    if not data:
+        return {"teams": {}, "avg_g": 1.35}
+    entries: List[Dict[str, Any]] = []
+    for ch in data.get("children") or []:
+        entries.extend(((ch.get("standings") or {}).get("entries") or []))
+    if not entries:
+        return {"teams": {}, "avg_g": 1.35}
+    raw_teams: Dict[str, Dict[str, Any]] = {}
+    tot_g = 0.0
+    tot_gp = 0.0
+    for e in entries:
+        t = e.get("team") or {}
+        name = str(t.get("displayName") or t.get("name") or "").strip()
+        tid = str(t.get("id") or "").strip()
+        if not name:
+            continue
+        stats = {s.get("name"): s.get("value") for s in (e.get("stats") or []) if s.get("name")}
+        gp = float(stats.get("gamesPlayed") or 0.0)
+        gf = float(stats.get("pointsFor") or 0.0)
+        ga = float(stats.get("pointsAgainst") or 0.0)
+        pts = float(stats.get("points") or 0.0)
+        rank = int(float(stats.get("rank") or 0.0))
+        if gp < 1:
+            continue
+        tot_g += gf
+        tot_gp += gp
+        raw_teams[norm_name(name)] = {
+            "id": tid,
+            "name": name,
+            "rank": rank,
+            "gp": int(gp),
+            "gf": int(gf),
+            "ga": int(ga),
+            "pts": int(pts),
+            "ppg": pts / gp,
+            "gf_pg": gf / gp,
+            "ga_pg": ga / gp,
+        }
+    avg_g = max(0.85, min(2.0, (tot_g / tot_gp) if tot_gp >= 20 else 1.35))
+    k_shrink = 5.0
+    teams_out: Dict[str, Dict[str, Any]] = {}
+    for nk, info in raw_teams.items():
+        gp = float(info["gp"])
+        s_att = (info["gf"] + k_shrink * avg_g) / (gp + k_shrink)
+        s_def = (info["ga"] + k_shrink * avg_g) / (gp + k_shrink)
+        elo_season = 1500.0 + 210.0 * (s_att - s_def) + 55.0 * (info["ppg"] - 1.37)
+        info["s_att"] = round(s_att, 3)
+        info["s_def"] = round(s_def, 3)
+        info["elo_season"] = round(max(1220.0, min(1850.0, elo_season)), 1)
+        teams_out[nk] = info
+        if info["id"]:
+            teams_out[f"id:{info['id']}"] = info
+    return {"teams": teams_out, "avg_g": round(avg_g, 3)}
+
+
+def lookup_standing_entry(standings_bucket: Dict[str, Any], team_id: str, team_name: str) -> Optional[Dict[str, Any]]:
+    teams = (standings_bucket or {}).get("teams") or {}
+    if not teams:
+        return None
+    if team_id and f"id:{team_id}" in teams:
+        return teams[f"id:{team_id}"]
+    nk = norm_name(team_name)
+    if nk in teams:
+        return teams[nk]
+    n_tokens = [t for t in nk.split() if len(t) >= 4]
+    if n_tokens:
+        for k, v in teams.items():
+            if k.startswith("id:"):
+                continue
+            if all(tok in k for tok in n_tokens):
+                return v
+    return None
+
+
+def _fit_lambdas_to_1x2_and_total(
+    target_ph: float,
+    target_pa: float,
+    target_total: float,
+    rho: float = DIXON_COLES_RHO,
+) -> Tuple[float, float]:
+    """Quickly fit (lam_home, lam_away) so Dixon-Coles matches calibrated 1X2 & expected total goals."""
+    t = max(1.30, min(4.20, target_total))
+    ratio = max(0.08, min(12.0, target_ph / max(0.015, target_pa)))
+    # Closed-form initial guess based on log-odds ratio
+    diff = math.log(ratio) * 0.42
+    lh = max(0.28, min(3.80, (t / 2.0) * math.exp(diff)))
+    la = max(0.24, min(3.40, t - lh))
+    target_diff = target_ph - target_pa
+    for _ in range(16):
+        mk = compute_poisson_markets(lh, la, rho)
+        err = target_diff - (mk["probHome"] - mk["probAway"])
+        if abs(err) < 0.008:
+            break
+        step = max(-0.22, min(0.22, err * 1.15))
+        lh = max(0.25, min(3.90, lh + step))
+        la = max(0.22, min(3.50, t - lh))
+        tot_now = lh + la
+        if tot_now > 0.1:
+            scale = t / tot_now
+            lh = max(0.25, min(3.90, lh * scale))
+            la = max(0.22, min(3.50, la * scale))
+    return round(lh, 2), round(la, 2)
+
+
+def calibrate_markets_with_3way_odds(
+    stat_markets: Dict[str, Any],
+    lam_home: float,
+    lam_away: float,
+    market_3way: Dict[str, Any],
+    ou_line: Optional[Any],
+    ou_over_prob: Optional[float],
+    w_mkt: float = MARKET_BLEND_WEIGHT,
+) -> Tuple[Dict[str, Any], float, float, float]:
+    """Log-linear pool of stat model with de-vigged 3-way odds + consistent Poisson score/OU matrix."""
+    w_stat = 1.0 - w_mkt
+    pm = [float(market_3way["home"]), float(market_3way["draw"]), float(market_3way["away"])]
+    ps = [float(stat_markets["probHome"]), float(stat_markets["probDraw"]), float(stat_markets["probAway"])]
+    logs = [w_mkt * math.log(max(1e-6, m)) + w_stat * math.log(max(1e-6, s)) for m, s in zip(pm, ps)]
+    mx = max(logs)
+    es = [math.exp(x - mx) for x in logs]
+    s_es = sum(es)
+    ph, pd_, pa = es[0] / s_es, es[1] / s_es, es[2] / s_es
+
+    base_total = lam_home + lam_away
+    target_total = base_total
+    try:
+        if ou_line is not None:
+            line_f = float(ou_line)
+            if 1.5 <= line_f <= 4.5:
+                # Approximate implied expected total goals from bookmaker O/U line & de-vigged over probability
+                over_p = float(ou_over_prob) if ou_over_prob is not None else 0.50
+                mkt_total = line_f + 0.12 + (over_p - 0.50) * 1.90
+                target_total = 0.72 * mkt_total + 0.28 * base_total
+    except Exception:
+        pass
+
+    cal_lh, cal_la = _fit_lambdas_to_1x2_and_total(ph, pa, target_total, DIXON_COLES_RHO)
+    out = compute_poisson_markets(cal_lh, cal_la, DIXON_COLES_RHO)
+    out["probHome"] = round(ph, 4)
+    out["probDraw"] = round(pd_, 4)
+    out["probAway"] = round(pa, 4)
+    out["prob1X"] = round(ph + pd_, 4)
+    out["probX2"] = round(pd_ + pa, 4)
+    out["prob12"] = round(ph + pa, 4)
+    out["fairOddsHome"] = _fair_odds(ph)
+    out["fairOddsDraw"] = _fair_odds(pd_)
+    out["fairOddsAway"] = _fair_odds(pa)
+    out["fairOdds1X"] = _fair_odds(ph + pd_)
+    out["fairOddsX2"] = _fair_odds(pd_ + pa)
+    out["fairOdds12"] = _fair_odds(ph + pa)
+    out["goalDiff"] = round(cal_lh - cal_la, 2)
+    ent = -sum(p * math.log(max(1e-9, p)) for p in (ph, pd_, pa)) / math.log(3.0)
+    out["entropy"] = round(ent, 3)
+    out["model"] = "dixon-coles-elo-standings-market-v7.7"
+    out["marketCalibrated"] = True
+    out["market3Way"] = market_3way
+
+    max_gap = max(abs(pm[i] - ps[i]) for i in range(3))
+    return out, cal_lh, cal_la, round(max_gap, 4)
+
+
+def classify_confidence(
+    dc_prob: float,
+    markets: Dict[str, Any],
+    sources: List[str],
+    is_friendly: bool = False,
+    market_calibrated: bool = False,
+    market_divergence: float = 0.0,
+) -> Tuple[str, int]:
     clarity = 1.0 - float(markets.get("entropy", 0.7))  # higher when 1X2 is decisive
     db_bonus = 0.08 if all("quant_master.db" in s for s in sources) else (0.04 if any("quant_master.db" in s for s in sources) else 0.0)
-    raw_score = (dc_prob * 68.0) + (clarity * 24.0) + (db_bonus * 100.0)
+    mkt_bonus = 5.0 if market_calibrated else -4.0
+    div_penalty = 8.0 if (market_calibrated and market_divergence >= 0.22) else 0.0
+    raw_score = (dc_prob * 68.0) + (clarity * 24.0) + (db_bonus * 100.0) + mkt_bonus - div_penalty
     if is_friendly:
         score = int(max(30, min(58, round(raw_score * 0.78))))
         return "Ajustada", score
@@ -831,7 +1100,7 @@ def compute_current_elo_and_sot_ratings(
         k = scoped_team_key(lg, raw)
         if k not in elo_map:
             pa, pd_ = get_prior(lg, raw, b_avg)
-            elo_map[k] = 1500.0 + 185.0 * (pa - pd_)
+            elo_map[k] = max(1380.0, min(1620.0, 1500.0 + ELO_PRIOR_SCALE * (pa - pd_)))
         return elo_map[k]
 
     for lg, _dt, ht, at, hs, aws, hsot, asot in rows:
@@ -921,7 +1190,7 @@ def lookup_team_elo(team_name: str, elo_map: Dict[str, float], fallback_xg: floa
     k = clean_wiki_key(team_name)
     if k in elo_map:
         return round(elo_map[k], 1)
-    return round(1500.0 + 185.0 * (fallback_xg - fallback_xga), 1)
+    return round(max(1380.0, min(1620.0, 1500.0 + ELO_PRIOR_SCALE * (fallback_xg - fallback_xga))), 1)
 
 
 CUP_LEAGUE_NAMES = {
@@ -1298,7 +1567,7 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
         k = scoped_team_key(lg, raw)
         if k not in elo:
             pa, pd_ = get_prior(lg, raw, b_avg)
-            elo[k] = 1500.0 + 185.0 * (pa - pd_)
+            elo[k] = max(1380.0, min(1620.0, 1500.0 + ELO_PRIOR_SCALE * (pa - pd_)))
         return elo[k]
 
     n = 0
@@ -1499,7 +1768,7 @@ def run_walk_forward_calibration(conn: sqlite3.Connection) -> Dict[str, Any]:
     }
 
     return {
-        "model": "Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5",
+        "model": "Dixon-Coles + Elo + Tabla + Mercado v7.7",
         "methodology": "Walk-forward cronológico estricto + Empirical Bayes Córners/Tarjetas/SoT",
         "sampleSize": n,
         "sotMatches": sum(1 for r in rows if r[6] is not None and r[7] is not None),
@@ -2041,6 +2310,7 @@ def fetch_espn_summary_and_roster(slug: str, event_id: str, home_id: str, away_i
         "away_yellow": extract_boxscore_stat(away_stats, ["yellow"]),
         "odds_details": first_odds.get("details"),
         "over_under": first_odds.get("overUnder"),
+        "odds_raw": first_odds,
     }
 
 
@@ -2248,6 +2518,21 @@ def main() -> None:
             except Exception:
                 pass
 
+    active_slugs = sorted({
+        x["league"]["slug"] for x in items
+        if x["league"]["slug"] not in FRIENDLY_LEAGUES and x["league"]["slug"] not in WOMEN_LEAGUES
+    })
+    standings_by_league: Dict[str, Dict[str, Any]] = {}
+    if active_slugs:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            sfuts = {pool.submit(fetch_league_standings_map, sl): sl for sl in active_slugs}
+            for fut in as_completed(sfuts):
+                sl = sfuts[fut]
+                try:
+                    standings_by_league[sl] = fut.result()
+                except Exception:
+                    standings_by_league[sl] = {"teams": {}, "avg_g": 1.35}
+
     new_history_rows = 0
     matches_out: List[Dict[str, Any]] = []
 
@@ -2309,6 +2594,20 @@ def main() -> None:
             else:
                 a_att_eff, a_def_eff = (b_avg, b_avg) if lg["slug"] in WOMEN_LEAGUES else (a_xg, a_xga)
 
+            # Anchor attack/defense and Elo with full-season ESPN standings (eliminates short-window fluke spikes)
+            st_bucket = standings_by_league.get(lg["slug"], {})
+            h_st = lookup_standing_entry(st_bucket, h_id, h_name)
+            a_st = lookup_standing_entry(st_bucket, a_id, a_name)
+            has_both_standings = bool(h_st and a_st and h_st.get("gp", 0) >= 4 and a_st.get("gp", 0) >= 4)
+            if has_both_standings:
+                w_st = STANDINGS_ANCHOR_WEIGHT
+                h_att_eff = w_st * float(h_st["s_att"]) + (1.0 - w_st) * h_att_eff
+                h_def_eff = w_st * float(h_st["s_def"]) + (1.0 - w_st) * h_def_eff
+                a_att_eff = w_st * float(a_st["s_att"]) + (1.0 - w_st) * a_att_eff
+                a_def_eff = w_st * float(a_st["s_def"]) + (1.0 - w_st) * a_def_eff
+                h_src = f"{h_src} + Tabla({h_st['rank']}°)"
+                a_src = f"{a_src} + Tabla({a_st['rank']}°)"
+
             lh_ewma = bh_eff * (((max(0.35, h_att_eff) / b_avg) ** 0.55) * ((max(0.35, a_def_eff) / b_avg) ** 0.45)) ** GOALS_DAMP
             la_ewma = ba_eff * (((max(0.35, a_att_eff) / b_avg) ** 0.55) * ((max(0.35, h_def_eff) / b_avg) ** 0.45)) ** GOALS_DAMP
 
@@ -2325,18 +2624,56 @@ def main() -> None:
             a_form_ratio = compute_form_points_ratio(str(ac.get("form") or ""))
             if h_form_ratio is not None and a_form_ratio is not None:
                 f_diff = h_form_ratio - a_form_ratio
-                lam_home *= (1.0 + 0.04 * f_diff)
-                lam_away *= (1.0 - 0.04 * f_diff)
+                lam_home *= (1.0 + 0.03 * f_diff)
+                lam_away *= (1.0 - 0.03 * f_diff)
 
             lam_home = round(max(0.32, min(3.7, lam_home)), 2)
             lam_away = round(max(0.28, min(3.3, lam_away)), 2)
-            home_elo = round(elo_map.get(hk_norm, 1500.0 + 185.0 * (h_att_eff - h_def_eff)), 1)
-            away_elo = round(elo_map.get(ak_norm, 1500.0 + 185.0 * (a_att_eff - a_def_eff)), 1)
+            raw_h_elo = elo_map.get(hk_norm, max(1380.0, min(1620.0, 1500.0 + ELO_PRIOR_SCALE * (h_att_eff - h_def_eff))))
+            raw_a_elo = elo_map.get(ak_norm, max(1380.0, min(1620.0, 1500.0 + ELO_PRIOR_SCALE * (a_att_eff - a_def_eff))))
+            if has_both_standings:
+                home_elo = round(STANDINGS_ANCHOR_WEIGHT * float(h_st["elo_season"]) + (1.0 - STANDINGS_ANCHOR_WEIGHT) * raw_h_elo, 1)
+                away_elo = round(STANDINGS_ANCHOR_WEIGHT * float(a_st["elo_season"]) + (1.0 - STANDINGS_ANCHOR_WEIGHT) * raw_a_elo, 1)
+            else:
+                home_elo = round(raw_h_elo, 1)
+                away_elo = round(raw_a_elo, 1)
+
             is_friendly_match = is_friendly_league(lg["slug"])
-            markets = compute_poisson_markets(lam_home, lam_away, DIXON_COLES_RHO)
-            markets = _blend_elo_and_calibrate(markets, home_elo, away_elo, elo_w=ELO_WEIGHT, home_adv=ha_eff)
-            if is_friendly_match:
-                markets = dampen_friendly_markets(markets, shrink=0.32)
+            stat_markets = compute_poisson_markets(lam_home, lam_away, DIXON_COLES_RHO)
+            stat_markets = _blend_elo_and_calibrate(stat_markets, home_elo, away_elo, elo_w=ELO_WEIGHT, home_adv=ha_eff)
+
+            # Extract de-vigged 3-way odds from summary OR scoreboard fallback (covers ALL matches)
+            odds_payload = det.get("odds_raw") or ((comp.get("odds") or [None])[0]) or {}
+            mkt_bundle = extract_espn_market_bundle(odds_payload)
+            eff_odds_details = mkt_bundle.get("details") or det.get("odds_details")
+            eff_over_under = mkt_bundle.get("over_under") if mkt_bundle.get("over_under") is not None else det.get("over_under")
+            market_3way = mkt_bundle.get("market_3way")
+
+            h_abbr = str(ht.get("abbreviation") or "")
+            a_abbr = str(at.get("abbreviation") or "")
+            odds_edge = parse_market_odds_edge(eff_odds_details, h_abbr, a_abbr, h_name, a_name, stat_markets)
+
+            market_calibrated = False
+            market_divergence = 0.0
+            if market_3way is not None:
+                markets, lam_home, lam_away, market_divergence = calibrate_markets_with_3way_odds(
+                    stat_markets,
+                    lam_home,
+                    lam_away,
+                    market_3way,
+                    eff_over_under,
+                    mkt_bundle.get("market_over_prob"),
+                    w_mkt=MARKET_BLEND_WEIGHT,
+                )
+                market_calibrated = True
+                if is_friendly_match:
+                    markets = dampen_friendly_markets(markets, shrink=0.12)
+            else:
+                markets = dict(stat_markets)
+                markets["model"] = "dixon-coles-elo-standings-v7.7"
+                if is_friendly_match:
+                    markets = dampen_friendly_markets(markets, shrink=0.32)
+
             best_pick = select_best_market_pick(markets, h_name, a_name)
 
             if markets["prob1X"] >= markets["probX2"]:
@@ -2348,10 +2685,14 @@ def main() -> None:
                 dc_short = "X2"
                 dc_prob = markets["probX2"]
             dc_odds = _fair_odds(dc_prob)
-            confidence_tier, confidence_score = classify_confidence(dc_prob, markets, [h_src, a_src], is_friendly=is_friendly_match)
-            h_abbr = str(ht.get("abbreviation") or "")
-            a_abbr = str(at.get("abbreviation") or "")
-            odds_edge = parse_market_odds_edge(det.get("odds_details"), h_abbr, a_abbr, h_name, a_name, markets)
+            confidence_tier, confidence_score = classify_confidence(
+                dc_prob,
+                markets,
+                [h_src, a_src],
+                is_friendly=is_friendly_match,
+                market_calibrated=market_calibrated,
+                market_divergence=market_divergence,
+            )
 
             # Determine honest outcome check for valid finished matches
             pick_outcome = None
@@ -2535,11 +2876,16 @@ def main() -> None:
                     "likelyScore": markets["likelyScore"],
                     "expectedScore": markets["likelyScore"],
                     "markets": markets,
-                    "marketOdds": det.get("odds_details"),
-                    "overUnderLine": det.get("over_under"),
+                    "marketOdds": eff_odds_details,
+                    "overUnderLine": eff_over_under,
                     "analysis": (
-                        f"Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo {home_elo:.0f} vs {away_elo:.0f}) · "
-                        f"Base liga {base_h:.2f}/{base_a:.2f} · Córners EB {expected_corners} · Tarjetas EB {expected_cards} · "
+                        f"Ensamble Dixon-Coles + Elo + Tabla{' + Mercado' if market_calibrated else ''} v7.7 (Elo {home_elo:.0f} vs {away_elo:.0f}) · "
+                        + (f"Tabla: {h_st['rank']}.º ({h_st['pts']} pts) vs {a_st['rank']}.º ({a_st['pts']} pts) · " if has_both_standings else "")
+                        + (
+                            f"Mercado 3 vías: {round(market_3way['home']*100)}%/{round(market_3way['draw']*100)}%/{round(market_3way['away']*100)}% · "
+                            if market_3way is not None else (f"Cuota ref.: {eff_odds_details} · " if eff_odds_details else "")
+                        )
+                        + f"Córners EB {expected_corners} · Tarjetas EB {expected_cards} · "
                         f"Confianza {confidence_tier} ({confidence_score}/100)."
                         + (" Amistoso: alta rotación y formatos variables reducen la fiabilidad estadística." if is_friendly_match else "")
                     ),
