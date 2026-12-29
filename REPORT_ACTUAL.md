@@ -1,9 +1,9 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 29/12/2026 06:22 ART
-- **En vivo ahora:** 0 | **Próximos:** 176 | **Recién finalizados:** 86
-- **Equipos en BD histórica (`quant_master.db`):** 1220
-- **Partidos reales acumulados:** 1053 (+0 nuevos en esta ejecución)
+- **Última ejecución:** 29/12/2026 06:32 ART
+- **En vivo ahora:** 0 | **Próximos:** 205 | **Recién finalizados:** 88
+- **Equipos en BD histórica (`quant_master.db`):** 1221
+- **Partidos reales acumulados:** 1054 (+1 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2864
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
@@ -40,6 +40,6 @@
 | Copa Argentina | 20/01/2027 17:00 ART | Tigre (0) vs (0) Alvarado (Mar del Plata) | Próximo | Doble Oportunidad: Tigre o Empate (1X) | 69% | Alfio Oviedo (Tigre, F · 9% prob. 1+ arco) / Derlis Ortiz (Alvarado, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Unión (Santa Fe) (0) vs (0) Temperley | Próximo | Doble Oportunidad: Unión (Santa Fe) o Empate (1X) | 68% | Marcelo Estigarribia (Unión (SF), F · 9% prob. 1+ arco) / Santiago Giordana (Temperley, 3.22 rem/pj · 57% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Vélez Sarsfield (0) vs (0) San Martín de Formosa | Próximo | Doble Oportunidad: Vélez Sarsfield o Empate (1X) | 75% | Ronaldo Martínez (Vélez , F · 10% prob. 1+ arco) / Mauro Siergiejuk (SM Formosa, F · 8% prob. 1+ arco) |
+| Amistosos Internacionales | 02/01/2027 12:00 ART | Saudi Arabia (0) vs (0) Jordan | Próximo | Doble Oportunidad: Empate o Jordan (X2) | 65% | Ver rematadores en Alineación y Plantel |
 | Liga Portugal (Primeira Liga) | 29/12/2026 15:45 ART | Casa Pia (0) vs (0) FC Famalicao | Próximo | Doble Oportunidad: Empate o FC Famalicao (X2) | 66% | João Rêgo (Casa Pia, 1.92 rem/pj · 34% prob. 1+ arco) / Georgios Koutsias (FC Famalicao, 1.4 rem/pj · 64% prob. 1+ arco) |
 | Liga Portugal (Primeira Liga) | 29/12/2026 17:45 ART | Benfica (0) vs (0) Sporting CP | Próximo | Doble Oportunidad: Benfica o Empate (1X) | 69% | Vangelis Pavlidis (Benfica, 3.47 rem/pj · 88% prob. 1+ arco) / Luis Suárez (Sporting, 3.0 rem/pj · 70% prob. 1+ arco) |
-| Liga Portugal (Primeira Liga) | 30/12/2026 17:15 ART | Estoril (0) vs (0) Alverca | Próximo | Doble Oportunidad: Estoril o Empate (1X) | 72% | Yanis Begraoui (Estoril, 2.73 rem/pj · 69% prob. 1+ arco) / Dawda Camara (Alverca, 2.0 rem/pj · 60% prob. 1+ arco) |
