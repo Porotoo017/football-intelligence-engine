@@ -217,6 +217,7 @@ ESPN_LEAGUE_ID_MAP: Dict[str, str] = {
     "3931": "ita.2", "3927": "ger.2", "3926": "fra.2", "745": "arg.1", "3903": "arg.2", "8107": "arg.copa",
     "8346": "arg.supercopa", "630": "bra.1", "4007": "bra.2", "760": "mex.1", "770": "usa.1",
     "775": "uefa.champions", "776": "uefa.europa", "20296": "uefa.europa.conf",
+    "19834": "club.friendly", "19835": "fifa.friendly",
 }
 
 
@@ -632,10 +633,58 @@ def parse_market_odds_edge(
     }
 
 
-def classify_confidence(dc_prob: float, markets: Dict[str, Any], sources: List[str]) -> Tuple[str, int]:
+FRIENDLY_LEAGUES = {"club.friendly", "arg.friendly", "fifa.friendly"}
+
+
+def is_friendly_league(slug: str) -> bool:
+    return (slug or "") in FRIENDLY_LEAGUES
+
+
+def dampen_friendly_markets(markets: Dict[str, Any], shrink: float = 0.30) -> Dict[str, Any]:
+    """Pull extreme probabilities toward balanced priors for high-variance friendly matches."""
+    out = dict(markets)
+    p1 = float(out.get("probHome", 0.38))
+    px = float(out.get("probDraw", 0.28))
+    p2 = float(out.get("probAway", 0.34))
+    p1 = (1.0 - shrink) * p1 + shrink * 0.36
+    px = (1.0 - shrink) * px + shrink * 0.30
+    p2 = (1.0 - shrink) * p2 + shrink * 0.34
+    s = max(1e-9, p1 + px + p2)
+    p1, px, p2 = p1 / s, px / s, p2 / s
+    out["probHome"] = round(p1, 4)
+    out["probDraw"] = round(px, 4)
+    out["probAway"] = round(p2, 4)
+    out["prob1X"] = round(p1 + px, 4)
+    out["probX2"] = round(px + p2, 4)
+    out["prob12"] = round(p1 + p2, 4)
+    out["fairOddsHome"] = _fair_odds(p1)
+    out["fairOddsDraw"] = _fair_odds(px)
+    out["fairOddsAway"] = _fair_odds(p2)
+    out["fairOdds1X"] = _fair_odds(p1 + px)
+    out["fairOddsX2"] = _fair_odds(px + p2)
+    out["fairOdds12"] = _fair_odds(p1 + p2)
+    for k, prior in (("probOver15", 0.66), ("probOver25", 0.48), ("probOver35", 0.26), ("probUnder35", 0.72), ("probBtts", 0.48)):
+        if k in out:
+            v = (1.0 - shrink) * float(out[k]) + shrink * prior
+            out[k] = round(v, 4)
+    if "probOver15" in out:
+        out["fairOddsOver15"] = _fair_odds(out["probOver15"])
+    if "probOver25" in out:
+        out["fairOddsOver25"] = _fair_odds(out["probOver25"])
+    if "probUnder35" in out:
+        out["fairOddsUnder35"] = _fair_odds(out["probUnder35"])
+    if "probBtts" in out:
+        out["fairOddsBtts"] = _fair_odds(out["probBtts"])
+    return out
+
+
+def classify_confidence(dc_prob: float, markets: Dict[str, Any], sources: List[str], is_friendly: bool = False) -> Tuple[str, int]:
     clarity = 1.0 - float(markets.get("entropy", 0.7))  # higher when 1X2 is decisive
     db_bonus = 0.08 if all("quant_master.db" in s for s in sources) else (0.04 if any("quant_master.db" in s for s in sources) else 0.0)
     raw_score = (dc_prob * 68.0) + (clarity * 24.0) + (db_bonus * 100.0)
+    if is_friendly:
+        score = int(max(30, min(58, round(raw_score * 0.78))))
+        return "Ajustada", score
     score = int(max(30, min(98, round(raw_score))))
     if dc_prob >= 0.76 and score >= 74:
         return "Alta", score
@@ -1759,6 +1808,15 @@ def fetch_espn_scoreboard(league: Dict[str, str], now_utc: datetime) -> List[Dic
     data = fetch_json(url, timeout=8)
     raw_events = list((data or {}).get("events") or [])
 
+    # Augment club/international friendlies & key cups with explicit yesterday/today/tomorrow date queries
+    # so matches that just finished never vanish on midnight rollover or /all/scoreboard truncation.
+    if slug in ("club.friendly", "fifa.friendly", "arg.1", "arg.2", "arg.copa"):
+        for offset in (-2, -1, 0, 1):
+            ds = (now_utc + timedelta(days=offset)).strftime("%Y%m%d")
+            d_data = fetch_json(f"{ESPN_BASE}/{slug}/scoreboard?dates={ds}", timeout=8)
+            if isinstance(d_data, dict):
+                raw_events.extend(d_data.get("events") or [])
+
     # MLS playoffs span multiple weeks where default scoreboard shows only 1 matchday: augment via team schedules
     if slug == "usa.1":
         t_data = fetch_json(f"{ESPN_BASE}/usa.1/teams?limit=100", timeout=8) or {}
@@ -1848,6 +1906,10 @@ def _resolve_league_for_catchall(ev: Dict[str, Any], lg_by_slug: Dict[str, Dict[
         return lg_by_slug.get("fra.coupe_de_france")
     if "taca-de-portugal" in sslug:
         return lg_by_slug.get("por.taca.portugal")
+    if "club-friendly" in sslug:
+        return lg_by_slug.get("club.friendly")
+    if "international-friendly" in sslug or "fifa-friendly" in sslug:
+        return lg_by_slug.get("fifa.friendly")
     return None
 
 
@@ -2270,8 +2332,11 @@ def main() -> None:
             lam_away = round(max(0.28, min(3.3, lam_away)), 2)
             home_elo = round(elo_map.get(hk_norm, 1500.0 + 185.0 * (h_att_eff - h_def_eff)), 1)
             away_elo = round(elo_map.get(ak_norm, 1500.0 + 185.0 * (a_att_eff - a_def_eff)), 1)
+            is_friendly_match = is_friendly_league(lg["slug"])
             markets = compute_poisson_markets(lam_home, lam_away, DIXON_COLES_RHO)
             markets = _blend_elo_and_calibrate(markets, home_elo, away_elo, elo_w=ELO_WEIGHT, home_adv=ha_eff)
+            if is_friendly_match:
+                markets = dampen_friendly_markets(markets, shrink=0.32)
             best_pick = select_best_market_pick(markets, h_name, a_name)
 
             if markets["prob1X"] >= markets["probX2"]:
@@ -2283,7 +2348,7 @@ def main() -> None:
                 dc_short = "X2"
                 dc_prob = markets["probX2"]
             dc_odds = _fair_odds(dc_prob)
-            confidence_tier, confidence_score = classify_confidence(dc_prob, markets, [h_src, a_src])
+            confidence_tier, confidence_score = classify_confidence(dc_prob, markets, [h_src, a_src], is_friendly=is_friendly_match)
             h_abbr = str(ht.get("abbreviation") or "")
             a_abbr = str(at.get("abbreviation") or "")
             odds_edge = parse_market_odds_edge(det.get("odds_details"), h_abbr, a_abbr, h_name, a_name, markets)
@@ -2428,6 +2493,7 @@ def main() -> None:
                     "elo": {"home": home_elo, "away": away_elo, "diff": round(home_elo - away_elo, 1)},
                     "confidenceTier": confidence_tier,
                     "confidenceScore": confidence_score,
+                    "isFriendly": is_friendly_match,
                     "oddsEdge": odds_edge,
                     "venue": str((comp.get("venue") or {}).get("fullName") or ""),
                     "home": h_name,
@@ -2471,7 +2537,12 @@ def main() -> None:
                     "markets": markets,
                     "marketOdds": det.get("odds_details"),
                     "overUnderLine": det.get("over_under"),
-                    "analysis": f"Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo {home_elo:.0f} vs {away_elo:.0f}) · Base liga {base_h:.2f}/{base_a:.2f} · Córners EB {expected_corners} · Tarjetas EB {expected_cards} · Confianza {confidence_tier} ({confidence_score}/100).",
+                    "analysis": (
+                        f"Ensamble Dixon-Coles + Elo + Opp-Adj Poisson SGD v7.5 (Elo {home_elo:.0f} vs {away_elo:.0f}) · "
+                        f"Base liga {base_h:.2f}/{base_a:.2f} · Córners EB {expected_corners} · Tarjetas EB {expected_cards} · "
+                        f"Confianza {confidence_tier} ({confidence_score}/100)."
+                        + (" Amistoso: alta rotación y formatos variables reducen la fiabilidad estadística." if is_friendly_match else "")
+                    ),
                 }
             )
 
@@ -2551,7 +2622,7 @@ def main() -> None:
     }
 
     payload = {
-        "engineVersion": "7.5.0-CAMPO90-CLEAN",
+        "engineVersion": "7.6.0-CAMPO90-SYNC",
         "lastUpdated": datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M ART"),
         "calibration": calibration,
         "statusCounts": status_counts,

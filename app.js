@@ -591,10 +591,59 @@
     return /(postergad|cancelad|suspendid|postponed|canceled|cancelled|suspended|abandoned)/.test(low);
   }
 
+  function isFriendlyMatch(m) {
+    if (!m) return false;
+    if (m.isFriendly) return true;
+    const s = String(m.leagueSlug || '');
+    return s === 'club.friendly' || s === 'arg.friendly' || s === 'fifa.friendly' || m.leagueGroup === 'friendly';
+  }
+
+  function isPastUnconfirmedMatch(m) {
+    if (!m || m.status === 'finished' || m.status === 'live' || m.status === 'postponed' || isPostponedStatusText(m.statusText)) {
+      return false;
+    }
+    const todayKey = getTodayArtKey();
+    const dkey = m.dateKey || dateKeyFromUtc(m.dateUtc);
+    if (dkey && dkey < todayKey) return true;
+    const evMs = Date.parse(m.dateUtc || '');
+    if (isFinite(evMs) && (Date.now() - evMs) > 2.75 * 60 * 60 * 1000) return true;
+    return false;
+  }
+
+  function pluralize(n, singular, plural) {
+    return n === 1 ? `1 ${singular}` : `${n} ${plural}`;
+  }
+
+  let syncToastTimer = null;
+  function showSyncToast(msg, isError = false) {
+    const el = document.getElementById('sync-toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.toggle('is-error', isError);
+    el.classList.add('is-visible');
+    if (syncToastTimer) clearTimeout(syncToastTimer);
+    syncToastTimer = setTimeout(() => { el.classList.remove('is-visible'); }, isError ? 5200 : 3800);
+  }
+
+  function getArtDateKeyOffset(offsetDays) {
+    try {
+      const target = new Date(Date.now() + offsetDays * 86400000);
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Argentina/Buenos_Aires',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(target).replace(/-/g, ''); // YYYYMMDD
+    } catch {
+      return new Date(Date.now() + offsetDays * 86400000).toISOString().slice(0, 10).replace(/-/g, '');
+    }
+  }
+
   function getMatchTimeGroup(m) {
     if (m.status === 'postponed' || isPostponedStatusText(m.statusText)) return 'postponed';
     if (m.status === 'live') return 'live';
     if (m.status === 'finished') return 'finished';
+    if (isPastUnconfirmedMatch(m)) return 'unconfirmed';
     const todayKey = getTodayArtKey();
     const dkey = m.dateKey || dateKeyFromUtc(m.dateUtc);
     if (dkey && dkey > todayKey) return 'upcoming';
@@ -602,23 +651,25 @@
   }
 
   function getStatusCounts(list) {
-    let live = 0, today = 0, upcoming = 0, finished = 0, postponed = 0;
+    let live = 0, today = 0, upcoming = 0, finished = 0, postponed = 0, unconfirmed = 0;
     (list || []).forEach((m) => {
       const g = getMatchTimeGroup(m);
       if (g === 'live') live++;
       else if (g === 'today') today++;
       else if (g === 'upcoming') upcoming++;
       else if (g === 'postponed') postponed++;
+      else if (g === 'unconfirmed') unconfirmed++;
       else finished++;
     });
     return {
       live,
       today,
       upcoming,
+      unconfirmed,
       scheduled: today + upcoming,
       finished,
       postponed,
-      total: live + today + upcoming + finished + postponed,
+      total: live + today + upcoming + finished + postponed + unconfirmed,
     };
   }
 
@@ -639,7 +690,7 @@
 
   function updateAccurateStatusHeader() {
     const c = getStatusCounts(state.matches);
-    setStatus(`${c.live} en vivo · ${c.scheduled} próximos · ${c.finished} fin.`);
+    setStatus(`${c.live} en vivo · ${c.scheduled} próximos · ${c.finished} fin.${c.unconfirmed ? ` · ${c.unconfirmed} sin conf.` : ''}`);
 
     const dMatches = document.getElementById('drawer-count-matches');
     const dRosters = document.getElementById('drawer-count-rosters');
@@ -669,37 +720,37 @@
     const desc = document.getElementById('hero-desc');
     if (img && eye && title && desc) {
       if (state.selectedLeague === 'group:mls' || state.selectedLeague === 'usa.1') {
-        img.src = './assets/mls_spotlight.jpg?v=7.5.0';
+        img.src = './assets/mls_spotlight.jpg?v=7.6.0';
         eye.textContent = 'Major League Soccer · EE.UU.';
         title.textContent = 'MLS · Partidos, Playoffs y Conferencias';
         desc.textContent = 'Seguimiento completo de la MLS: cruces en vivo, calendario de clubes, rematadores al arco, estadios y tablas Este y Oeste.';
       } else if (state.selectedLeague === 'group:uefa' || state.selectedLeague === 'group:nat' || state.selectedLeague === 'fifa.world') {
-        img.src = './assets/tunnel_bench.jpg?v=7.5.0';
+        img.src = './assets/tunnel_bench.jpg?v=7.6.0';
         eye.textContent = state.selectedLeague === 'group:uefa' ? 'Competiciones UEFA' : 'Mundial · Eliminatorias · Amistosos';
         title.textContent = state.selectedLeague === 'group:uefa' ? 'UEFA · Champions, Europa y Conference' : 'Selecciones, Eliminatorias y Mundial';
-        desc.textContent = 'Probabilidades 1X2 por Dixon-Coles + Elo + SGD v7.5, alineaciones confirmadas, mercados de goles, córners y top rematadores.';
+        desc.textContent = 'Probabilidades 1X2 por Dixon-Coles + Elo + SGD v7.6, alineaciones confirmadas, mercados de goles, córners y top rematadores.';
       } else if (state.selectedLeague === 'group:arg' || (state.selectedLeague || '').startsWith('arg.')) {
-        img.src = './assets/hero_aerial.jpg?v=7.5.0';
+        img.src = './assets/hero_aerial.jpg?v=7.6.0';
         eye.textContent = 'Fútbol Argentino · LPF y Nacional B';
         title.textContent = 'Liga Profesional, Nacional B, Copa y Amistosos';
         desc.textContent = 'Horarios de Argentina (ART), peso de localía, promedios de remates al arco, tablas y planteles oficiales.';
       } else if (state.selectedLeague === 'group:conmebol' || (state.selectedLeague || '').startsWith('conmebol.')) {
-        img.src = './assets/hero_aerial.jpg?v=7.5.0';
+        img.src = './assets/hero_aerial.jpg?v=7.6.0';
         eye.textContent = 'CONMEBOL Sudamérica';
         title.textContent = 'Copa Libertadores, Sudamericana y Recopa';
         desc.textContent = 'Cruces continentales en vivo, tablas de grupos, modelos de goles y rematadores clave.';
       } else if (state.selectedLeague === 'group:euro_dom' || state.selectedLeague === 'por.1') {
-        img.src = './assets/tunnel_bench.jpg?v=7.5.0';
+        img.src = './assets/tunnel_bench.jpg?v=7.6.0';
         eye.textContent = 'Europa Completa y Liga Portuguesa';
         title.textContent = 'Portugal, Premier, LaLiga, Serie A, Bundesliga y más';
         desc.textContent = 'Todas las ligas europeas de primera y segunda división con probabilidades 1X2, xG y planteles.';
       } else if (state.selectedLeague === 'group:latam') {
-        img.src = './assets/hero_aerial.jpg?v=7.5.0';
+        img.src = './assets/hero_aerial.jpg?v=7.6.0';
         eye.textContent = 'Latinoamérica y Brasileirão';
         title.textContent = 'Brasileirão, México, Colombia, Uruguay, Chile y toda América';
         desc.textContent = 'Toda la actividad latinoamericana con tablas actualizadas, cuotas y rematadores al arco.';
       } else {
-        img.src = './assets/hero_aerial.jpg?v=7.5.0';
+        img.src = './assets/hero_aerial.jpg?v=7.6.0';
         eye.textContent = 'Cobertura Global en Vivo';
         title.textContent = 'Fútbol Argentino, Copas y Ligas del Mundo';
         desc.textContent = 'Liga Profesional, Nacional B, Copa Argentina, Libertadores, Sudamericana, Ligas de Europa, Portugal, UEFA, Brasileirão, Latinoamérica, MLS, Eliminatorias y Mundial.';
@@ -820,6 +871,15 @@
         statusText: translatedSt,
         dateKey: dKey,
         timeLabel: tLabel,
+        isFriendly: Boolean(prev.isFriendly || lg.slug === 'club.friendly' || lg.slug === 'arg.friendly' || lg.slug === 'fifa.friendly'),
+        bestPick: status === 'finished' && prev.bestPick && prev.bestPick.code ? Object.assign({}, prev.bestPick, {
+          outcome: (
+            (prev.bestPick.code === '1X' && Number(hScore) >= Number(aScore)) ||
+            (prev.bestPick.code === 'X2' && Number(aScore) >= Number(hScore)) ||
+            (prev.bestPick.code === 'O1.5' && (Number(hScore) + Number(aScore)) >= 2) ||
+            (prev.bestPick.code === 'U3.5' && (Number(hScore) + Number(aScore)) <= 3)
+          ) ? 'hit' : 'miss',
+        }) : prev.bestPick,
         pickOutcome: status === 'finished' && prev.pickShort ? (
           (prev.pickShort === '1X' && Number(hScore) >= Number(aScore)) || (prev.pickShort === 'X2' && Number(aScore) >= Number(hScore))
             ? 'hit' : 'miss'
@@ -843,9 +903,14 @@
       league: lg.name,
       leagueGroup: lg.group,
       dateUtc: ev.date || '',
+      dateKey: dKey,
+      timeLabel: tLabel,
       date: formatArgDate(ev.date),
       status,
       statusText: translateStatusText(stType.shortDetail || stType.detail || '', status),
+      confidenceTier: 'Ajustada',
+      confidenceScore: 45,
+      isFriendly: lg.slug === 'club.friendly' || lg.slug === 'arg.friendly' || lg.slug === 'fifa.friendly',
       venue: (comp.venue && comp.venue.fullName) || '',
       home: hName,
       away: aName,
@@ -870,7 +935,7 @@
       topShooter: 'Abrí Ficha y XI para ranking de remates en vivo',
       likelyScore: mk.likelyScore,
       markets: mk,
-      analysis: 'Actualizado en tiempo real desde ESPN Public Soccer API.',
+      analysis: 'Estimación rápida (sin Elo histórico cargado todavía). Actualizado desde ESPN Public Soccer API.',
     };
   }
 
@@ -906,49 +971,118 @@
     }
   }
 
-  async function refreshFromEspnLive() {
-    setStatus('Sincronizando Argentina, Copas, Europa y Mundial...');
+  async function refreshFromEspnLive(isManual = false) {
+    setStatus('Sincronizando resultados y jornada real...');
     const btn = document.getElementById('refresh-live-btn');
-    if (btn) btn.disabled = true;
+    const btnSpan = btn ? btn.querySelector('span') : null;
+    if (btn) {
+      btn.disabled = true;
+      btn.classList.add('is-syncing');
+    }
+    if (btnSpan) btnSpan.textContent = 'Sincronizando...';
 
+    let backendOk = false;
+    let espnUpdates = 0;
+    let newlyFinished = 0;
+    const prevStatusById = new Map();
+    state.matches.forEach((m) => { if (m && m.id) prevStatusById.set(String(m.id), m.status); });
+
+    // 1. Always re-fetch authoritative backend output first so stale removed matches are purged.
     const mergedById = new Map();
+    const prevMetaById = new Map();
+    state.matches.forEach((m) => { if (m && m.id) prevMetaById.set(String(m.id), m); });
+
+    try {
+      const ts = Date.now();
+      const [outRes, histRes] = await Promise.all([
+        fetch('./data/parlay_engine_output.json?t=' + ts, { cache: 'no-store' }),
+        fetch('./data/teams_history.json?t=' + ts, { cache: 'no-store' }),
+      ]);
+      if (histRes.ok) {
+        const hist = await histRes.json();
+        if (Array.isArray(hist.rosters)) state.rosters = hist.rosters;
+        if (Array.isArray(hist.recentLoggedMatches)) state.historyLog = hist.recentLoggedMatches;
+        if (hist.dbStats) state.dbStats = hist.dbStats;
+        if (hist.calibration && !state.calibration) state.calibration = hist.calibration;
+      }
+      if (outRes.ok) {
+        const out = await outRes.json();
+        if (Array.isArray(out.matches)) {
+          backendOk = true;
+          out.matches.forEach((m) => {
+            const id = String(m.id || '');
+            if (!id) return;
+            mergedById.set(id, Object.assign({}, m, {
+              leagueGroup: m.leagueGroup || GROUP_BY_SLUG.get(m.leagueSlug) || 'other',
+            }));
+          });
+        }
+        if (out.dbStats) state.dbStats = out.dbStats;
+        if (out.calibration) state.calibration = out.calibration;
+        if (out.lastUpdated) state.lastUpdated = out.lastUpdated;
+      }
+    } catch {
+      // Offline or fetch error: keep current matches as base for ESPN retry
+    }
+
     const nowMs = Date.now();
     const cutoffFutureMs = nowMs + 35 * 24 * 60 * 60 * 1000;
 
-    state.matches.forEach((m) => {
-      const id = String(m.id || '');
-      if (!id) return;
-      const pastWindow = m.leagueSlug === 'usa.1' || (m.leagueSlug || '').startsWith('arg.') ? 24 : 14;
-      const cutoffPastMs = nowMs - pastWindow * 24 * 60 * 60 * 1000;
-      const evMs = Date.parse(m.dateUtc || '');
-      if (m.status === 'finished' && isFinite(evMs) && evMs < cutoffPastMs && m.leagueSlug !== 'fifa.world') return;
-      if (m.status === 'scheduled' && isFinite(evMs) && evMs > cutoffFutureMs && m.leagueSlug !== 'fifa.world') return;
-      mergedById.set(id, Object.assign({}, m, {
-        leagueGroup: m.leagueGroup || GROUP_BY_SLUG.get(m.leagueSlug) || 'other',
-      }));
+    if (!backendOk) {
+      state.matches.forEach((m) => {
+        const id = String(m.id || '');
+        if (!id) return;
+        mergedById.set(id, Object.assign({}, m, {
+          leagueGroup: m.leagueGroup || GROUP_BY_SLUG.get(m.leagueSlug) || 'other',
+        }));
+      });
+    }
+
+    // 2. Fetch ESPN live scoreboards (default + explicit yesterday/today/tomorrow dates for active/friendly leagues)
+    const activeSlugs = new Set(['club.friendly', 'fifa.friendly', 'arg.1', 'arg.2', 'arg.copa']);
+    mergedById.forEach((m) => {
+      const grp = getMatchTimeGroup(m);
+      if (grp === 'unconfirmed' || grp === 'live' || grp === 'today') {
+        activeSlugs.add(m.leagueSlug === 'arg.friendly' ? 'club.friendly' : m.leagueSlug);
+      }
     });
+    const dateParams = [getArtDateKeyOffset(-1), getArtDateKeyOffset(0)];
 
     await Promise.all(
       TARGET_LEAGUES.map(async (lg) => {
-        try {
-          const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg.slug}/scoreboard`, { cache: 'no-store' });
-          if (!res.ok) return;
-          const data = await res.json();
-          const events = Array.isArray(data.events) ? data.events : [];
-          const pastDays = lg.slug === 'usa.1' || lg.slug.startsWith('arg.') ? 24 : 12;
-          const cutoffPastMs = nowMs - pastDays * 24 * 60 * 60 * 1000;
-          events.forEach((ev) => {
-            const eid = String(ev.id || '');
-            if (!eid) return;
-            const built = buildEventObject(lg, ev, mergedById.get(eid));
-            if (!built) return;
-            const evMs = Date.parse(built.dateUtc || '');
-            if (built.status === 'finished' && isFinite(evMs) && evMs < cutoffPastMs && lg.slug !== 'fifa.world') return;
-            if (built.status === 'scheduled' && isFinite(evMs) && evMs > cutoffFutureMs && lg.slug !== 'fifa.world') return;
-            mergedById.set(eid, built);
+        const urls = [`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg.slug}/scoreboard`];
+        if (activeSlugs.has(lg.slug)) {
+          dateParams.forEach((ds) => {
+            urls.push(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg.slug}/scoreboard?dates=${ds}`);
           });
-        } catch {
-          // ignore single league failure
+        }
+        const pastDays = lg.slug === 'usa.1' || lg.slug.startsWith('arg.') ? 24 : 12;
+        const cutoffPastMs = nowMs - pastDays * 24 * 60 * 60 * 1000;
+        for (const u of urls) {
+          try {
+            const res = await fetch(u, { cache: 'no-store' });
+            if (!res.ok) continue;
+            const data = await res.json();
+            const events = Array.isArray(data.events) ? data.events : [];
+            events.forEach((ev) => {
+              const eid = String(ev.id || '');
+              if (!eid) return;
+              const prev = mergedById.get(eid) || prevMetaById.get(eid);
+              const built = buildEventObject(lg, ev, prev);
+              if (!built) return;
+              const evMs = Date.parse(built.dateUtc || '');
+              if (built.status === 'finished' && isFinite(evMs) && evMs < cutoffPastMs && lg.slug !== 'fifa.world') return;
+              if (built.status === 'scheduled' && isFinite(evMs) && evMs > cutoffFutureMs && lg.slug !== 'fifa.world') return;
+              const beforeSt = prevStatusById.get(eid);
+              if (beforeSt && beforeSt !== 'finished' && built.status === 'finished') newlyFinished++;
+              if (!prev || prev.status !== built.status || prev.homeScore !== built.homeScore || prev.awayScore !== built.awayScore) {
+                espnUpdates++;
+              }
+              mergedById.set(eid, built);
+            });
+          } catch {
+            // ignore single league/date failure
+          }
         }
       })
     );
@@ -974,7 +1108,7 @@
                 (sd.events || []).forEach((ev) => {
                   const eid = String(ev.id || '');
                   if (!eid) return;
-                  const built = buildEventObject(mlsLeague, ev, mergedById.get(eid));
+                  const built = buildEventObject(mlsLeague, ev, mergedById.get(eid) || prevMetaById.get(eid));
                   if (!built) return;
                   const evMs = Date.parse(built.dateUtc || '');
                   if (built.status === 'finished' && isFinite(evMs) && evMs < cutoffPastMls) return;
@@ -996,8 +1130,21 @@
     }
 
     updateAccurateStatusHeader();
-    if (btn) btn.disabled = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.classList.remove('is-syncing');
+    }
+    if (btnSpan) btnSpan.textContent = 'Sincronizar';
     renderAll();
+
+    if (isManual) {
+      if (!backendOk && espnUpdates === 0) {
+        showSyncToast('Sin conexión o sin cambios nuevos. Verificá tu red.', true);
+      } else {
+        const extra = newlyFinished > 0 ? ` · ${pluralize(newlyFinished, 'partido finalizado', 'partidos finalizados')}` : (espnUpdates > 0 ? ` · ${espnUpdates} cambios en vivo` : ' · Todo al día');
+        showSyncToast(`Sincronizado (${state.matches.length} partidos)${extra}`);
+      }
+    }
   }
 
   function renderChips() {
@@ -1090,6 +1237,9 @@
       { id: 'upcoming', label: 'Próximos días', count: sc.upcoming, live: false },
       { id: 'finished', label: 'Resultados', count: sc.finished, live: false },
     ];
+    if (sc.unconfirmed > 0) {
+      statuses.push({ id: 'unconfirmed', label: 'Sin confirmar', count: sc.unconfirmed, live: false });
+    }
     if (sc.postponed > 0) {
       statuses.push({ id: 'postponed', label: 'Postergados', count: sc.postponed, live: false });
     }
@@ -1170,13 +1320,19 @@
     const isLive = m.status === 'live';
     const isFin = m.status === 'finished';
     const isPost = m.status === 'postponed' || isPostponedStatusText(m.statusText);
+    const isUnconf = isPastUnconfirmedMatch(m);
+    const isFr = isFriendlyMatch(m);
     const tLabel = m.timeLabel || timeLabelFromUtc(m.dateUtc) || '--:--';
-    const clockText = isLive ? (m.statusText || 'EN VIVO') : (isPost ? (m.statusText || 'Post.') : (isFin ? 'FIN' : tLabel));
-    const clockCls = isLive ? 'mr-clock is-live' : (isFin || isPost ? 'mr-clock is-fin' : 'mr-clock');
+    const clockText = isLive ? (m.statusText || 'EN VIVO') : (isPost ? (m.statusText || 'Post.') : (isFin ? 'FIN' : (isUnconf ? 'PEND.' : tLabel)));
+    const clockCls = isLive ? 'mr-clock is-live' : (isFin || isPost ? 'mr-clock is-fin' : (isUnconf ? 'mr-clock is-unconf' : 'mr-clock'));
 
     const scoreHtml = (isLive || isFin)
       ? `<div class="mr-scorebox${isLive ? ' is-live' : ''}">${escHtml(m.homeScore)}–${escHtml(m.awayScore)}</div>`
-      : `<div class="mr-scorebox is-sched">${isPost ? 'POST' : escHtml(m.likelyScore || mk.likelyScore || 'vs')}</div>`;
+      : isPost
+        ? `<div class="mr-scorebox is-sched">POST</div>`
+        : isUnconf
+          ? `<div class="mr-scorebox is-unconfirmed" title="Partido iniciado hace horas, esperando confirmación oficial del marcador">SIN CONF.</div>`
+          : `<div class="mr-scorebox is-sched">vs</div>`;
 
     const bp = m.bestPick;
     const pickShort = bp && bp.code ? bp.code : (m.pickShort || (mk.prob1X >= mk.probX2 ? '1X' : 'X2'));
@@ -1198,16 +1354,18 @@
       outcomeHtml = '<span class="mr-outcome-miss">× Fallo</span>';
     } else if (m.oddsEdge && m.oddsEdge.hasValue) {
       outcomeHtml = `<span class="mr-ev">EV +${m.oddsEdge.edgePct}%</span>`;
+    } else if (isUnconf) {
+      outcomeHtml = `<span>Esperando res. · Proy. ${escHtml(m.expectedScore || m.likelyScore || mk.likelyScore || '-')}</span>`;
     } else {
       outcomeHtml = `<span>Proy. ${escHtml(m.expectedScore || m.likelyScore || mk.likelyScore || '-')}</span>`;
     }
 
-    const canAdd = !isFin && !isPost;
+    const canAdd = !isFin && !isPost && !isUnconf;
     return `
       <div class="match-row-v6${isLive ? ' is-live' : ''}" data-open-match="${escHtml(m.id)}" role="button" tabindex="0">
         <div class="mr-time">
           <span class="${clockCls}">${escHtml(clockText)}</span>
-          <span class="mr-league-mini" title="${escHtml(m.league)}">${escHtml(m.league)}</span>
+          <span class="mr-league-mini" title="${escHtml(m.league)}">${escHtml(m.league)}${isFr ? ' <span class="mr-friendly-tag">Volátil</span>' : ''}</span>
         </div>
         <div class="mr-matchup">
           <div class="mr-team home">
@@ -1281,7 +1439,8 @@
       });
       const hits = rows.filter((x) => x.pickOutcome === 'hit').length;
       const evalN = rows.filter((x) => x.pickOutcome === 'hit' || x.pickOutcome === 'miss').length;
-      const meta = evalN > 0 ? `${rows.length} partidos · ${hits}/${evalN} aciertos (${Math.round(hits / evalN * 100)}%)` : `${rows.length} partidos`;
+      const cntLbl = pluralize(rows.length, 'partido', 'partidos');
+      const meta = evalN > 0 ? `${cntLbl} · ${hits}/${evalN} aciertos (${Math.round(hits / evalN * 100)}%)` : cntLbl;
       return `
         <div class="day-block">
           <div class="day-block-head">
@@ -1303,7 +1462,7 @@
     const filtered = state.matches.filter(matchPassesV6Filters);
     if (counter) {
       const modeLbl = state.groupMode === 'date' ? 'por fecha' : 'por liga';
-      counter.textContent = `${filtered.length} partidos mostrados (${modeLbl})`;
+      counter.textContent = `${pluralize(filtered.length, 'partido mostrado', 'partidos mostrados')} (${modeLbl})`;
     }
     if (!list) return;
 
@@ -1314,6 +1473,7 @@
 
     const liveItems = filtered.filter((m) => getMatchTimeGroup(m) === 'live');
     const todayItems = filtered.filter((m) => getMatchTimeGroup(m) === 'today');
+    const unconfirmedItems = filtered.filter((m) => getMatchTimeGroup(m) === 'unconfirmed');
     const upcomingItems = filtered.filter((m) => getMatchTimeGroup(m) === 'upcoming');
     const finishedItems = filtered.filter((m) => getMatchTimeGroup(m) === 'finished');
     const postponedItems = filtered.filter((m) => getMatchTimeGroup(m) === 'postponed');
@@ -1340,6 +1500,16 @@
             <span class="tl-section-meta">${todayItems.length} ordenados por hora ART</span>
           </div>
           ${renderGroupedBlocks(todayItems, state.groupMode, 'asc')}
+        </section>`);
+    }
+    if (unconfirmedItems.length > 0) {
+      sections.push(`
+        <section class="tl-group" aria-label="Pendientes de confirmación oficial">
+          <div class="tl-section-head">
+            <h2 class="tl-section-title" style="color:var(--copper);">Pendientes de resultado</h2>
+            <span class="tl-section-meta">${pluralize(unconfirmedItems.length, 'partido sin marcador oficial', 'partidos sin marcador oficial')}</span>
+          </div>
+          ${renderGroupedBlocks(unconfirmedItems, state.groupMode, 'desc')}
         </section>`);
     }
     if (upcomingItems.length > 0) {
@@ -1555,7 +1725,7 @@
   }
 
   function autoBuildParlay(mode = 'safe') {
-    const active = state.matches.filter((m) => (m.status === 'scheduled' || m.status === 'live') && !isPostponedStatusText(m.statusText));
+    const active = state.matches.filter((m) => (m.status === 'scheduled' || m.status === 'live') && !isPostponedStatusText(m.statusText) && !isPastUnconfirmedMatch(m) && !(mode === 'safe' && isFriendlyMatch(m)));
     const scored = [];
     active.forEach((m) => {
       const opts = getMatchComboMarkets(m);
@@ -1761,9 +1931,9 @@
     const body = document.getElementById('modal-body');
 
     if (heroImg) {
-      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=7.5.0';
-      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=7.5.0';
-      else heroImg.src = './assets/ball_penalty.jpg?v=7.5.0';
+      if (m.leagueSlug === 'usa.1') heroImg.src = './assets/mls_spotlight.jpg?v=7.6.0';
+      else if (/^(uefa|fifa|conmebol|concacaf|caf)\./.test(m.leagueSlug || '')) heroImg.src = './assets/tunnel_bench.jpg?v=7.6.0';
+      else heroImg.src = './assets/ball_penalty.jpg?v=7.6.0';
     }
     if (title) title.textContent = `${m.home} vs ${m.away}`;
     if (subHeader) {
@@ -1925,6 +2095,7 @@
         <div style="font-size:0.82rem;color:var(--muted);line-height:1.45;">${escHtml(m.analysis)}${m.elo ? ` · Fuerza Elo: <strong class="mono">${Math.round(m.elo.home)}</strong> vs <strong class="mono">${Math.round(m.elo.away)}</strong> (${m.elo.diff >= 0 ? '+' : ''}${Math.round(m.elo.diff)})` : ''}</div>
       </div>
 
+      ${isFriendlyMatch(m) ? `<div class="friendly-warn-banner"><strong>Amistoso de alta volatilidad:</strong> los amistosos (especialmente de pretemporada o a puertas cerradas) tienen rotaciones masivas y formatos especiales. La confianza se limita automáticamente a <strong>Ajustada</strong>.</div>` : ''}
       ${edgeHtml}
 
       <div style="font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Top 3 Marcadores Exactos (probabilidad real Poisson, sin sesgo 1-1)</div>
@@ -2081,8 +2252,8 @@
 
     if (heroImg) {
       heroImg.src = teamObj.leagueSlug === 'usa.1'
-        ? './assets/mls_spotlight.jpg?v=7.5.0'
-        : './assets/tunnel_bench.jpg?v=7.5.0';
+        ? './assets/mls_spotlight.jpg?v=7.6.0'
+        : './assets/tunnel_bench.jpg?v=7.6.0';
     }
     title.textContent = `${teamObj.teamName} — Plantel Oficial`;
     const stadiumStr = teamObj.stadium
@@ -2342,7 +2513,7 @@
       const lgRows = Array.from(byLg.values()).sort((a, b) => b.total - a.total).slice(0, 10);
       calPanel.innerHTML = cal ? `
         <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-          <h2 style="font-family:var(--font-display);font-size:1.18rem;font-weight:800;">Calibración del Modelo (${escHtml(cal.model || 'Dixon-Coles + Elo + SGD v7.5')})</h2>
+          <h2 style="font-family:var(--font-display);font-size:1.18rem;font-weight:800;">Calibración del Modelo (${escHtml(cal.model || 'Dixon-Coles + Elo + SGD v7.6')})</h2>
           <span class="mono" style="font-size:0.74rem;color:var(--muted);">${escHtml(cal.methodology || 'Walk-forward cronológico')}</span>
         </div>
         <div class="cal-grid">
@@ -2512,7 +2683,7 @@
           .then((regs) => regs.forEach((r) => r.update().catch(() => {})))
           .catch(() => {});
       }
-      void refreshFromEspnLive();
+      void refreshFromEspnLive(true);
     };
 
     const setPresetActive = (activeId) => {
