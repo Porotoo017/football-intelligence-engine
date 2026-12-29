@@ -1,9 +1,9 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 29/12/2026 06:32 ART
-- **En vivo ahora:** 0 | **Próximos:** 205 | **Recién finalizados:** 88
-- **Equipos en BD histórica (`quant_master.db`):** 1221
-- **Partidos reales acumulados:** 1054 (+1 nuevos en esta ejecución)
+- **Última ejecución:** 29/12/2026 14:51 ART
+- **En vivo ahora:** 0 | **Próximos:** 204 | **Recién finalizados:** 89
+- **Equipos en BD histórica (`quant_master.db`):** 1223
+- **Partidos reales acumulados:** 1055 (+1 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2864
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
@@ -28,7 +28,7 @@
 | Copa Argentina | 20/01/2027 17:00 ART | Independiente (0) vs (0) Defensores de Belgrano (Villa Ramallo) | Próximo | Doble Oportunidad: Independiente o Empate (1X) | 70% | Maximiliano Meza (Independiente, F · 9% prob. 1+ arco) / Franco Coronel (Defensores d, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Independiente Rivadavia (0) vs (0) Tristán Suárez | Próximo | Doble Oportunidad: Independiente Rivadavia o Empate (1X) | 66% | Victorio Ramis (Ind. Rivadavia, F · 8% prob. 1+ arco) / Maximiliano Álvarez (T. Suárez, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Instituto (Córdoba) (0) vs (0) Deportivo Morón | Próximo | Doble Oportunidad: Instituto (Córdoba) o Empate (1X) | 68% | Jhon Córdoba (Instituto, F · 8% prob. 1+ arco) / Franco Fagúndez (Morón, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Lanús (0) vs (0) Olimpo | Próximo | Doble Oportunidad: Lanús o Empate (1X) | 67% | Alexis Duarte (Lanús , F · 9% prob. 1+ arco) / Ezequiel Vidal (Olimpo, 2.67 rem/pj · 52% prob. 1+ arco) |
+| Copa Argentina | 20/01/2027 17:00 ART | Lanús (0) vs (0) Olimpo | Próximo | Doble Oportunidad: Lanús o Empate (1X) | 67% | Alexis Duarte (Lanús , F · 9% prob. 1+ arco) / Ezequiel Vidal (Olimpo, 2.67 rem/pj · 51% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Newell's Old Boys (0) vs (0) Cañuelas | Próximo | Doble Oportunidad: Empate o Cañuelas (X2) | 65% | Juan Ramírez (Newell's, F · 10% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Platense (0) vs (0) Berazategui | Próximo | Doble Oportunidad: Empate o Berazategui (X2) | 66% | Pablo Thomaz (Platense, F · 8% prob. 1+ arco) / Julián Rodríguez (Berazategui, F · 9% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Racing Club (0) vs (0) Cipolletti | Próximo | Doble Oportunidad: Racing Club o Empate (1X) | 71% | Duván Vergara (Racing , F · 9% prob. 1+ arco) / Luciano Loncomán (Cipolletti, F · 8% prob. 1+ arco) |
