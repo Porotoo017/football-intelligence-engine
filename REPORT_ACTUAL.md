@@ -1,9 +1,9 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 28/12/2026 22:43 ART
-- **En vivo ahora:** 0 | **Próximos:** 174 | **Recién finalizados:** 87
+- **Última ejecución:** 29/12/2026 06:22 ART
+- **En vivo ahora:** 0 | **Próximos:** 176 | **Recién finalizados:** 86
 - **Equipos en BD histórica (`quant_master.db`):** 1220
-- **Partidos reales acumulados:** 1053 (+4 nuevos en esta ejecución)
+- **Partidos reales acumulados:** 1053 (+0 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2864
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
@@ -18,7 +18,7 @@
 | Copa Argentina | 20/01/2027 17:00 ART | Central Córdoba (Santiago del Estero) (0) vs (0) Camioneros | Próximo | Doble Oportunidad: Central Córdoba (Santiago del Estero) o Empate (1X) | 66% | Agustín Romero (C. Córdoba (SE), F · 9% prob. 1+ arco) / Sergio Diaz (Camioneros, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Defensa y Justicia (0) vs (0) Colón (Santa Fe) | Próximo | Doble Oportunidad: Defensa y Justicia o Empate (1X) | 71% | Leandro Miguel Fernandez (Def. y Jus., F · 9% prob. 1+ arco) / Ramón Ábila (Colón SF, 1.12 rem/pj · 38% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Deportivo Madryn (0) vs (0) Gimnasia y Tiro (Salta) | Próximo | Doble Oportunidad: Deportivo Madryn o Empate (1X) | 75% | Luis Silba (Dep. Madryn, F · 11% prob. 1+ arco) / Leandro Contin (G y T (Salta), F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Deportivo Riestra (0) vs (0) Gimnasia y Esgrima (Jujuy) | Próximo | Doble Oportunidad: Deportivo Riestra o Empate (1X) | 73% | Alexander Díaz (Riestra, F · 9% prob. 1+ arco) / Mauricio Ferradas (Gimnasia J., 1.35 rem/pj · 43% prob. 1+ arco) |
+| Copa Argentina | 20/01/2027 17:00 ART | Deportivo Riestra (0) vs (0) Gimnasia y Esgrima (Jujuy) | Próximo | Doble Oportunidad: Deportivo Riestra o Empate (1X) | 74% | Alexander Díaz (Riestra, F · 9% prob. 1+ arco) / Mauricio Ferradas (Gimnasia J., 1.35 rem/pj · 43% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Estudiantes de La Plata (0) vs (0) Arsenal Sarandi | Próximo | Doble Oportunidad: Empate o Arsenal Sarandi (X2) | 69% | Guido Carrillo (Estudiantes, F · 9% prob. 1+ arco) / Facundo Pons (Arsenal Sarandi, 1.56 rem/pj · 42% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Estudiantes de Río Cuarto (0) vs (0) Ferro Carril Oeste | Próximo | Doble Oportunidad: Estudiantes de Río Cuarto o Empate (1X) | 69% | Gabriel Alanís (Estudiantes RC, 2.31 rem/pj · 57% prob. 1+ arco) / Emanuel Dening (Ferro, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Gimnasia (Mendoza) (0) vs (0) Midland | Próximo | Doble Oportunidad: Empate o Midland (X2) | 66% | Brian Andrada (Gimnasia (M), F · 9% prob. 1+ arco) / Rodrigo Cao (Midland, F · 10% prob. 1+ arco) |
@@ -40,6 +40,6 @@
 | Copa Argentina | 20/01/2027 17:00 ART | Tigre (0) vs (0) Alvarado (Mar del Plata) | Próximo | Doble Oportunidad: Tigre o Empate (1X) | 69% | Alfio Oviedo (Tigre, F · 9% prob. 1+ arco) / Derlis Ortiz (Alvarado, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Unión (Santa Fe) (0) vs (0) Temperley | Próximo | Doble Oportunidad: Unión (Santa Fe) o Empate (1X) | 68% | Marcelo Estigarribia (Unión (SF), F · 9% prob. 1+ arco) / Santiago Giordana (Temperley, 3.22 rem/pj · 57% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Vélez Sarsfield (0) vs (0) San Martín de Formosa | Próximo | Doble Oportunidad: Vélez Sarsfield o Empate (1X) | 75% | Ronaldo Martínez (Vélez , F · 10% prob. 1+ arco) / Mauro Siergiejuk (SM Formosa, F · 8% prob. 1+ arco) |
-| Liga Portugal (Primeira Liga) | 29/12/2026 15:45 ART | Casa Pia (0) vs (0) FC Famalicao | Próximo | Doble Oportunidad: Empate o FC Famalicao (X2) | 65% | João Rêgo (Casa Pia, 1.92 rem/pj · 35% prob. 1+ arco) / Georgios Koutsias (FC Famalicao, 1.4 rem/pj · 65% prob. 1+ arco) |
+| Liga Portugal (Primeira Liga) | 29/12/2026 15:45 ART | Casa Pia (0) vs (0) FC Famalicao | Próximo | Doble Oportunidad: Empate o FC Famalicao (X2) | 66% | João Rêgo (Casa Pia, 1.92 rem/pj · 34% prob. 1+ arco) / Georgios Koutsias (FC Famalicao, 1.4 rem/pj · 64% prob. 1+ arco) |
 | Liga Portugal (Primeira Liga) | 29/12/2026 17:45 ART | Benfica (0) vs (0) Sporting CP | Próximo | Doble Oportunidad: Benfica o Empate (1X) | 69% | Vangelis Pavlidis (Benfica, 3.47 rem/pj · 88% prob. 1+ arco) / Luis Suárez (Sporting, 3.0 rem/pj · 70% prob. 1+ arco) |
-| Liga Portugal (Primeira Liga) | 30/12/2026 17:15 ART | Estoril (0) vs (0) Alverca | Próximo | Doble Oportunidad: Estoril o Empate (1X) | 73% | Yanis Begraoui (Estoril, 2.73 rem/pj · 70% prob. 1+ arco) / Dawda Camara (Alverca, 2.0 rem/pj · 60% prob. 1+ arco) |
+| Liga Portugal (Primeira Liga) | 30/12/2026 17:15 ART | Estoril (0) vs (0) Alverca | Próximo | Doble Oportunidad: Estoril o Empate (1X) | 72% | Yanis Begraoui (Estoril, 2.73 rem/pj · 69% prob. 1+ arco) / Dawda Camara (Alverca, 2.0 rem/pj · 60% prob. 1+ arco) |
