@@ -1,13 +1,27 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 30/12/2026 10:59 ART
-- **En vivo ahora:** 0 | **Próximos:** 220 | **Recién finalizados:** 82
-- **Equipos en BD histórica (`quant_master.db`):** 1225
-- **Partidos reales acumulados:** 1073 (+0 nuevos en esta ejecución)
+- **Última ejecución:** 30/12/2026 17:41 ART
+- **En vivo ahora:** 14 | **Próximos:** 214 | **Recién finalizados:** 83
+- **Equipos en BD histórica (`quant_master.db`):** 1229
+- **Partidos reales acumulados:** 1076 (+3 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2864
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
+| Liga Portugal (Primeira Liga) | 30/12/2026 17:15 ART | Estoril (1) vs (0) Alverca | 24' | Doble Oportunidad: Empate o Alverca (X2) | 66% | Yanis Begraoui (Estoril, 2.73 rem/pj · 61% prob. 1+ arco) / Dawda Camara (Alverca, 2.0 rem/pj · 63% prob. 1+ arco) |
+| Premier League (Inglaterra) | 30/12/2026 16:30 ART | Coventry City (1) vs (2) Brentford | 51' | Doble Oportunidad: Empate o Brentford (X2) | 78% | Brandon Thomas-Asante (Coventry, 1.65 rem/pj · 40% prob. 1+ arco) / Igor Thiago (Brentford, 2.21 rem/pj · 45% prob. 1+ arco) |
+| Premier League (Inglaterra) | 30/12/2026 16:30 ART | Crystal Palace (0) vs (0) AFC Bournemouth | 47' | Doble Oportunidad: Empate o AFC Bournemouth (X2) | 68% | Jørgen Strand Larsen (C Palace, 1.38 rem/pj · 44% prob. 1+ arco) / Evanilson (Bournemouth, 2.35 rem/pj · 52% prob. 1+ arco) |
+| Premier League (Inglaterra) | 30/12/2026 16:30 ART | Fulham (1) vs (2) Arsenal | 53' | Doble Oportunidad: Empate o Arsenal (X2) | 85% | Rodrigo Muniz (Fulham, 1.4 rem/pj · 35% prob. 1+ arco) / Kai Havertz (Arsenal, 1.47 rem/pj · 64% prob. 1+ arco) |
+| Premier League (Inglaterra) | 30/12/2026 16:30 ART | Manchester United (1) vs (0) Sunderland | 52' | Doble Oportunidad: Manchester United o Empate (1X) | 82% | Bruno Fernandes (Man Utd, 3.62 rem/pj · 75% prob. 1+ arco) / Wilson Isidor (Sunderland, 1.43 rem/pj · 23% prob. 1+ arco) |
+| Premier League (Inglaterra) | 30/12/2026 16:30 ART | Newcastle United (2) vs (1) Nottingham Forest | 52' | Doble Oportunidad: Newcastle United o Empate (1X) | 76% | Harvey Barnes (Newcastle, 2.53 rem/pj · 70% prob. 1+ arco) / Liam Delap (Nottm Forest, 2.73 rem/pj · 36% prob. 1+ arco) |
+| Premier League (Inglaterra) | 30/12/2026 17:15 ART | Aston Villa (1) vs (0) Liverpool | 25' | Doble Oportunidad: Aston Villa o Empate (1X) | 66% | Nicolas Jackson (Aston Villa, 2.5 rem/pj · 70% prob. 1+ arco) / Alexander Isak (Liverpool, 3.06 rem/pj · 76% prob. 1+ arco) |
+| Premier League (Inglaterra) | 30/12/2026 17:15 ART | Ipswich Town (0) vs (0) Chelsea | 26' | Doble Oportunidad: Empate o Chelsea (X2) | 81% | Julio Enciso (Ipswich, 2.88 rem/pj · 43% prob. 1+ arco) / Morgan Rogers (Chelsea, 2.47 rem/pj · 71% prob. 1+ arco) |
+| Premiership (Escocia) | 30/12/2026 16:45 ART | Aberdeen (1) vs (1) Motherwell | Entretiempo | Doble Oportunidad: Aberdeen o Empate (1X) | 67% | Kevin Nisbet (Aberdeen, 2.75 rem/pj · 66% prob. 1+ arco) / Alexander Lowry (Motherwell, 2.57 rem/pj · 58% prob. 1+ arco) |
+| Premiership (Escocia) | 30/12/2026 16:45 ART | Dundee United (1) vs (1) Celtic | Entretiempo | Doble Oportunidad: Empate o Celtic (X2) | 81% | Jesse Randall (Dundee Utd, 2.32 rem/pj · 54% prob. 1+ arco) / Camilo Durán (Celtic, 3.42 rem/pj · 87% prob. 1+ arco) |
+| Premiership (Escocia) | 30/12/2026 16:45 ART | Hibernian (1) vs (0) St Mirren | Entretiempo | Doble Oportunidad: Hibernian o Empate (1X) | 76% | Callum Wright (Hibernian, 1.53 rem/pj · 61% prob. 1+ arco) / Ismeal Kabia (St Mirren, 1.56 rem/pj · 35% prob. 1+ arco) |
+| Premiership (Escocia) | 30/12/2026 16:45 ART | Kilmarnock (2) vs (0) Falkirk | Entretiempo | Doble Oportunidad: Kilmarnock o Empate (1X) | 69% | Greg Kiltie (Kilmarnock, 2.45 rem/pj · 66% prob. 1+ arco) / Jacob Murrell (Falkirk, 2.8 rem/pj · 72% prob. 1+ arco) |
+| Premiership (Escocia) | 30/12/2026 16:45 ART | Rangers (2) vs (0) Dundee | Entretiempo | Doble Oportunidad: Rangers o Empate (1X) | 94% | Ryan Naderi (Rangers, 2.94 rem/pj · 84% prob. 1+ arco) / Ashley Hay (Dundee, 2.2 rem/pj · 41% prob. 1+ arco) |
+| Premiership (Escocia) | 30/12/2026 16:45 ART | St Johnstone (0) vs (0) Heart of Midlothian | Entretiempo | Doble Oportunidad: Empate o Heart of Midlothian (X2) | 81% | Josh Campbell (St Johnstone, 1.58 rem/pj · 34% prob. 1+ arco) / Cláudio Braga (Hearts, 3.74 rem/pj · 81% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Aldosivi (0) vs (0) Almirante Brown | Próximo | Doble Oportunidad: Aldosivi o Empate (1X) | 64% | Andrés Vombergar (Aldosivi, 2.58 rem/pj · 60% prob. 1+ arco) / Ramón Gonzalez (Alte Brown, F · 9% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Argentinos Juniors (0) vs (0) Sportivo Italiano | Próximo | Doble Oportunidad: Argentinos Juniors o Empate (1X) | 68% | Matías Giménez (Argentinos , F · 9% prob. 1+ arco) / Francisco Molina (Italiano, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Atlético Tucumán (0) vs (0) Ciudad de Bolívar | Próximo | Doble Oportunidad: Empate o Ciudad de Bolívar (X2) | 66% | Pedro Canelo (Atl Tucumán, F · 8% prob. 1+ arco) / Elías Romero (Ciudad Bolívar, F · 9% prob. 1+ arco) |
@@ -29,17 +43,3 @@
 | Copa Argentina | 20/01/2027 17:00 ART | Independiente Rivadavia (0) vs (0) Tristán Suárez | Próximo | Doble Oportunidad: Independiente Rivadavia o Empate (1X) | 65% | Victorio Ramis (Ind. Rivadavia, F · 8% prob. 1+ arco) / Maximiliano Álvarez (T. Suárez, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Instituto (Córdoba) (0) vs (0) Deportivo Morón | Próximo | Doble Oportunidad: Instituto (Córdoba) o Empate (1X) | 68% | Jhon Córdoba (Instituto, F · 8% prob. 1+ arco) / Franco Fagúndez (Morón, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Lanús (0) vs (0) Olimpo | Próximo | Doble Oportunidad: Lanús o Empate (1X) | 66% | Alexis Duarte (Lanús , F · 9% prob. 1+ arco) / Ezequiel Vidal (Olimpo, 2.67 rem/pj · 52% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Newell's Old Boys (0) vs (0) Cañuelas | Próximo | Doble Oportunidad: Empate o Cañuelas (X2) | 65% | Juan Ramírez (Newell's, F · 10% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Platense (0) vs (0) Berazategui | Próximo | Doble Oportunidad: Empate o Berazategui (X2) | 67% | Pablo Thomaz (Platense, F · 8% prob. 1+ arco) / Julián Rodríguez (Berazategui, F · 9% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Racing Club (0) vs (0) Cipolletti | Próximo | Doble Oportunidad: Racing Club o Empate (1X) | 69% | Duván Vergara (Racing , F · 9% prob. 1+ arco) / Luciano Loncomán (Cipolletti, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | River Plate (0) vs (0) Sol de America | Próximo | Doble Oportunidad: River Plate o Empate (1X) | 85% | Sebastián Driussi (River Plate, F · 12% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Rosario Central (0) vs (0) Douglas Haig | Próximo | Doble Oportunidad: Rosario Central o Empate (1X) | 72% | Marco Ruben (Rosario Central, F · 11% prob. 1+ arco) / Guillermo Suárez (Douglas Haig, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | San Lorenzo (0) vs (0) Kimberley de Mar del Plata | Próximo | Doble Oportunidad: San Lorenzo o Empate (1X) | 68% | Ezequiel Cerutti (San Lorenzo , F · 9% prob. 1+ arco) / Sebastián Gularte (Kimberley, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Sarmiento (Junín) (0) vs (0) Deportivo Maipú | Próximo | Doble Oportunidad: Sarmiento (Junín) o Empate (1X) | 67% | Diego Churín (Sarmiento (J), F · 9% prob. 1+ arco) / Lisandro Cabrera (Maipú, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Talleres (Córdoba) (0) vs (0) Luján | Próximo | Doble Oportunidad: Talleres (Córdoba) o Empate (1X) | 66% | Rick (Talleres , F · 9% prob. 1+ arco) / Alan Seguel (Luján, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Tigre (0) vs (0) Alvarado (Mar del Plata) | Próximo | Doble Oportunidad: Tigre o Empate (1X) | 68% | Alfio Oviedo (Tigre, F · 9% prob. 1+ arco) / Derlis Ortiz (Alvarado, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Unión (Santa Fe) (0) vs (0) Temperley | Próximo | Doble Oportunidad: Unión (Santa Fe) o Empate (1X) | 67% | Marcelo Estigarribia (Unión (SF), F · 9% prob. 1+ arco) / Santiago Giordana (Temperley, 3.22 rem/pj · 58% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Vélez Sarsfield (0) vs (0) San Martín de Formosa | Próximo | Doble Oportunidad: Vélez Sarsfield o Empate (1X) | 73% | Ronaldo Martínez (Vélez , F · 10% prob. 1+ arco) / Mauro Siergiejuk (SM Formosa, F · 8% prob. 1+ arco) |
-| Amistosos Internacionales | 02/01/2027 12:00 ART | Saudi Arabia (0) vs (0) Jordan | Próximo | Doble Oportunidad: Empate o Jordan (X2) | 65% | Ver rematadores en Alineación y Plantel |
-| UEFA Champions League | 19/01/2027 14:45 ART | Bodo/Glimt (0) vs (0) Atlético Madrid | Próximo | Doble Oportunidad: Empate o Atlético Madrid (X2) | 75% | Patrick Berg (Bodo/Glimt, 1.5 rem/pj · 33% prob. 1+ arco) / Julián Álvarez (Atlético, 2.33 rem/pj · 64% prob. 1+ arco) |
-| UEFA Champions League | 19/01/2027 14:45 ART | Galatasaray (0) vs (0) Feyenoord Rotterdam | Próximo | Doble Oportunidad: Galatasaray o Empate (1X) | 79% | Victor Osimhen (Galatasaray, 4.0 rem/pj · 43% prob. 1+ arco) / Anis Hadj Moussa (Feyenoord, 3.4 rem/pj · 68% prob. 1+ arco) |
