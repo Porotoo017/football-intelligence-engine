@@ -1,9 +1,9 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 29/12/2026 20:23 ART
-- **En vivo ahora:** 0 | **Próximos:** 186 | **Recién finalizados:** 105
+- **Última ejecución:** 30/12/2026 02:55 ART
+- **En vivo ahora:** 0 | **Próximos:** 219 | **Recién finalizados:** 85
 - **Equipos en BD histórica (`quant_master.db`):** 1225
-- **Partidos reales acumulados:** 1073 (+18 nuevos en esta ejecución)
+- **Partidos reales acumulados:** 1073 (+0 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2864
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
@@ -13,7 +13,7 @@
 | Copa Argentina | 20/01/2027 17:00 ART | Atlético Tucumán (0) vs (0) Ciudad de Bolívar | Próximo | Doble Oportunidad: Empate o Ciudad de Bolívar (X2) | 66% | Pedro Canelo (Atl Tucumán, F · 8% prob. 1+ arco) / Elías Romero (Ciudad Bolívar, F · 9% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Banfield (0) vs (0) Talleres de Remedios | Próximo | Doble Oportunidad: Empate o Talleres de Remedios (X2) | 69% | Adrián Balboa (Banfield, F · 8% prob. 1+ arco) / Federico Martínez (Talleres RE, F · 9% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Barracas Central (0) vs (0) Atlanta | Próximo | Doble Oportunidad: Barracas Central o Empate (1X) | 74% | Lucas Gamba (Barracas, F · 10% prob. 1+ arco) / Alejandro Quintana (Atlanta, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Belgrano (Córdoba) (0) vs (0) Sacachispas | Próximo | Doble Oportunidad: Belgrano (Córdoba) o Empate (1X) | 68% | Lucas Passerini (Belgrano , F · 9% prob. 1+ arco) / Adrián Martínez (Sacachispas, F · 8% prob. 1+ arco) |
+| Copa Argentina | 20/01/2027 17:00 ART | Belgrano (Córdoba) (0) vs (0) Sacachispas | Próximo | Doble Oportunidad: Belgrano (Córdoba) o Empate (1X) | 67% | Lucas Passerini (Belgrano , F · 9% prob. 1+ arco) / Adrián Martínez (Sacachispas, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Boca Juniors (0) vs (0) Sportivo Atenas | Próximo | Doble Oportunidad: Boca Juniors o Empate (1X) | 81% | Sebastián Villa (Boca , F · 12% prob. 1+ arco) / Alan Fernandez (Atenas, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Central Córdoba (Santiago del Estero) (0) vs (0) Camioneros | Próximo | Doble Oportunidad: Central Córdoba (Santiago del Estero) o Empate (1X) | 66% | Agustín Romero (C. Córdoba (SE), F · 9% prob. 1+ arco) / Sergio Diaz (Camioneros, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Defensa y Justicia (0) vs (0) Colón (Santa Fe) | Próximo | Doble Oportunidad: Defensa y Justicia o Empate (1X) | 70% | Leandro Miguel Fernandez (Def. y Jus., F · 9% prob. 1+ arco) / Ramón Ábila (Colón SF, 1.12 rem/pj · 38% prob. 1+ arco) |
@@ -26,20 +26,20 @@
 | Copa Argentina | 20/01/2027 17:00 ART | Godoy Cruz Antonio Tomba (0) vs (0) Colegiales | Próximo | Doble Oportunidad: Godoy Cruz Antonio Tomba o Empate (1X) | 69% | Martín Pino (Godoy Cruz, F · 9% prob. 1+ arco) / Leonardo Gonzalez (Colegiales, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Huracán (0) vs (0) Gimnasia Chivilcoy | Próximo | Doble Oportunidad: Huracán o Empate (1X) | 68% | Ignacio Pussetto (Huracán , F · 9% prob. 1+ arco) / Brian Visser (Chivilcoy, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Independiente (0) vs (0) Defensores de Belgrano (Villa Ramallo) | Próximo | Doble Oportunidad: Independiente o Empate (1X) | 68% | Maximiliano Meza (Independiente, F · 9% prob. 1+ arco) / Franco Coronel (Defensores d, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Independiente Rivadavia (0) vs (0) Tristán Suárez | Próximo | Doble Oportunidad: Independiente Rivadavia o Empate (1X) | 66% | Victorio Ramis (Ind. Rivadavia, F · 8% prob. 1+ arco) / Maximiliano Álvarez (T. Suárez, F · 8% prob. 1+ arco) |
+| Copa Argentina | 20/01/2027 17:00 ART | Independiente Rivadavia (0) vs (0) Tristán Suárez | Próximo | Doble Oportunidad: Independiente Rivadavia o Empate (1X) | 65% | Victorio Ramis (Ind. Rivadavia, F · 8% prob. 1+ arco) / Maximiliano Álvarez (T. Suárez, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Instituto (Córdoba) (0) vs (0) Deportivo Morón | Próximo | Doble Oportunidad: Instituto (Córdoba) o Empate (1X) | 68% | Jhon Córdoba (Instituto, F · 8% prob. 1+ arco) / Franco Fagúndez (Morón, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Lanús (0) vs (0) Olimpo | Próximo | Doble Oportunidad: Lanús o Empate (1X) | 66% | Alexis Duarte (Lanús , F · 9% prob. 1+ arco) / Ezequiel Vidal (Olimpo, 2.67 rem/pj · 52% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Newell's Old Boys (0) vs (0) Cañuelas | Próximo | Doble Oportunidad: Empate o Cañuelas (X2) | 64% | Juan Ramírez (Newell's, F · 10% prob. 1+ arco) |
+| Copa Argentina | 20/01/2027 17:00 ART | Newell's Old Boys (0) vs (0) Cañuelas | Próximo | Doble Oportunidad: Empate o Cañuelas (X2) | 65% | Juan Ramírez (Newell's, F · 10% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Platense (0) vs (0) Berazategui | Próximo | Doble Oportunidad: Empate o Berazategui (X2) | 67% | Pablo Thomaz (Platense, F · 8% prob. 1+ arco) / Julián Rodríguez (Berazategui, F · 9% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Racing Club (0) vs (0) Cipolletti | Próximo | Doble Oportunidad: Racing Club o Empate (1X) | 70% | Duván Vergara (Racing , F · 9% prob. 1+ arco) / Luciano Loncomán (Cipolletti, F · 8% prob. 1+ arco) |
+| Copa Argentina | 20/01/2027 17:00 ART | Racing Club (0) vs (0) Cipolletti | Próximo | Doble Oportunidad: Racing Club o Empate (1X) | 69% | Duván Vergara (Racing , F · 9% prob. 1+ arco) / Luciano Loncomán (Cipolletti, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | River Plate (0) vs (0) Sol de America | Próximo | Doble Oportunidad: River Plate o Empate (1X) | 85% | Sebastián Driussi (River Plate, F · 12% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Rosario Central (0) vs (0) Douglas Haig | Próximo | Doble Oportunidad: Rosario Central o Empate (1X) | 73% | Marco Ruben (Rosario Central, F · 11% prob. 1+ arco) / Guillermo Suárez (Douglas Haig, F · 8% prob. 1+ arco) |
+| Copa Argentina | 20/01/2027 17:00 ART | Rosario Central (0) vs (0) Douglas Haig | Próximo | Doble Oportunidad: Rosario Central o Empate (1X) | 72% | Marco Ruben (Rosario Central, F · 11% prob. 1+ arco) / Guillermo Suárez (Douglas Haig, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | San Lorenzo (0) vs (0) Kimberley de Mar del Plata | Próximo | Doble Oportunidad: San Lorenzo o Empate (1X) | 68% | Ezequiel Cerutti (San Lorenzo , F · 9% prob. 1+ arco) / Sebastián Gularte (Kimberley, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Sarmiento (Junín) (0) vs (0) Deportivo Maipú | Próximo | Doble Oportunidad: Sarmiento (Junín) o Empate (1X) | 67% | Diego Churín (Sarmiento (J), F · 9% prob. 1+ arco) / Lisandro Cabrera (Maipú, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Talleres (Córdoba) (0) vs (0) Luján | Próximo | Doble Oportunidad: Talleres (Córdoba) o Empate (1X) | 66% | Rick (Talleres , F · 9% prob. 1+ arco) / Alan Seguel (Luján, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Tigre (0) vs (0) Alvarado (Mar del Plata) | Próximo | Doble Oportunidad: Tigre o Empate (1X) | 69% | Alfio Oviedo (Tigre, F · 9% prob. 1+ arco) / Derlis Ortiz (Alvarado, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Unión (Santa Fe) (0) vs (0) Temperley | Próximo | Doble Oportunidad: Unión (Santa Fe) o Empate (1X) | 68% | Marcelo Estigarribia (Unión (SF), F · 9% prob. 1+ arco) / Santiago Giordana (Temperley, 3.22 rem/pj · 57% prob. 1+ arco) |
+| Copa Argentina | 20/01/2027 17:00 ART | Tigre (0) vs (0) Alvarado (Mar del Plata) | Próximo | Doble Oportunidad: Tigre o Empate (1X) | 68% | Alfio Oviedo (Tigre, F · 9% prob. 1+ arco) / Derlis Ortiz (Alvarado, F · 8% prob. 1+ arco) |
+| Copa Argentina | 20/01/2027 17:00 ART | Unión (Santa Fe) (0) vs (0) Temperley | Próximo | Doble Oportunidad: Unión (Santa Fe) o Empate (1X) | 67% | Marcelo Estigarribia (Unión (SF), F · 9% prob. 1+ arco) / Santiago Giordana (Temperley, 3.22 rem/pj · 58% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Vélez Sarsfield (0) vs (0) San Martín de Formosa | Próximo | Doble Oportunidad: Vélez Sarsfield o Empate (1X) | 73% | Ronaldo Martínez (Vélez , F · 10% prob. 1+ arco) / Mauro Siergiejuk (SM Formosa, F · 8% prob. 1+ arco) |
 | Amistosos Internacionales | 02/01/2027 12:00 ART | Saudi Arabia (0) vs (0) Jordan | Próximo | Doble Oportunidad: Empate o Jordan (X2) | 65% | Ver rematadores en Alineación y Plantel |
-| Liga Portugal (Primeira Liga) | 30/12/2026 17:15 ART | Estoril (0) vs (0) Alverca | Próximo | Doble Oportunidad: Estoril o Empate (1X) | 65% | Yanis Begraoui (Estoril, 2.73 rem/pj · 63% prob. 1+ arco) / Dawda Camara (Alverca, 2.0 rem/pj · 61% prob. 1+ arco) |
-| Liga Portugal (Primeira Liga) | 02/01/2027 17:30 ART | Sporting CP (0) vs (0) Santa Clara | Próximo | Doble Oportunidad: Sporting CP o Empate (1X) | 74% | Luis Suárez (Sporting, 3.0 rem/pj · 70% prob. 1+ arco) / Gonçalo Paciência (Santa Clara, 2.21 rem/pj · 55% prob. 1+ arco) |
+| UEFA Champions League | 19/01/2027 14:45 ART | Bodo/Glimt (0) vs (0) Atlético Madrid | Próximo | Doble Oportunidad: Empate o Atlético Madrid (X2) | 75% | Patrick Berg (Bodo/Glimt, 1.5 rem/pj · 33% prob. 1+ arco) / Julián Álvarez (Atlético, 2.33 rem/pj · 64% prob. 1+ arco) |
+| UEFA Champions League | 19/01/2027 14:45 ART | Galatasaray (0) vs (0) Feyenoord Rotterdam | Próximo | Doble Oportunidad: Galatasaray o Empate (1X) | 79% | Victor Osimhen (Galatasaray, 4.0 rem/pj · 43% prob. 1+ arco) / Anis Hadj Moussa (Feyenoord, 3.4 rem/pj · 68% prob. 1+ arco) |
