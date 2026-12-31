@@ -1,14 +1,13 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 31/12/2026 09:06 ART
-- **En vivo ahora:** 1 | **Próximos:** 241 | **Recién finalizados:** 77
-- **Equipos en BD histórica (`quant_master.db`):** 1244
-- **Partidos reales acumulados:** 1101 (+1 nuevos en esta ejecución)
+- **Última ejecución:** 31/12/2026 17:51 ART
+- **En vivo ahora:** 0 | **Próximos:** 235 | **Recién finalizados:** 80
+- **Equipos en BD histórica (`quant_master.db`):** 1250
+- **Partidos reales acumulados:** 1105 (+4 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2864
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
-| Taça de Portugal | 31/12/2026 08:00 ART | Felgueiras 1932 (0) vs (0) Estrela | Entretiempo | Doble Oportunidad: Empate o Estrela (X2) | 66% | Tiago Ventura (Felgueiras, F · 8% prob. 1+ arco) / Ianis Stoica (Estrela, F · 9% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Aldosivi (0) vs (0) Almirante Brown | Próximo | Doble Oportunidad: Aldosivi o Empate (1X) | 64% | Andrés Vombergar (Aldosivi, 2.58 rem/pj · 60% prob. 1+ arco) / Ramón Gonzalez (Alte Brown, F · 9% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Argentinos Juniors (0) vs (0) Sportivo Italiano | Próximo | Doble Oportunidad: Argentinos Juniors o Empate (1X) | 68% | Matías Giménez (Argentinos , F · 9% prob. 1+ arco) / Marcos Landáburu (Italiano, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Atlético Tucumán (0) vs (0) Ciudad de Bolívar | Próximo | Doble Oportunidad: Empate o Ciudad de Bolívar (X2) | 66% | Pedro Canelo (Atl Tucumán, F · 8% prob. 1+ arco) / Guillermo Sánchez (Ciudad Bolívar, F · 9% prob. 1+ arco) |
@@ -43,3 +42,4 @@
 | Copa Argentina | 20/01/2027 17:00 ART | Vélez Sarsfield (0) vs (0) San Martín de Formosa | Próximo | Doble Oportunidad: Vélez Sarsfield o Empate (1X) | 73% | Ronaldo Martínez (Vélez , F · 10% prob. 1+ arco) / Mauro Siergiejuk (SM Formosa, F · 8% prob. 1+ arco) |
 | Amistosos Internacionales | 02/01/2027 12:00 ART | Saudi Arabia (0) vs (0) Jordan | Próximo | Doble Oportunidad: Empate o Jordan (X2) | 65% | Ver rematadores en Alineación y Plantel |
 | UEFA Champions League | 19/01/2027 14:45 ART | Bodo/Glimt (0) vs (0) Atlético Madrid | Próximo | Doble Oportunidad: Empate o Atlético Madrid (X2) | 75% | Patrick Berg (Bodo/Glimt, 1.5 rem/pj · 33% prob. 1+ arco) / Julián Álvarez (Atlético, 2.33 rem/pj · 64% prob. 1+ arco) |
+| UEFA Champions League | 19/01/2027 14:45 ART | Galatasaray (0) vs (0) Feyenoord Rotterdam | Próximo | Doble Oportunidad: Galatasaray o Empate (1X) | 79% | Victor Osimhen (Galatasaray, 4.0 rem/pj · 43% prob. 1+ arco) / Anis Hadj Moussa (Feyenoord, 3.4 rem/pj · 68% prob. 1+ arco) |
