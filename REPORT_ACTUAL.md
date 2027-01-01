@@ -1,13 +1,14 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 01/01/2027 09:30 ART
-- **En vivo ahora:** 0 | **Próximos:** 268 | **Recién finalizados:** 71
-- **Equipos en BD histórica (`quant_master.db`):** 1250
-- **Partidos reales acumulados:** 1105 (+0 nuevos en esta ejecución)
+- **Última ejecución:** 01/01/2027 18:14 ART
+- **En vivo ahora:** 1 | **Próximos:** 257 | **Recién finalizados:** 85
+- **Equipos en BD histórica (`quant_master.db`):** 1254
+- **Partidos reales acumulados:** 1120 (+15 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2935
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
+| Premier League (Inglaterra) | 01/01/2027 17:00 ART | Leeds United (3) vs (0) Everton | 54' | Doble Oportunidad: Leeds United o Empate (1X) | 80% | Dominic Calvert-Lewin (Leeds, 2.22 rem/pj · 73% prob. 1+ arco) / Kiernan Dewsbury-Hall (Everton, 2.44 rem/pj · 46% prob. 1+ arco) |
 | Liga Profesional Argentina | 24/01/2027 17:00 ART | Argentinos Juniors (0) vs (0) Gimnasia (Mendoza) | Próximo | Doble Oportunidad: Argentinos Juniors o Empate (1X) | 79% | Matías Giménez (Argentinos , F · 12% prob. 1+ arco) / Brian Andrada (Gimnasia (M), F · 8% prob. 1+ arco) |
 | Liga Profesional Argentina | 24/01/2027 17:00 ART | Central Córdoba (Santiago del Estero) (0) vs (0) Defensa y Justicia | Próximo | Doble Oportunidad: Central Córdoba (Santiago del Estero) o Empate (1X) | 73% | Horacio Tijanovich (C. Córdoba (SE), F · 9% prob. 1+ arco) / Julián López (Def. y Jus., F · 8% prob. 1+ arco) |
 | Liga Profesional Argentina | 24/01/2027 17:00 ART | Deportivo Madryn (0) vs (0) Independiente | Próximo | Doble Oportunidad: Deportivo Madryn o Empate (1X) | 81% | Luis Silba (Dep. Madryn, F · 12% prob. 1+ arco) / Maximiliano Meza (Independiente, F · 8% prob. 1+ arco) |
@@ -42,4 +43,3 @@
 | Copa Argentina | 20/01/2027 17:00 ART | Huracán (0) vs (0) Gimnasia Chivilcoy | Próximo | Doble Oportunidad: Huracán o Empate (1X) | 68% | Ignacio Pussetto (Huracán , F · 9% prob. 1+ arco) / Brian Visser (Chivilcoy, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Independiente (0) vs (0) Defensores de Belgrano (Villa Ramallo) | Próximo | Doble Oportunidad: Independiente o Empate (1X) | 68% | Maximiliano Meza (Independiente, F · 9% prob. 1+ arco) / Franco Coronel (Defensores d, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Independiente Rivadavia (0) vs (0) Tristán Suárez | Próximo | Doble Oportunidad: Independiente Rivadavia o Empate (1X) | 65% | Victorio Ramis (Ind. Rivadavia, F · 8% prob. 1+ arco) / Maximiliano Álvarez (T. Suárez, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Instituto (Córdoba) (0) vs (0) Deportivo Morón | Próximo | Doble Oportunidad: Instituto (Córdoba) o Empate (1X) | 67% | Jhon Córdoba (Instituto, F · 8% prob. 1+ arco) / Franco Toloza (Morón, F · 8% prob. 1+ arco) |
