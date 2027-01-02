@@ -1,9 +1,9 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 01/01/2027 23:33 ART
-- **En vivo ahora:** 0 | **Próximos:** 370 | **Recién finalizados:** 81
+- **Última ejecución:** 02/01/2027 08:16 ART
+- **En vivo ahora:** 0 | **Próximos:** 371 | **Recién finalizados:** 81
 - **Equipos en BD histórica (`quant_master.db`):** 1254
-- **Partidos reales acumulados:** 1121 (+1 nuevos en esta ejecución)
+- **Partidos reales acumulados:** 1121 (+0 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2935
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
@@ -11,7 +11,7 @@
 | Liga Profesional Argentina | 24/01/2027 17:00 ART | Argentinos Juniors (0) vs (0) Gimnasia (Mendoza) | Próximo | Doble Oportunidad: Argentinos Juniors o Empate (1X) | 79% | Matías Giménez (Argentinos , F · 12% prob. 1+ arco) / Brian Andrada (Gimnasia (M), F · 8% prob. 1+ arco) |
 | Liga Profesional Argentina | 24/01/2027 17:00 ART | Central Córdoba (Santiago del Estero) (0) vs (0) Defensa y Justicia | Próximo | Doble Oportunidad: Central Córdoba (Santiago del Estero) o Empate (1X) | 74% | Horacio Tijanovich (C. Córdoba (SE), F · 9% prob. 1+ arco) / Leandro Miguel Fernandez (Def. y Jus., F · 8% prob. 1+ arco) |
 | Liga Profesional Argentina | 24/01/2027 17:00 ART | Deportivo Madryn (0) vs (0) Independiente | Próximo | Doble Oportunidad: Deportivo Madryn o Empate (1X) | 81% | Luis Silba (Dep. Madryn, F · 12% prob. 1+ arco) / Maximiliano Meza (Independiente, F · 8% prob. 1+ arco) |
-| Liga Profesional Argentina | 24/01/2027 17:00 ART | Deportivo Riestra (0) vs (0) Rosario Central | Próximo | Doble Oportunidad: Deportivo Riestra o Empate (1X) | 71% | Ramón Gonzalez (Riestra, F · 9% prob. 1+ arco) / Juan Gimenez (Rosario Central, F · 8% prob. 1+ arco) |
+| Liga Profesional Argentina | 24/01/2027 17:00 ART | Deportivo Riestra (0) vs (0) Rosario Central | Próximo | Doble Oportunidad: Deportivo Riestra o Empate (1X) | 71% | Ramón Gonzalez (Riestra, F · 9% prob. 1+ arco) / Marco Ruben (Rosario Central, F · 8% prob. 1+ arco) |
 | Liga Profesional Argentina | 24/01/2027 17:00 ART | Estudiantes de La Plata (0) vs (0) Boca Juniors | Próximo | Doble Oportunidad: Empate o Boca Juniors (X2) | 69% | Guido Carrillo (Estudiantes, F · 8% prob. 1+ arco) / Javier Morales (Boca , F · 9% prob. 1+ arco) |
 | Liga Profesional Argentina | 24/01/2027 17:00 ART | Huracán (0) vs (0) Banfield | Próximo | Doble Oportunidad: Huracán o Empate (1X) | 80% | Ignacio Pussetto (Huracán , F · 11% prob. 1+ arco) / Adrián Balboa (Banfield, F · 8% prob. 1+ arco) |
 | Liga Profesional Argentina | 24/01/2027 17:00 ART | Independiente Rivadavia (0) vs (0) Platense | Próximo | Doble Oportunidad: Independiente Rivadavia o Empate (1X) | 77% | Victorio Ramis (Ind. Rivadavia, F · 11% prob. 1+ arco) / Nico López (Platense, F · 8% prob. 1+ arco) |
@@ -42,4 +42,4 @@
 | Copa Argentina | 20/01/2027 17:00 ART | Huracán (0) vs (0) Gimnasia Chivilcoy | Próximo | Doble Oportunidad: Huracán o Empate (1X) | 68% | Ignacio Pussetto (Huracán , F · 9% prob. 1+ arco) / Brian Visser (Chivilcoy, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Independiente (0) vs (0) Defensores de Belgrano (Villa Ramallo) | Próximo | Doble Oportunidad: Independiente o Empate (1X) | 68% | Maximiliano Meza (Independiente, F · 9% prob. 1+ arco) / Franco Coronel (Defensores d, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Independiente Rivadavia (0) vs (0) Tristán Suárez | Próximo | Doble Oportunidad: Independiente Rivadavia o Empate (1X) | 66% | Victorio Ramis (Ind. Rivadavia, F · 8% prob. 1+ arco) / Maximiliano Álvarez (T. Suárez, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Instituto (Córdoba) (0) vs (0) Deportivo Morón | Próximo | Doble Oportunidad: Instituto (Córdoba) o Empate (1X) | 68% | Jhon Córdoba (Instituto, F · 8% prob. 1+ arco) / Franco Toloza (Morón, F · 8% prob. 1+ arco) |
+| Copa Argentina | 20/01/2027 17:00 ART | Instituto (Córdoba) (0) vs (0) Deportivo Morón | Próximo | Doble Oportunidad: Instituto (Córdoba) o Empate (1X) | 68% | Matias Tissera (Instituto, F · 8% prob. 1+ arco) / Franco Toloza (Morón, F · 8% prob. 1+ arco) |
