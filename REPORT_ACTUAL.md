@@ -1,13 +1,23 @@
 # Campo 90 — Reporte Cuantitativo en Vivo
 
-- **Última ejecución:** 02/01/2027 08:16 ART
-- **En vivo ahora:** 0 | **Próximos:** 371 | **Recién finalizados:** 81
-- **Equipos en BD histórica (`quant_master.db`):** 1254
-- **Partidos reales acumulados:** 1121 (+0 nuevos en esta ejecución)
+- **Última ejecución:** 02/01/2027 15:09 ART
+- **En vivo ahora:** 10 | **Próximos:** 341 | **Recién finalizados:** 100
+- **Equipos en BD histórica (`quant_master.db`):** 1255
+- **Partidos reales acumulados:** 1140 (+19 nuevos en esta ejecución)
 - **Planteles actualizados en caché:** 2935
 
 | Liga | Fecha (ART) | Partido | Estado | Pick Doble Oportunidad | Prob | Top Rematadores |
 |---|---|---|---|---|---|---|
+| Premier League (Inglaterra) | 02/01/2027 14:30 ART | AFC Bournemouth (1) vs (0) Aston Villa | 39' | Doble Oportunidad: AFC Bournemouth o Empate (1X) | 64% | Rayan (Bournemouth, 2.72 rem/pj · 67% prob. 1+ arco) / Nicolas Jackson (Aston Villa, 2.53 rem/pj · 68% prob. 1+ arco) |
+| LaLiga (España) | 02/01/2027 14:30 ART | Real Sociedad (0) vs (1) Osasuna | 38' | Doble Oportunidad: Real Sociedad o Empate (1X) | 79% | Mikel Oyarzabal (Real Sociedad, 2.47 rem/pj · 73% prob. 1+ arco) / Ante Budimir (Osasuna, 2.59 rem/pj · 58% prob. 1+ arco) |
+| Serie A (Italia) | 02/01/2027 14:00 ART | AS Roma (1) vs (1) Frosinone | 48' | Doble Oportunidad: AS Roma o Empate (1X) | 84% | Donyell Malen (AS Roma, 3.93 rem/pj · 90% prob. 1+ arco) / Farès Ghedjemis (Frosinone, 3.57 rem/pj · 72% prob. 1+ arco) |
+| LaLiga 2 (España) | 02/01/2027 14:30 ART | Real Valladolid (1) vs (1) Burgos | 39' | Doble Oportunidad: Real Valladolid o Empate (1X) | 76% | Adrián Arnun (Valladolid, 1.6 rem/pj · 69% prob. 1+ arco) / Jon Karrikaburu (Burgos, 1.75 rem/pj · 38% prob. 1+ arco) |
+| Ligue 2 (Francia) | 02/01/2027 15:00 ART | Clermont Foot (0) vs (0) Pau | 9' | Doble Oportunidad: Empate o Pau (X2) | 74% | Florian Bianchini (Clermont Foot, 1.55 rem/pj · 39% prob. 1+ arco) / Babacar Leye (Pau, 2.21 rem/pj · 67% prob. 1+ arco) |
+| Ligue 2 (Francia) | 02/01/2027 15:00 ART | Dijon FCO (0) vs (0) Nantes | 9' | Doble Oportunidad: Empate o Nantes (X2) | 65% | Júlio Tavares (Dijon FCO, 1.5 rem/pj · 50% prob. 1+ arco) / Kilian Corredor (Nantes, 2.0 rem/pj · 50% prob. 1+ arco) |
+| Ligue 2 (Francia) | 02/01/2027 15:00 ART | Dunkerque (0) vs (0) Boulogne | 9' | Doble Oportunidad: Dunkerque o Empate (1X) | 65% | Khalil Ayari (Dunkerque, 1.73 rem/pj · 41% prob. 1+ arco) / Abdel Hbouch (Boulogne, 2.73 rem/pj · 62% prob. 1+ arco) |
+| Ligue 2 (Francia) | 02/01/2027 15:00 ART | Grenoble (0) vs (1) Sochaux | 9' | Doble Oportunidad: Empate o Sochaux (X2) | 68% | Ugo Bonnet (Grenoble, 1.54 rem/pj · 43% prob. 1+ arco) / Benjamin Gomel (Sochaux, 2.55 rem/pj · 51% prob. 1+ arco) |
+| Ligue 2 (Francia) | 02/01/2027 15:00 ART | Montpellier (0) vs (0) Guingamp | 9' | Doble Oportunidad: Montpellier o Empate (1X) | 73% | Mamadou Camara (Montpellier, 1.83 rem/pj · 69% prob. 1+ arco) / Stanislas Kielt (Guingamp, 1.92 rem/pj · 37% prob. 1+ arco) |
+| Ligue 2 (Francia) | 02/01/2027 15:00 ART | Rodez Aveyron (0) vs (0) Red Star FC 93 | 9' | Doble Oportunidad: Rodez Aveyron o Empate (1X) | 64% | Mathis Touho (Rodez Aveyron, 2.23 rem/pj · 55% prob. 1+ arco) / Damien Durand (Red Star FC , 2.5 rem/pj · 59% prob. 1+ arco) |
 | Liga Profesional Argentina | 24/01/2027 17:00 ART | Argentinos Juniors (0) vs (0) Gimnasia (Mendoza) | Próximo | Doble Oportunidad: Argentinos Juniors o Empate (1X) | 79% | Matías Giménez (Argentinos , F · 12% prob. 1+ arco) / Brian Andrada (Gimnasia (M), F · 8% prob. 1+ arco) |
 | Liga Profesional Argentina | 24/01/2027 17:00 ART | Central Córdoba (Santiago del Estero) (0) vs (0) Defensa y Justicia | Próximo | Doble Oportunidad: Central Córdoba (Santiago del Estero) o Empate (1X) | 74% | Horacio Tijanovich (C. Córdoba (SE), F · 9% prob. 1+ arco) / Leandro Miguel Fernandez (Def. y Jus., F · 8% prob. 1+ arco) |
 | Liga Profesional Argentina | 24/01/2027 17:00 ART | Deportivo Madryn (0) vs (0) Independiente | Próximo | Doble Oportunidad: Deportivo Madryn o Empate (1X) | 81% | Luis Silba (Dep. Madryn, F · 12% prob. 1+ arco) / Maximiliano Meza (Independiente, F · 8% prob. 1+ arco) |
@@ -33,13 +43,3 @@
 | Copa Argentina | 20/01/2027 17:00 ART | Central Córdoba (Santiago del Estero) (0) vs (0) Camioneros | Próximo | Doble Oportunidad: Central Córdoba (Santiago del Estero) o Empate (1X) | 66% | Horacio Tijanovich (C. Córdoba (SE), F · 9% prob. 1+ arco) / Sergio Diaz (Camioneros, F · 8% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Defensa y Justicia (0) vs (0) Colón (Santa Fe) | Próximo | Doble Oportunidad: Defensa y Justicia o Empate (1X) | 70% | Leandro Miguel Fernandez (Def. y Jus., F · 9% prob. 1+ arco) / Ramón Ábila (Colón SF, 1.12 rem/pj · 38% prob. 1+ arco) |
 | Copa Argentina | 20/01/2027 17:00 ART | Deportivo Madryn (0) vs (0) Gimnasia y Tiro (Salta) | Próximo | Doble Oportunidad: Deportivo Madryn o Empate (1X) | 74% | Luis Silba (Dep. Madryn, F · 11% prob. 1+ arco) / Leandro Contin (G y T (Salta), F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Deportivo Riestra (0) vs (0) Gimnasia y Esgrima (Jujuy) | Próximo | Doble Oportunidad: Deportivo Riestra o Empate (1X) | 72% | Ramón Gonzalez (Riestra, F · 9% prob. 1+ arco) / Mauricio Ferradas (Gimnasia J., 1.35 rem/pj · 43% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Estudiantes de La Plata (0) vs (0) Arsenal Sarandi | Próximo | Doble Oportunidad: Empate o Arsenal Sarandi (X2) | 67% | Guido Carrillo (Estudiantes, F · 9% prob. 1+ arco) / Facundo Pons (Arsenal Sarandi, 1.56 rem/pj · 42% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Estudiantes de Río Cuarto (0) vs (0) Ferro Carril Oeste | Próximo | Doble Oportunidad: Estudiantes de Río Cuarto o Empate (1X) | 68% | Gabriel Alanís (Estudiantes RC, 2.31 rem/pj · 57% prob. 1+ arco) / Emanuel Dening (Ferro, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Gimnasia (Mendoza) (0) vs (0) Midland | Próximo | Doble Oportunidad: Empate o Midland (X2) | 66% | Brian Andrada (Gimnasia (M), F · 9% prob. 1+ arco) / Rodrigo Cao (Midland, F · 10% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Gimnasia La Plata (0) vs (0) Excursionistas | Próximo | Doble Oportunidad: Gimnasia La Plata o Empate (1X) | 72% | Marcelo Torres (Gimnasia LP, F · 11% prob. 1+ arco) / Gabriel Tellas (Excursionist, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Godoy Cruz Antonio Tomba (0) vs (0) Colegiales | Próximo | Doble Oportunidad: Godoy Cruz Antonio Tomba o Empate (1X) | 69% | Matías Ramírez (Godoy Cruz, F · 9% prob. 1+ arco) / Leonardo Gonzalez (Colegiales, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Huracán (0) vs (0) Gimnasia Chivilcoy | Próximo | Doble Oportunidad: Huracán o Empate (1X) | 68% | Ignacio Pussetto (Huracán , F · 9% prob. 1+ arco) / Brian Visser (Chivilcoy, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Independiente (0) vs (0) Defensores de Belgrano (Villa Ramallo) | Próximo | Doble Oportunidad: Independiente o Empate (1X) | 68% | Maximiliano Meza (Independiente, F · 9% prob. 1+ arco) / Franco Coronel (Defensores d, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Independiente Rivadavia (0) vs (0) Tristán Suárez | Próximo | Doble Oportunidad: Independiente Rivadavia o Empate (1X) | 66% | Victorio Ramis (Ind. Rivadavia, F · 8% prob. 1+ arco) / Maximiliano Álvarez (T. Suárez, F · 8% prob. 1+ arco) |
-| Copa Argentina | 20/01/2027 17:00 ART | Instituto (Córdoba) (0) vs (0) Deportivo Morón | Próximo | Doble Oportunidad: Instituto (Córdoba) o Empate (1X) | 68% | Matias Tissera (Instituto, F · 8% prob. 1+ arco) / Franco Toloza (Morón, F · 8% prob. 1+ arco) |
